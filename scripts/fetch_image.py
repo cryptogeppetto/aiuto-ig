@@ -33,6 +33,61 @@ class _Meta(HTMLParser):
             self.immagini.append(a["content"].strip())
 
 
+class _Img(HTMLParser):
+    """Immagini dentro la pagina (<img> con src, data-src o srcset): servono per le slide con foto."""
+    def __init__(self):
+        super().__init__()
+        self.url = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in {"img", "source"}:
+            return
+        a = dict(attrs)
+        srcset = a.get("srcset") or a.get("data-srcset")
+        if srcset:
+            # il candidato più grande dello srcset
+            cand = [c.strip().split(" ") for c in srcset.split(",") if c.strip()]
+            cand.sort(key=lambda c: float(c[1].rstrip("wx")) if len(c) > 1 and c[1].rstrip("wx").replace(".", "").isdigit() else 0)
+            if cand:
+                self.url.append(cand[-1][0])
+                return
+        for k in ("src", "data-src"):
+            if a.get(k) and not a[k].startswith("data:"):
+                self.url.append(a[k])
+                return
+
+
+def immagini_extra(html, base_url, esclusa=None, massimo=3):
+    """Salva in out/extra-N.jpg fino a 3 immagini grandi e orizzontali della pagina ufficiale (non la copertina)."""
+    from PIL import Image
+    import io
+    for vecchia in OUT.glob("extra-*.jpg"):
+        vecchia.unlink()
+    p = _Img()
+    p.feed(html)
+    visti, n = {esclusa}, 0
+    for u in p.url:
+        u = urllib.parse.urljoin(base_url, u)
+        if u in visti or u.lower().split("?")[0].endswith((".svg", ".gif")):
+            continue
+        visti.add(u)
+        try:
+            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (compatible; profilo-ig-ai)"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                dati = r.read(15_000_000)
+            im = Image.open(io.BytesIO(dati)).convert("RGB")
+        except Exception:
+            continue
+        w, h = im.size
+        if w < 800 or not 1.0 <= w / h <= 2.4:
+            continue
+        n += 1
+        im.save(OUT / f"extra-{n}.jpg", quality=92)
+        if n >= massimo:
+            break
+    return n
+
+
 def immagine_copertina(html, base_url):
     m = _Meta()
     m.feed(html)
@@ -64,6 +119,10 @@ def da_fonte(post):
     with urllib.request.urlopen(urllib.request.Request(url, headers=req), timeout=30) as r:
         pagina = r.read(1_500_000).decode("utf-8", "replace")
     img = immagine_copertina(pagina, url)
+    try:
+        print(f"Immagini per le slide: {immagini_extra(pagina, url, esclusa=img)}")
+    except Exception as exc:
+        print(f"[foto] immagini per le slide non disponibili: {exc}", file=sys.stderr)
     if not img:
         return None
     with urllib.request.urlopen(urllib.request.Request(img, headers=req), timeout=60) as r:

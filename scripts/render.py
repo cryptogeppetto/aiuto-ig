@@ -161,6 +161,7 @@ def compila(post, brand, nome_variante, foto=None):
     return testo
 
 
+GRAFICA = ("arancio", "nero", "nero", "beige", "beige")  # slide grafica: fondo arancio
 SFONDI = [("nero", "beige", "arancio", "nero", "arancio"), ("beige", "nero", "arancio", "nero", "arancio")]  # sfondo, testo, accento, testo su accento, evidenziato
 
 
@@ -175,9 +176,9 @@ def dimensione_slide(senza_ast):
     return 104 if n <= 20 else 88 if n <= 32 else 74
 
 
-def compila_slide(brand, k, titolo, testo="", umore="neutro", commento="", conta="", numero=None, chiusura=False, fonte="", anteprima=None):
+def compila_slide(brand, k, titolo, testo="", umore="neutro", commento="", conta="", numero=None, chiusura=False, fonte="", anteprima=None, tipo="testo"):
     pal = brand["palette"]
-    bg, fg, acc, acc_fg, hl = (pal[x] for x in SFONDI[k % 2])
+    bg, fg, acc, acc_fg, hl = (pal[x] for x in (GRAFICA if tipo == "grafica" else SFONDI[k % 2]))
     _, masc = colori(brand, "arancio")
     valori = {
         "BG": bg, "FG": fg, "ACC": acc, "ACC_FG": acc_fg, "HL": hl,
@@ -192,8 +193,9 @@ def compila_slide(brand, k, titolo, testo="", umore="neutro", commento="", conta
         "CHIUSURA_HTML": (f'<div class="fonte"><span>Fonte:</span> {html.escape(fonte)}</div><div class="handle">{html.escape(brand["handle"])}</div>' if chiusura else ""),
         "COMMENTO": html.escape(commento),
         "MASC": "240" if chiusura else "110",
-        "MASC_DISP": "block" if commento else "none",  # la mascotte compare solo dove ha un commento da fare (mai nella chiusura)
+        "MASC_DISP": "block" if (commento or tipo == "grafica") else "none",  # la mascotte compare solo dove ha un commento da fare (mai nella chiusura)
         "PERSONAGGIO": personaggio_svg(umore if umore in UMORI else "neutro", masc),
+        "CLASSE_SLIDE": "s-" + tipo,
         "ANTEPRIMA_HTML": (f'<div class="anteprima{" senza-play" if len(anteprima) > 2 and anteprima[2] else ""}"><img src="{Path(anteprima[0]).resolve().as_uri()}"><div class="play"><i></i></div></div>'
                            f'<div class="dove">{html.escape(anteprima[1])}</div>' if anteprima else ""),
     }
@@ -301,10 +303,34 @@ def main():
             lavori.append((compila_slide(brand, 0, post.get("video_titolo") or "Guarda la *demo*", "", conta=f"2/{tot}",
                                          anteprima=(fotogramma, dove)), dst.with_name("slide-video.jpg")))
             media.append({"tipo": "immagine", "file": "slide-video.jpg"})
+        # alterna testo, foto e grafica: mai due slide di solo testo di fila
+        foto_extra = sorted(dst.parent.glob("extra-*.jpg"))
+        prec = "visivo" if extra else "testo"
+        ultimo_visivo = None
         for i, s in enumerate(slide, start=1):
+            tipo = s.get("tipo")
+            if tipo == "foto" and not foto_extra:
+                tipo = None
+            if not tipo:
+                if prec != "testo":
+                    tipo = "testo"
+                elif s.get("commento") and ultimo_visivo != "grafica":
+                    tipo = "grafica"
+                elif foto_extra:
+                    tipo = "foto"
+                elif s.get("commento"):
+                    tipo = "grafica"
+                else:
+                    tipo = "testo"
+            ant = None
+            if tipo == "foto":
+                img = foto_extra.pop(0)
+                ant = (img, s.get("credito_immagine") or f"Immagine: {post['fonte_nome']}", True)
             nome = f"slide-{i + 1}.jpg"
             lavori.append((compila_slide(brand, i, s["titolo"], s["testo"], s.get("umore", "neutro"), s.get("commento", ""),
-                                         conta=f"{i + 1 + extra}/{tot}"), dst.with_name(nome)))  # niente numero grande: basta il contatore in alto
+                                         conta=f"{i + 1 + extra}/{tot}", anteprima=ant, tipo=tipo), dst.with_name(nome)))  # niente numero grande: basta il contatore in alto
+            prec = "testo" if tipo == "testo" else "visivo"
+            ultimo_visivo = tipo if tipo != "testo" else ultimo_visivo
             media.append({"tipo": "immagine", "file": nome})
         nome = f"slide-{tot}.jpg"
         lavori.append((compila_slide(brand, len(slide) + 1, "Ti è stato utile?\n*Salvalo* e segui AIuto.", "Una notizia sull'IA al giorno,\nspiegata chiara.",

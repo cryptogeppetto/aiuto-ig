@@ -132,6 +132,16 @@ def prepara(origine, inizio=0.0):
         converti(origine, OUT / "video.mp4")
 
 
+def fotogrammi_extra(origine):
+    """Due fotogrammi del video (a 40% e 75%) come immagini per le slide con foto, solo se orizzontale."""
+    if not orizzontale(origine):
+        return
+    tot = durata(origine)
+    for n, quota in enumerate((0.4, 0.75), start=1):
+        subprocess.run(["ffmpeg", "-y", "-ss", f"{tot * quota:.2f}", "-i", str(origine), "-frames:v", "1", "-q:v", "2",
+                        str(OUT / f"extra-v{n}.jpg")], capture_output=True)
+
+
 def scarica(url, dst):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; profilo-ig-ai)"})
     with urllib.request.urlopen(req, timeout=90) as r:
@@ -186,6 +196,7 @@ def main():
         print("Video troppo corto: lo salto.")
         return
     prepara(grezzo)
+    fotogrammi_extra(grezzo)
     grezzo.unlink(missing_ok=True)
     post["didascalia"] = post["didascalia"].rstrip() + "\n" + credito
     post["video_esterno"] = {**post.get("video_esterno", {}), "credito": credito}
@@ -198,6 +209,7 @@ def da_file(file, inizio=0.0, secondi=10):
     global MAX_SECONDI
     MAX_SECONDI = secondi
     prepara(Path(file), inizio)
+    fotogrammi_extra(Path(file))
     print("Pronto out/video-clip.mp4 (o out/video.mp4): ora rilancia render.py.")
 
 
