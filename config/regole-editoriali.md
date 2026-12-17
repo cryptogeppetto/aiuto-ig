@@ -14,6 +14,7 @@ Non sono programmatori. Usano ChatGPT, Claude, Gemini, Midjourney, Canva e simil
 - Meglio ancora: non spiegare la parola, dì direttamente cosa significa per chi legge. Non "ha pesi aperti" ma "si può scaricare gratis e usare sul proprio computer". Non "costa 0,21 dollari per milione di token" ma "costa molto meno dei concorrenti" (solo se la fonte lo permette).
 - Niente sigle e numeri tecnici (95B, 7B, $/milione di token, punteggi di test). Un numero entra solo se chi legge lo capisce al volo (un prezzo al mese, una data, un "gratis").
 - Ogni slide risponde a una domanda di chi legge: cos'è, a cosa mi serve, posso provarlo, quanto costa, dov'è il trucco.
+- Dai spazio agli esempi pratici: almeno una slide mostra cosa ci si fa davvero ("gli chiedi X e ti restituisce Y", "un grafico può usarlo per..."). Prendi gli esempi dalla fonte (demo, casi d'uso, immagini o video di esempio). Se la fonte non ne ha, puoi proporre un uso concreto ma presentalo come idea ("si potrebbe usare per..."), mai come fatto.
 - Se una notizia interessa solo a sviluppatori o aziende tecniche e non si riesce a dire cosa cambia per chi lavora con design e comunicazione, scartala e scegli un'altra.
 
 ## Cosa scegliere
