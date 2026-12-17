@@ -1,0 +1,48 @@
+{
+  "pubblica": true,
+  "formato": "carosello",
+  "titolo": "Mistral regala *due nuove IA* da scaricare",
+  "corpo": "Si scaricano gratis e girano su un computer proprio. Una delle due è fatta per scrivere codice.",
+  "tema": "modello",
+  "immagine_query": "circuit board close up",
+  "umore": "pensieroso",
+  "commento": "Utile, ma non a tutti.",
+  "slide": [
+    {
+      "titolo": "Cosa vuol dire *scaricare* un'IA",
+      "testo": "ChatGPT o Claude li usi sul sito di chi li ha fatti. Questi due invece si possono scaricare e far girare su un computer proprio, senza mandare i dati a nessuno."
+    },
+    {
+      "titolo": "A chi *servono* davvero",
+      "testo": "A chi costruisce app e servizi con l'IA. Flash è pensato per scrivere codice. Se fai grafica o testi, da domani per te non cambia niente.",
+      "umore": "neutro",
+      "commento": "Almeno è chiaro."
+    },
+    {
+      "titolo": "Si possono anche *noleggiare*",
+      "testo": "Chi non vuole installarli li usa a consumo dal sito di Mistral, a prezzi molto bassi. Sono ancora in anteprima: prezzi e funzioni possono cambiare."
+    },
+    {
+      "titolo": "Dov'è *il trucco*",
+      "testo": "I confronti con gli altri modelli li ha fatti Mistral stessa. Prove indipendenti per ora non ce ne sono.",
+      "umore": "scettico",
+      "commento": "Prima li provo, poi ci credo."
+    }
+  ],
+  "didascalia": "Mistral, l'azienda francese di IA, ha presentato Mistral 5 Nano e Mistral 5 Flash: due modelli che chiunque può scaricare gratis.\nPer chi lavora con design e comunicazione non cambia molto da subito, servono soprattutto a chi sviluppa app. Però un'IA europea che si può usare senza mandare i dati fuori è una buona notizia.\nFonte e immagine: Mistral\nVideo: Mistral, dal suo canale YouTube",
+  "hashtag": [
+    "#intelligenzaartificiale",
+    "#ia",
+    "#mistralai",
+    "#novitàia"
+  ],
+  "fonte_nome": "Mistral",
+  "fonte_url": "https://mistral.ai/news/mistral-5/",
+  "verifica": "Riscrittura del post del 17/12 con le regole contro il gergo; fatti presi dal post verificato sulla pagina di Mistral.",
+  "video_titolo": "Questa scena 3D *l’ha programmata l’IA*",
+  "video_esterno": {
+    "dove": "YouTube",
+    "fonte": "Mistral",
+    "credito": "Video: Mistral, dal suo canale YouTube"
+  }
+}
