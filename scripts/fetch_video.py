@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Cerca un video nella pagina ufficiale della notizia e, se c'è, lo mette come seconda slide del carosello.
+"""Cerca un video nella pagina ufficiale della notizia: out/video.mp4 (spezzone) oppure out/fotogramma.jpg (anteprima).
+Va lanciato prima di render.py, che li mette come seconda slide del carosello.
 
 Regole:
 - solo nei caroselli, e solo se la pagina della notizia è di una fonte ufficiale (stessi domini delle immagini);
@@ -78,6 +79,18 @@ def spezzone_youtube(url, dst):
         raise RuntimeError("spezzone non scaricato")
 
 
+def fotogramma_youtube(vid, dst):
+    """Immagine di anteprima del video (quella che YouTube mostra a tutti). Vero se salvata."""
+    for qual in ("maxresdefault", "sddefault", "hqdefault"):
+        try:
+            scarica(f"https://i.ytimg.com/vi/{vid}/{qual}.jpg", dst)
+            if dst.stat().st_size > 5000:
+                return True
+        except Exception:
+            continue
+    return False
+
+
 def durata(file):
     r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(file)],
                        capture_output=True, text=True)
@@ -111,6 +124,7 @@ def main():
     post_path = OUT / "post.json"
     post = json.loads(post_path.read_text(encoding="utf-8"))
     (OUT / "video.mp4").unlink(missing_ok=True)
+    (OUT / "fotogramma.jpg").unlink(missing_ok=True)
     if not post.get("pubblica") or post.get("formato") != "carosello":
         return
     url = post.get("fonte_url", "")
@@ -121,7 +135,8 @@ def main():
         pagina = r.read(1_500_000).decode("utf-8", "replace")
     trovati = trova_video(pagina, url)
     grezzo = OUT / "video-originale.mp4"
-    credito = f"Video: {post.get('fonte_nome', 'fonte ufficiale')}"
+    nome = post.get("fonte_nome", "fonte ufficiale")
+    credito = f"Video: {nome}"
     if trovati:
         scarica(trovati[0], grezzo)
     else:
@@ -129,22 +144,30 @@ def main():
         if not esterno:
             print("Nessun video nella pagina della notizia.")
             return
-        spezzone_youtube(esterno, grezzo)
-        dove = "dal suo canale YouTube" if "youtu" in esterno else "dal suo profilo X"
-        credito = f"Video: {post.get('fonte_nome', 'fonte ufficiale')}, {dove}"
+        su_youtube = "youtu" in esterno
+        dove = "YouTube" if su_youtube else "X"
+        credito = f"Video: {nome}, dal suo canale {dove}" if su_youtube else f"Video: {nome}, dal suo profilo X"
+        try:
+            spezzone_youtube(esterno, grezzo)
+        except Exception as exc:
+            print(f"Spezzone non scaricato ({exc}): provo con il fotogramma.")
+            m = YT_ID.search(esterno)
+            if not m or not fotogramma_youtube(m.group(1), OUT / "fotogramma.jpg"):
+                print("Niente fotogramma: il post esce senza video.")
+                return
+            post["video_esterno"] = {"dove": dove, "fonte": nome}
+            post["didascalia"] = post["didascalia"].rstrip() + f"\nIl video completo è sul canale YouTube di {nome}. Immagine: {nome}"
+            post_path.write_text(json.dumps(post, ensure_ascii=False, indent=2), encoding="utf-8")
+            print("Fotogramma salvato: diventa la seconda slide.")
+            return
     if durata(grezzo) < 3:
         print("Video troppo corto: lo salto.")
         return
     converti(grezzo, OUT / "video.mp4")
     grezzo.unlink(missing_ok=True)
-
-    media_path = OUT / "media.json"
-    media = json.loads(media_path.read_text(encoding="utf-8"))
-    media.insert(1, {"tipo": "video", "file": "video.mp4"})
-    media_path.write_text(json.dumps(media, ensure_ascii=False, indent=2), encoding="utf-8")
     post["didascalia"] = post["didascalia"].rstrip() + "\n" + credito
     post_path.write_text(json.dumps(post, ensure_ascii=False, indent=2), encoding="utf-8")
-    print("Video aggiunto come seconda slide.")
+    print("Video pronto: diventa la seconda slide.")
 
 
 if __name__ == "__main__":

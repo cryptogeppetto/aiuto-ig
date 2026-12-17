@@ -66,7 +66,7 @@ Slide interne (campo `slide`, ognuna con `titolo`, `testo`, e facoltativi `umore
 - `testo`: massimo 220 caratteri, frasi corte, solo fatti presenti nella fonte.
 - `commento` (massimo 40 caratteri) solo sulle slide dove Quadro ha davvero qualcosa da dire; `umore` coerente con quella slide.
 - Niente ripetizioni della copertina. L'ultima slide è fissa ("Ti è stato utile? Salvalo e segui AIuto."): non scriverla.
-- Se la pagina della notizia ha un video ufficiale, il sistema lo mette da solo come seconda slide: non devi fare nulla.
+- Se la pagina della notizia ha un video ufficiale (anche incorporato da YouTube), il sistema lo mette da solo come seconda slide: uno spezzone di 10 secondi oppure, se non riesce a scaricarlo, un fotogramma con la scritta "il video è sul canale di...". Tu scrivi solo il campo facoltativo `video_titolo` (massimo 50 caratteri, con *asterischi* come gli altri titoli) che dice cosa si vede nel video ("Notre-Dame *ricostruita* in 3D"). Se la pagina ha più video, scegli la notizia pensando al primo.
 
 ## Come scrivere
 
@@ -110,6 +110,7 @@ Rispondi solo con un JSON valido, senza testo prima o dopo:
   "immagine_query": "robot hand keyboard",
   "umore": "scettico",
   "commento": "...",
+  "video_titolo": "facoltativo, cosa si vede nel video",
   "slide": [
     {"titolo": "Cosa *cambia* davvero", "testo": "...", "umore": "pensieroso", "commento": "..."},
     {"titolo": "...", "testo": "..."}

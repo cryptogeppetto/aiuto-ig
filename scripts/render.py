@@ -175,7 +175,7 @@ def dimensione_slide(senza_ast):
     return 104 if n <= 20 else 88 if n <= 32 else 74
 
 
-def compila_slide(brand, k, titolo, testo="", umore="neutro", commento="", conta="", numero=None, chiusura=False, fonte=""):
+def compila_slide(brand, k, titolo, testo="", umore="neutro", commento="", conta="", numero=None, chiusura=False, fonte="", anteprima=None):
     pal = brand["palette"]
     bg, fg, acc, acc_fg, hl = (pal[x] for x in SFONDI[k % 2])
     _, masc = colori(brand, "arancio")
@@ -194,6 +194,8 @@ def compila_slide(brand, k, titolo, testo="", umore="neutro", commento="", conta
         "MASC": "240" if chiusura else "110",
         "MASC_DISP": "block" if commento else "none",  # la mascotte compare solo dove ha un commento da fare (mai nella chiusura)
         "PERSONAGGIO": personaggio_svg(umore if umore in UMORI else "neutro", masc),
+        "ANTEPRIMA_HTML": (f'<div class="anteprima"><img src="{Path(anteprima[0]).resolve().as_uri()}"><div class="play"><i></i></div></div>'
+                           f'<div class="dove">{html.escape(anteprima[1])}</div>' if anteprima else ""),
     }
     pagina = (ROOT / "templates" / "slide.html").read_text(encoding="utf-8")
     for key, val in valori.items():
@@ -250,11 +252,23 @@ def main():
     media = [{"tipo": "immagine", "file": dst.name}]
     if post.get("formato") == "carosello":
         slide = post["slide"]
-        tot = len(slide) + 2
+        # seconda slide facoltativa: lo spezzone video o il fotogramma preparati da fetch_video.py
+        video = dst.parent / "video.mp4"
+        fotogramma = dst.parent / "fotogramma.jpg"
+        extra = 1 if (video.exists() or fotogramma.exists()) else 0
+        tot = len(slide) + 2 + extra
+        if video.exists():
+            media.append({"tipo": "video", "file": video.name})
+        elif fotogramma.exists():
+            info = post.get("video_esterno") or {}
+            dove = f"Il video è sul canale {info.get('dove', 'YouTube')} di {info.get('fonte', post['fonte_nome'])}"
+            lavori.append((compila_slide(brand, 0, post.get("video_titolo") or "Guarda la *demo*", "", conta=f"2/{tot}",
+                                         anteprima=(fotogramma, dove)), dst.with_name("slide-video.jpg")))
+            media.append({"tipo": "immagine", "file": "slide-video.jpg"})
         for i, s in enumerate(slide, start=1):
             nome = f"slide-{i + 1}.jpg"
             lavori.append((compila_slide(brand, i, s["titolo"], s["testo"], s.get("umore", "neutro"), s.get("commento", ""),
-                                         conta=f"{i + 1}/{tot}", numero=i), dst.with_name(nome)))
+                                         conta=f"{i + 1 + extra}/{tot}", numero=i), dst.with_name(nome)))
             media.append({"tipo": "immagine", "file": nome})
         nome = f"slide-{tot}.jpg"
         lavori.append((compila_slide(brand, len(slide) + 1, "Ti è stato utile?\n*Salvalo* e segui AIuto.", "Una notizia sull'IA al giorno,\nspiegata chiara.",

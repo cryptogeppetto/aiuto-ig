@@ -51,6 +51,13 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: python scripts/fetch_image.py || true
 
+      - name: Video della notizia (facoltativo)
+        if: steps.raccolta.outputs.vuoto != '1'
+        run: |
+          pip install -q -U yt-dlp
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          python scripts/fetch_video.py || true
+
       - name: Immagini
         id: immagini
         if: steps.raccolta.outputs.vuoto != '1'
@@ -58,13 +65,6 @@ jobs:
           pip install playwright
           python -c "import json,sys; sys.exit(0 if json.load(open('out/post.json')).get('pubblica') else 3)" || { echo "Nessun post oggi"; echo "niente=1" >> "$GITHUB_OUTPUT"; exit 0; }
           python scripts/render.py
-
-      - name: Video della notizia (facoltativo)
-        if: steps.raccolta.outputs.vuoto != '1' && steps.immagini.outputs.niente != '1'
-        run: |
-          pip install -q -U yt-dlp
-          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
-          python scripts/fetch_video.py || true
 
       - name: Pubblicazione
         if: steps.raccolta.outputs.vuoto != '1' && steps.immagini.outputs.niente != '1'

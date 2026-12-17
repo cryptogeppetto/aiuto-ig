@@ -42,7 +42,7 @@ jobs:
           ls -la out
       - name: Salva sul ramo prova-video
         run: |
-          rm -rf /tmp/p && mkdir -p /tmp/p && cp out/*.mp4 out/post.json /tmp/p/ 2>/dev/null || true
+          rm -rf /tmp/p && mkdir -p /tmp/p && cp out/*.mp4 out/*.jpg out/post.json /tmp/p/ 2>/dev/null || true
           git -C /tmp/p init -q -b prova-video
           git -C /tmp/p -c user.name=bot -c user.email=bot@users.noreply.github.com add -A
           git -C /tmp/p -c user.name=bot -c user.email=bot@users.noreply.github.com commit -q -m "Prova video"
