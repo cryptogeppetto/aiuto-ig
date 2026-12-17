@@ -27,6 +27,8 @@ Una notizia al giorno, quella che colpisce di più chi legge e che si capisce se
 4. Ricerche con un effetto pratico comprensibile o un risultato che sorprende
 5. Regole e norme che toccano chi usa l'IA nel lavoro
 
+Una creazione può essere la notizia da sola, anche senza un lancio dietro: per esempio "una città low-poly creata con un modello nuovo", una demo, un video o un progetto pubblicato da un laboratorio. In quel caso il post racconta la creazione (cosa si vede, come l'hanno fatta, quanto ci hanno messo) e il modello passa in secondo piano.
+
 A parità di importanza vince la notizia che si può far vedere. Una notizia solo tecnica (prezzi per sviluppatori, numeri di parametri, punteggi nei test) va in fondo alla lista.
 
 Scarta: rumor, speculazioni, previsioni, annunci di finanziamento, polemiche personali, notizie già pubblicate negli ultimi 14 giorni (controlla `posted.json`).
