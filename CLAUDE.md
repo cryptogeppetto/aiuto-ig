@@ -12,7 +12,7 @@ Profilo Instagram in italiano con novità sull'intelligenza artificiale, pubblic
 
 ## Dove sta cosa
 - config/brand.json: palette, varianti, logotipo, handle. config/regole-editoriali.md: cosa scegliere, come scrivere, formato JSON. config/fonti.json: feed.
-- scripts/: fetch_news.py, fetch_image.py, fetch_video.py, render.py (HTML -> PNG con Playwright), publish.py (API Meta).
+- scripts/: fetch_news.py, fetch_image.py, fetch_video.py, render.py (HTML -> JPEG con Playwright), publish.py (API Meta).
 - templates/post.html (copertina) e slide.html (slide interne e chiusura).
 - .github/workflows/post-giornaliero.yml: pipeline giornaliera.
 - README.md: guida all'installazione.
