@@ -63,10 +63,10 @@ def personaggio_svg(umore, col):
 def dimensione_titolo(testo):
     n = len(testo)
     if n <= 35:
-        return 72
+        return 82
     if n <= 55:
-        return 62
-    return 54
+        return 72
+    return 62
 
 
 def scegli_variante(post, brand, forzata=None):
