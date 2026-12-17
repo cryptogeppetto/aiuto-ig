@@ -1,0 +1,54 @@
+name: Pubblica un post approvato
+
+# Pubblica su Instagram un post già pronto e approvato da Matteo, preso dal ramo "preparati" (cartella = data).
+# Non rifà niente: usa esattamente i file che Matteo ha visto.
+on:
+  workflow_dispatch:
+    inputs:
+      cartella:
+        description: "Cartella sul ramo preparati (es. 2026-12-18)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: post-giornaliero
+  cancel-in-progress: false
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: File approvati
+        env:
+          CARTELLA: ${{ inputs.cartella }}
+        run: |
+          git fetch -q origin preparati
+          mkdir -p out
+          git archive origin/preparati "$CARTELLA" | tar -x -C /tmp
+          cp /tmp/"$CARTELLA"/* out/
+          ls -la out
+      - name: Pubblicazione
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          PUBLISH_MODE: auto
+          CARTELLA: ${{ inputs.cartella }}
+        run: |
+          rm -rf /tmp/media && mkdir -p "/tmp/media/$CARTELLA"
+          for f in $(python -c "import json; print(' '.join(m['file'] for m in json.load(open('out/media.json'))))"); do cp "out/$f" "/tmp/media/$CARTELLA/"; done
+          git -C /tmp/media init -q -b media
+          git -C /tmp/media -c user.name=bot -c user.email=bot@users.noreply.github.com add -A
+          git -C /tmp/media -c user.name=bot -c user.email=bot@users.noreply.github.com commit -q -m "Media del $CARTELLA"
+          git -C /tmp/media push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" media
+          sleep 30
+          MEDIA_BASE_URL="https://raw.githubusercontent.com/${{ github.repository }}/media/$CARTELLA" python scripts/publish.py
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add posted.json && git commit -m "Registro: pubblicato $CARTELLA" && git push || true
