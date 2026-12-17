@@ -194,7 +194,7 @@ def compila_slide(brand, k, titolo, testo="", umore="neutro", commento="", conta
         "MASC": "240" if chiusura else "110",
         "MASC_DISP": "block" if commento else "none",  # la mascotte compare solo dove ha un commento da fare (mai nella chiusura)
         "PERSONAGGIO": personaggio_svg(umore if umore in UMORI else "neutro", masc),
-        "ANTEPRIMA_HTML": (f'<div class="anteprima"><img src="{Path(anteprima[0]).resolve().as_uri()}"><div class="play"><i></i></div></div>'
+        "ANTEPRIMA_HTML": (f'<div class="anteprima{" senza-play" if len(anteprima) > 2 and anteprima[2] else ""}"><img src="{Path(anteprima[0]).resolve().as_uri()}"><div class="play"><i></i></div></div>'
                            f'<div class="dove">{html.escape(anteprima[1])}</div>' if anteprima else ""),
     }
     pagina = (ROOT / "templates" / "slide.html").read_text(encoding="utf-8")
@@ -216,6 +216,27 @@ def controlla(post):
         for s in slide:
             if len(s["titolo"].replace("*", "")) > 50 or len(s["testo"]) > 220 or len(s.get("commento", "")) > 40:
                 sys.exit("Una slide ha titolo, testo o commento troppo lunghi: il post non viene generato.")
+
+
+def componi_video(cornice, clip, dst):
+    """Mette lo spezzone nel riquadro verde della cornice (trovato leggendo i pixel) e salva un mp4 1080x1350 senza audio."""
+    import subprocess
+    from PIL import Image
+    im = Image.open(cornice).convert("RGB")
+    w, h = im.size
+    px = im.load()
+    verdi = [(x, y) for y in range(0, h, 2) for x in range(0, w, 2) if px[x, y][1] > 200 and px[x, y][0] < 60 and px[x, y][2] < 60]
+    if not verdi:
+        raise RuntimeError("riquadro del video non trovato")
+    # il campionamento è a passo 2: allargo di 2 pixel per lato così il verde non resta sui bordi
+    x0, y0 = max(min(p[0] for p in verdi) - 2, 0), max(min(p[1] for p in verdi) - 2, 0)
+    x1, y1 = min(max(p[0] for p in verdi) + 4, w), min(max(p[1] for p in verdi) + 4, h)
+    bw, bh = (x1 - x0) // 2 * 2, (y1 - y0) // 2 * 2
+    filtro = (f"[1:v]scale={bw}:{bh}:force_original_aspect_ratio=increase,crop={bw}:{bh},setsar=1[v];"
+              f"[0:v][v]overlay={x0}:{y0}:shortest=1,fps=30,format=yuv420p[out]")
+    subprocess.run(["ffmpeg", "-y", "-loop", "1", "-i", str(cornice), "-i", str(clip), "-filter_complex", filtro, "-map", "[out]",
+                    "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-movflags", "+faststart", str(dst)],
+                   check=True, capture_output=True)
 
 
 def scatta(lavori, w, h):
@@ -255,9 +276,24 @@ def main():
         # seconda slide facoltativa: lo spezzone video o il fotogramma preparati da fetch_video.py
         video = dst.parent / "video.mp4"
         fotogramma = dst.parent / "fotogramma.jpg"
-        extra = 1 if (video.exists() or fotogramma.exists()) else 0
+        clip = dst.parent / "video-clip.mp4"
+        extra = 1 if (video.exists() or fotogramma.exists() or clip.exists()) else 0
         tot = len(slide) + 2 + extra
-        if video.exists():
+        clip = dst.parent / "video-clip.mp4"
+        if clip.exists():
+            # cornice come le altre slide (titolo e credito), il video va nel riquadro 16:9
+            info = post.get("video_esterno") or {}
+            dove = info.get("credito") or f"Video: {post['fonte_nome']}"
+            segnaposto = dst.parent / "_segnaposto.png"
+            from PIL import Image
+            Image.new("RGB", (16, 9), (0, 255, 0)).save(segnaposto)
+            cornice = dst.parent / "_cornice-video.png"
+            scatta([(compila_slide(brand, 0, post.get("video_titolo") or "Guarda la *demo*", "", conta=f"2/{tot}",
+                                   anteprima=(segnaposto, dove, True)), cornice)],
+                   brand["formato"]["larghezza"], brand["formato"]["altezza"])
+            componi_video(cornice, clip, video)
+            media.append({"tipo": "video", "file": video.name})
+        elif video.exists():
             media.append({"tipo": "video", "file": video.name})
         elif fotogramma.exists():
             info = post.get("video_esterno") or {}

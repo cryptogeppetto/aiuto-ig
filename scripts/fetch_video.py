@@ -111,6 +111,27 @@ def converti(origine, destinazione):
     subprocess.run(cmd, check=True, capture_output=True)
 
 
+def orizzontale(file):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(file)],
+                       capture_output=True, text=True)
+    try:
+        w, h = (int(v) for v in r.stdout.strip().split(",")[:2])
+        return w / h >= 1.3
+    except ValueError:
+        return False
+
+
+def prepara(origine, inizio=0.0):
+    """Video orizzontale -> out/video-clip.mp4 (render.py lo mette nella cornice con titolo e credito).
+    Verticale o quadrato -> out/video.mp4 già in 4:5 con lo sfondo sfocato."""
+    (OUT / "video-clip.mp4").unlink(missing_ok=True)
+    if orizzontale(origine):
+        subprocess.run(["ffmpeg", "-y", "-ss", str(inizio), "-i", str(origine), "-t", str(MAX_SECONDI), "-an", "-c:v", "libx264",
+                        "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", str(OUT / "video-clip.mp4")], check=True, capture_output=True)
+    else:
+        converti(origine, OUT / "video.mp4")
+
+
 def scarica(url, dst):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; profilo-ig-ai)"})
     with urllib.request.urlopen(req, timeout=90) as r:
@@ -125,6 +146,7 @@ def main():
     post = json.loads(post_path.read_text(encoding="utf-8"))
     (OUT / "video.mp4").unlink(missing_ok=True)
     (OUT / "fotogramma.jpg").unlink(missing_ok=True)
+    (OUT / "video-clip.mp4").unlink(missing_ok=True)
     if not post.get("pubblica") or post.get("formato") != "carosello":
         return
     url = post.get("fonte_url", "")
@@ -163,14 +185,26 @@ def main():
     if durata(grezzo) < 3:
         print("Video troppo corto: lo salto.")
         return
-    converti(grezzo, OUT / "video.mp4")
+    prepara(grezzo)
     grezzo.unlink(missing_ok=True)
     post["didascalia"] = post["didascalia"].rstrip() + "\n" + credito
+    post["video_esterno"] = {**post.get("video_esterno", {}), "credito": credito}
     post_path.write_text(json.dumps(post, ensure_ascii=False, indent=2), encoding="utf-8")
     print("Video pronto: diventa la seconda slide.")
 
 
+def da_file(file, inizio=0.0, secondi=10):
+    """Uso a mano, per un video scaricato da Matteo sul suo Mac: python scripts/fetch_video.py FILE [inizio] [secondi]"""
+    global MAX_SECONDI
+    MAX_SECONDI = secondi
+    prepara(Path(file), inizio)
+    print("Pronto out/video-clip.mp4 (o out/video.mp4): ora rilancia render.py.")
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        da_file(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 0.0, float(sys.argv[3]) if len(sys.argv) > 3 else 10)
+        sys.exit(0)
     try:
         main()
     except Exception as exc:  # il video è facoltativo
