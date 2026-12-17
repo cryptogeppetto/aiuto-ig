@@ -304,7 +304,7 @@ def main():
         for i, s in enumerate(slide, start=1):
             nome = f"slide-{i + 1}.jpg"
             lavori.append((compila_slide(brand, i, s["titolo"], s["testo"], s.get("umore", "neutro"), s.get("commento", ""),
-                                         conta=f"{i + 1 + extra}/{tot}", numero=i), dst.with_name(nome)))
+                                         conta=f"{i + 1 + extra}/{tot}"), dst.with_name(nome)))  # niente numero grande: basta il contatore in alto
             media.append({"tipo": "immagine", "file": nome})
         nome = f"slide-{tot}.jpg"
         lavori.append((compila_slide(brand, len(slide) + 1, "Ti è stato utile?\n*Salvalo* e segui AIuto.", "Una notizia sull'IA al giorno,\nspiegata chiara.",
