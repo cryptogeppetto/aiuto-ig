@@ -61,7 +61,10 @@ jobs:
 
       - name: Video della notizia (facoltativo)
         if: steps.raccolta.outputs.vuoto != '1' && steps.immagini.outputs.niente != '1'
-        run: python scripts/fetch_video.py || true
+        run: |
+          pip install -q -U yt-dlp
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          python scripts/fetch_video.py || true
 
       - name: Pubblicazione
         if: steps.raccolta.outputs.vuoto != '1' && steps.immagini.outputs.niente != '1'

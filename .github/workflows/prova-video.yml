@@ -1,0 +1,49 @@
+name: Prova video
+
+# Prova a mano lo scaricamento del video da una pagina ufficiale, senza Claude e senza pubblicare.
+# Il risultato finisce sul ramo "prova-video" (riscritto ogni volta).
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Pagina ufficiale della notizia"
+        required: true
+      fonte:
+        description: "Nome della fonte"
+        required: true
+        default: "Mistral"
+
+permissions:
+  contents: write
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Video
+        env:
+          URL: ${{ inputs.url }}
+          FONTE: ${{ inputs.fonte }}
+        run: |
+          pip install -q -U yt-dlp
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          mkdir -p out
+          python -c "import json,os; json.dump({'pubblica': True, 'formato': 'carosello', 'fonte_url': os.environ['URL'], 'fonte_nome': os.environ['FONTE'], 'didascalia': 'prova'}, open('out/post.json','w'))"
+          echo '[{"tipo": "immagine", "file": "post.jpg"}]' > out/media.json
+          python scripts/fetch_video.py
+          ls -la out
+      - name: Salva sul ramo prova-video
+        run: |
+          rm -rf /tmp/p && mkdir -p /tmp/p && cp out/*.mp4 out/post.json /tmp/p/ 2>/dev/null || true
+          git -C /tmp/p init -q -b prova-video
+          git -C /tmp/p -c user.name=bot -c user.email=bot@users.noreply.github.com add -A
+          git -C /tmp/p -c user.name=bot -c user.email=bot@users.noreply.github.com commit -q -m "Prova video"
+          git -C /tmp/p push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" prova-video

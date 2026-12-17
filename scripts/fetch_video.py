@@ -3,10 +3,13 @@
 
 Regole:
 - solo nei caroselli, e solo se la pagina della notizia è di una fonte ufficiale (stessi domini delle immagini);
-- il video viene preso solo se la pagina lo mette a disposizione come file (og:video, <video>, <source>): niente YouTube e simili;
+- prima cerca un file video nella pagina (og:video, <video>, <source>); se non c'è, prende circa 10 secondi
+  dal primo video YouTube incorporato nella pagina ufficiale (serve yt-dlp). Scelta di Matteo del 17/12/2026,
+  fatta sapendo che YouTube vieta lo scaricamento e che da GitHub spesso viene bloccato: se fallisce, si va avanti senza video;
 - viene adattato a 1080x1350 (4:5) senza tagliarlo: sta al centro su uno sfondo sfocato dello stesso video; massimo 30 secondi;
 - il credito va in didascalia. Non fallisce mai: senza video il carosello esce solo con le immagini."""
 import json
+import re
 import subprocess
 import sys
 import urllib.parse
@@ -41,6 +44,35 @@ def trova_video(html, base_url):
     p.feed(html)
     candidati = [urllib.parse.urljoin(base_url, u) for u in p.url]
     return [u for u in candidati if urllib.parse.urlparse(u).path.lower().endswith(ESTENSIONI)]
+
+
+YT_ID = re.compile(r'(?:youtube(?:-nocookie)?\.com/(?:embed/|watch\?v=|shorts/)|youtu\.be/)([A-Za-z0-9_-]{11})')
+SECONDI_YT = 10
+
+
+X_POST = re.compile(r'https?://(?:www\.)?(?:x|twitter)\.com/[A-Za-z0-9_]+/status/[0-9]+')
+
+
+def trova_youtube(html):
+    """Primo video YouTube incorporato o linkato nella pagina, come URL; altrimenti il primo post di X linkato (tentativo)."""
+    m = YT_ID.search(html)
+    if m:
+        return f"https://www.youtube.com/watch?v={m.group(1)}"
+    m = X_POST.search(html)
+    return m.group(0) if m else None
+
+
+def spezzone_youtube(url, dst):
+    """Scarica circa 10 secondi presi verso un terzo del video (gli inizi sono spesso loghi e titoli)."""
+    r = subprocess.run(["yt-dlp", "--js-runtimes", "node", "--no-playlist", "--print", "duration", url], capture_output=True, text=True, timeout=120)
+    try:
+        tot = float(r.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        tot = 0.0
+    inizio = max(0.0, min(tot * 0.3, tot - SECONDI_YT)) if tot else 0.0
+    subprocess.run(["yt-dlp", "--js-runtimes", "node", "--no-playlist", "-f", "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b",
+                    "--download-sections", f"*{inizio:.0f}-{inizio + SECONDI_YT:.0f}", "--force-keyframes-at-cuts",
+                    "--merge-output-format", "mp4", "-o", str(dst), url], check=True, capture_output=True, timeout=300)
 
 
 def durata(file):
@@ -85,11 +117,18 @@ def main():
     with urllib.request.urlopen(req, timeout=30) as r:
         pagina = r.read(1_500_000).decode("utf-8", "replace")
     trovati = trova_video(pagina, url)
-    if not trovati:
-        print("Nessun video nella pagina della notizia.")
-        return
-    grezzo = OUT / "video-originale"
-    scarica(trovati[0], grezzo)
+    grezzo = OUT / "video-originale.mp4"
+    credito = f"Video: {post.get('fonte_nome', 'fonte ufficiale')}"
+    if trovati:
+        scarica(trovati[0], grezzo)
+    else:
+        esterno = trova_youtube(pagina)
+        if not esterno:
+            print("Nessun video nella pagina della notizia.")
+            return
+        spezzone_youtube(esterno, grezzo)
+        dove = "dal suo canale YouTube" if "youtu" in esterno else "dal suo profilo X"
+        credito = f"Video: {post.get('fonte_nome', 'fonte ufficiale')}, {dove}"
     if durata(grezzo) < 3:
         print("Video troppo corto: lo salto.")
         return
@@ -100,7 +139,7 @@ def main():
     media = json.loads(media_path.read_text(encoding="utf-8"))
     media.insert(1, {"tipo": "video", "file": "video.mp4"})
     media_path.write_text(json.dumps(media, ensure_ascii=False, indent=2), encoding="utf-8")
-    post["didascalia"] = post["didascalia"].rstrip() + f"\nVideo: {post.get('fonte_nome', 'fonte ufficiale')}"
+    post["didascalia"] = post["didascalia"].rstrip() + "\n" + credito
     post_path.write_text(json.dumps(post, ensure_ascii=False, indent=2), encoding="utf-8")
     print("Video aggiunto come seconda slide.")
 
