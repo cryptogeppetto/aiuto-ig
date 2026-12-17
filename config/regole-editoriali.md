@@ -6,14 +6,27 @@ Queste regole vengono lette da Claude a ogni esecuzione. Modificale per cambiare
 
 Persone italiane che lavorano con creatività, comunicazione e design e vogliono capire cosa cambia con l'IA, senza gergo tecnico. Il profilo è provvisoriamente generalista con un'attenzione agli strumenti usabili davvero.
 
+Non sono programmatori. Usano ChatGPT, Claude, Gemini, Midjourney, Canva e simili, ma non sanno cosa sia un parametro o un token. La prova da fare su ogni testo: lo capirebbe un grafico che usa l'IA da qualche mese? Se no, va riscritto.
+
+## Niente gergo
+
+- Vietate, a meno di spiegarle subito con parole semplici: parametri, token, pesi (aperti o no), API, benchmark, GPU, inferenza, finestra di contesto, fine-tuning, open weights, agenti, LLM, modello multimodale.
+- Meglio ancora: non spiegare la parola, dì direttamente cosa significa per chi legge. Non "ha pesi aperti" ma "si può scaricare gratis e usare sul proprio computer". Non "costa 0,21 dollari per milione di token" ma "costa molto meno dei concorrenti" (solo se la fonte lo permette).
+- Niente sigle e numeri tecnici (95B, 7B, $/milione di token, punteggi di test). Un numero entra solo se chi legge lo capisce al volo (un prezzo al mese, una data, un "gratis").
+- Ogni slide risponde a una domanda di chi legge: cos'è, a cosa mi serve, posso provarlo, quanto costa, dov'è il trucco.
+- Se una notizia interessa solo a sviluppatori o aziende tecniche e non si riesce a dire cosa cambia per chi lavora con design e comunicazione, scartala e scegli un'altra.
+
 ## Cosa scegliere
 
-Una notizia al giorno, la più utile tra i candidati. Preferisci nell'ordine:
+Una notizia al giorno, quella che colpisce di più chi legge e che si capisce senza essere tecnici. Preferisci nell'ordine:
 
-1. Strumenti o funzioni nuove che una persona può provare subito
-2. Aggiornamenti di modelli e prodotti dei grandi laboratori (Anthropic, OpenAI, Google, Meta, Mistral)
-3. Ricerche con un effetto pratico comprensibile
-4. Regole e norme che toccano chi usa l'IA nel lavoro
+1. Cose nuove che si vedono: immagini, video, musica, voci, siti o app creati con un modello nuovo, demo che fanno dire "ma davvero?". Dai molto spazio a queste, soprattutto se la pagina ufficiale ha immagini o video da mostrare.
+2. Strumenti o funzioni nuove che una persona può provare subito, dentro app che già conosce o nuove ma facili
+3. Modelli nuovi dei grandi laboratori (Anthropic, OpenAI, Google, Meta, Mistral, ma anche Midjourney, Runway, Black Forest Labs, ElevenLabs e simili), raccontati da cosa sanno fare e non dalle specifiche tecniche
+4. Ricerche con un effetto pratico comprensibile o un risultato che sorprende
+5. Regole e norme che toccano chi usa l'IA nel lavoro
+
+A parità di importanza vince la notizia che si può far vedere. Una notizia solo tecnica (prezzi per sviluppatori, numeri di parametri, punteggi nei test) va in fondo alla lista.
 
 Scarta: rumor, speculazioni, previsioni, annunci di finanziamento, polemiche personali, notizie già pubblicate negli ultimi 14 giorni (controlla `posted.json`).
 
