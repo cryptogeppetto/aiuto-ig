@@ -70,9 +70,12 @@ def spezzone_youtube(url, dst):
     except (ValueError, IndexError):
         tot = 0.0
     inizio = max(0.0, min(tot * 0.3, tot - SECONDI_YT)) if tot else 0.0
-    subprocess.run(["yt-dlp", "--js-runtimes", "node", "--no-playlist", "-f", "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b",
+    r = subprocess.run(["yt-dlp", "--js-runtimes", "node", "--no-playlist", "-f", "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b",
                     "--download-sections", f"*{inizio:.0f}-{inizio + SECONDI_YT:.0f}", "--force-keyframes-at-cuts",
-                    "--merge-output-format", "mp4", "-o", str(dst), url], check=True, capture_output=True, timeout=300)
+                    "--merge-output-format", "mp4", "-o", str(dst), url], capture_output=True, text=True, timeout=300)
+    if r.returncode != 0:
+        print("yt-dlp:", "\n".join((r.stderr or r.stdout).strip().splitlines()[-6:]))
+        raise RuntimeError("spezzone non scaricato")
 
 
 def durata(file):
