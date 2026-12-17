@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<style>
+  /* Inter in locale: la versione di Google Fonts non ha la I con grazie (cv08) e "AIuto" si leggeva "Aluto" */
+  @font-face { font-family: 'Inter'; font-weight: 400; src: url('../templates/fonts/Inter-Regular.otf') format('opentype'); }
+  @font-face { font-family: 'Inter'; font-weight: 600; src: url('../templates/fonts/Inter-SemiBold.otf') format('opentype'); }
+  @font-face { font-family: 'Inter'; font-weight: 700; src: url('../templates/fonts/Inter-Bold.otf') format('opentype'); }
+  @font-face { font-family: 'Inter'; font-weight: 800; src: url('../templates/fonts/Inter-ExtraBold.otf') format('opentype'); }
+  :root { --bg: {{BG}}; --fg: {{FG}}; --acc: {{ACC}}; --acc-fg: {{ACC_FG}}; --hl: {{HL}}; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: {{W}}px; height: {{H}}px; }
+  body { background: var(--bg); color: var(--fg); font-family: '{{FONT}}', 'Helvetica Neue', Arial, sans-serif; position: relative; overflow: hidden; }
+  /* grana di carta */
+  body::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .10; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+
+  .alto { position: absolute; left: 56px; right: 56px; top: 56px; display: flex; justify-content: space-between; align-items: flex-start; }
+  .logo { display: flex; align-items: center; font-size: 40px; font-weight: 800; letter-spacing: -.02em; background: #1C1713; color: #F26A21; padding-right: 16px; }
+  .logo .rs { position: relative; top: -3px; }
+  .logo .ev { background: #F26A21; color: #1C1713; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center;
+    font-size: 36px; letter-spacing: -.01em; padding-bottom: 3px; margin-right: 10px; font-feature-settings: 'cv08' 1; }
+  .conta { font-size: 24px; font-weight: 700; letter-spacing: .04em; border: 2px solid var(--fg); padding: 0 16px; height: 64px; display: flex; align-items: center; }
+
+  .corpo { position: absolute; left: 56px; right: 56px; top: 150px; bottom: 210px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  .ai { font-feature-settings: 'cv08' 1; }
+  .num { width: 120px; height: 120px; background: var(--acc); color: var(--acc-fg); font-size: 68px; font-weight: 800; letter-spacing: -.03em; display: flex; align-items: center; justify-content: center; }
+  .titolo { margin-top: 52px; font-size: {{DIM_TITOLO}}px; line-height: 1.08; font-weight: 800; letter-spacing: -.03em; max-width: 930px; }
+  .titolo.senza-num { margin-top: 0; }
+  .titolo .h { color: var(--hl); }
+  .testo { margin-top: 40px; font-size: 46px; line-height: 1.3; font-weight: 400; max-width: 920px; }
+  .fonte { display: inline-block; margin-top: 44px; background: var(--fg); color: var(--bg); padding: 7px 14px; font-size: 22px; font-weight: 600; letter-spacing: .03em; }
+  .fonte span { font-weight: 400; opacity: .75; }
+  .handle { margin-top: 28px; font-size: 52px; font-weight: 800; letter-spacing: -.02em; color: var(--hl); }
+
+  .riga { position: absolute; left: 56px; right: 56px; bottom: 56px; display: flex; align-items: flex-end; justify-content: space-between; }
+  .fumetto { position: relative; flex: 1; margin-right: 4px; padding: 18px 58px 18px 24px; font-size: 27px; line-height: 1.3; font-weight: 700; }
+  .fumetto svg.cont { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+  .fumetto:empty { display: none; }
+  .masc { flex: none; margin-left: auto; width: {{MASC}}px; height: {{MASC}}px; }
+  .masc svg { width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+  <div class="alto">
+    <div class="logo"><span class="ev">{{LOGO_EV}}</span><span class="rs">{{LOGO_RS}}</span></div>
+    <div class="conta">{{CONTA}}</div>
+  </div>
+
+  <div class="corpo">
+    {{NUM_HTML}}
+    <h2 class="titolo{{CLASSE_TITOLO}}">{{TITOLO}}</h2>
+    {{TESTO_HTML}}
+    {{CHIUSURA_HTML}}
+  </div>
+
+  <div class="riga">
+    <div class="fumetto" id="fum">{{COMMENTO}}</div>
+    <div class="masc" id="masc" style="display:{{MASC_DISP}}">{{PERSONAGGIO}}</div>
+  </div>
+
+<script>
+  const fum = document.getElementById('fum'), masc = document.getElementById('masc');
+  function componi() {
+    if (fum.textContent.trim()) {
+      /* fumetto con solo il contorno, e la mascotte alta quanto lui */
+      masc.style.width = masc.style.height = '110px';
+      for (let i = 0; i < 4; i++) { const h = Math.round(fum.getBoundingClientRect().height); masc.style.width = masc.style.height = h + 'px'; }
+      const W = fum.offsetWidth, H = fum.offsetHeight, s = 34;
+      const pts = [[0,0],[W-s,0],[W-s,H-64],[W,H-30],[W-s,H-30],[W-s,H],[0,H]];
+      fum.insertAdjacentHTML('beforeend', '<svg class="cont" width="' + W + '" height="' + H + '"><polygon points="' + pts.map(q => q.join(',')).join(' ') + '" fill="none" stroke="' + getComputedStyle(document.body).color + '" stroke-width="2"/></svg>');
+    }
+    document.body.dataset.pronto = '1';
+  }
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(componi));
+  setTimeout(() => { if (!document.body.dataset.pronto) componi(); }, 3000);
+</script>
+</body>
+</html>

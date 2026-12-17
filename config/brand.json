@@ -1,0 +1,128 @@
+{
+  "nome_profilo": "AIuto",
+  "handle": "@aiuto.ia",
+  "_nota": "Nome e handle: @aiuto.ia risulta libero (verificato il 17/12/2026, da riconfermare al momento della creazione).",
+  "logotipo": {
+    "evidenziato": "AI",
+    "resto": "uto"
+  },
+  "font": "Inter",
+  "formato": {
+    "larghezza": 1080,
+    "altezza": 1350
+  },
+  "palette": {
+    "beige": "#F3E9D8",
+    "sabbia": "#E6D5B8",
+    "nero": "#1C1713",
+    "nero_caldo": "#2B241E",
+    "arancio": "#F26A21",
+    "bruno": "#8C7B66",
+    "bruno_scuro": "#5A1F05",
+    "beige_spento": "#9C8B75",
+    "pesca": "#F2C79B"
+  },
+  "_varianti_nota": "Le varianti ruotano ogni giorno nell'ordine di 'rotazione'. Un post può forzarne una con il campo 'variante'. 'duotone' = colori di ombre e luci della foto.",
+  "rotazione": [
+    "arancio",
+    "chiara",
+    "scura",
+    "arancio",
+    "chiara"
+  ],
+  "varianti": {
+    "chiara": {
+      "logo_bg": "arancio",
+      "logo_fg": "beige",
+      "titolo_bg": "beige",
+      "titolo_fg": "nero",
+      "evidenzia_bg": "arancio",
+      "evidenzia_fg": "nero",
+      "sotto_bg": "nero",
+      "sotto_fg": "beige",
+      "commento_bg": "sabbia",
+      "commento_fg": "nero",
+      "marcatore": "arancio",
+      "fonte_bg": "nero",
+      "fonte_fg": "beige",
+      "bordo": "beige",
+      "duotone": [
+        "nero_caldo",
+        "pesca"
+      ],
+      "fallback": [
+        "sabbia",
+        "beige",
+        "arancio",
+        "bruno"
+      ],
+      "mascotte": {
+        "corpo": "arancio",
+        "occhi": "beige",
+        "tratti": "nero"
+      }
+    },
+    "arancio": {
+      "logo_bg": "nero",
+      "logo_fg": "arancio",
+      "titolo_bg": "nero",
+      "titolo_fg": "beige",
+      "evidenzia_bg": "arancio",
+      "evidenzia_fg": "nero",
+      "sotto_bg": "beige",
+      "sotto_fg": "nero",
+      "commento_bg": "arancio",
+      "commento_fg": "nero",
+      "marcatore": "nero",
+      "fonte_bg": "beige",
+      "fonte_fg": "nero",
+      "bordo": "nero",
+      "duotone": [
+        "nero",
+        "arancio"
+      ],
+      "fallback": [
+        "arancio",
+        "nero_caldo",
+        "sabbia",
+        "bruno_scuro"
+      ],
+      "mascotte": {
+        "corpo": "arancio",
+        "occhi": "beige",
+        "tratti": "nero"
+      }
+    },
+    "scura": {
+      "logo_bg": "arancio",
+      "logo_fg": "nero",
+      "titolo_bg": "nero",
+      "titolo_fg": "beige",
+      "evidenzia_bg": "arancio",
+      "evidenzia_fg": "nero",
+      "sotto_bg": "beige",
+      "sotto_fg": "nero",
+      "commento_bg": "arancio",
+      "commento_fg": "nero",
+      "marcatore": "nero",
+      "fonte_bg": "beige",
+      "fonte_fg": "nero",
+      "bordo": "beige",
+      "duotone": [
+        "nero",
+        "beige"
+      ],
+      "fallback": [
+        "nero_caldo",
+        "nero",
+        "arancio",
+        "bruno"
+      ],
+      "mascotte": {
+        "corpo": "arancio",
+        "occhi": "beige",
+        "tratti": "nero"
+      }
+    }
+  }
+}

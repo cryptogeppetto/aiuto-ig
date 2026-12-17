@@ -1,0 +1,4 @@
+out/*
+!out/esempio-post.json
+__pycache__/
+.DS_Store

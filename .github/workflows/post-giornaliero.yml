@@ -1,0 +1,94 @@
+name: Post giornaliero
+
+on:
+  schedule:
+    - cron: "0 7 * * *"   # ogni giorno alle 07:00 UTC (08:00 in inverno, 09:00 in estate in Italia)
+  workflow_dispatch: {}    # permette di lanciarlo a mano per le prove
+
+permissions:
+  contents: write
+
+concurrency:
+  group: post-giornaliero
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Raccolta notizie
+        id: raccolta
+        run: |
+          python scripts/fetch_news.py || code=$?
+          if [ "${code:-0}" = "3" ]; then echo "vuoto=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          exit "${code:-0}"
+
+      - name: Scelta e scrittura con Claude
+        if: steps.raccolta.outputs.vuoto != '1'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude -p "Leggi config/regole-editoriali.md, out/candidati.json e posted.json. Segui le regole alla lettera. Verifica la notizia che scegli aprendo la fonte con WebFetch. Scrivi il risultato, solo JSON valido, nel file out/post.json." \
+            --allowedTools "Read,Write,WebFetch" \
+            --max-turns 15
+          test -s out/post.json
+
+      - name: Foto
+        if: steps.raccolta.outputs.vuoto != '1'
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: python scripts/fetch_image.py || true
+
+      - name: Immagini
+        id: immagini
+        if: steps.raccolta.outputs.vuoto != '1'
+        run: |
+          pip install playwright
+          python -c "import json,sys; sys.exit(0 if json.load(open('out/post.json')).get('pubblica') else 3)" || { echo "Nessun post oggi"; echo "niente=1" >> "$GITHUB_OUTPUT"; exit 0; }
+          python scripts/render.py
+
+      - name: Video della notizia (facoltativo)
+        if: steps.raccolta.outputs.vuoto != '1' && steps.immagini.outputs.niente != '1'
+        run: python scripts/fetch_video.py || true
+
+      - name: Pubblicazione
+        if: steps.raccolta.outputs.vuoto != '1' && steps.immagini.outputs.niente != '1'
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          PUBLISH_MODE: ${{ vars.PUBLISH_MODE }}
+        run: |
+          OGGI="$(date +%F)"
+          # I file vanno su un ramo "media" che viene riscritto ogni volta: Instagram li scarica da lì
+          # e la cronologia del repository non si riempie di immagini e video.
+          rm -rf /tmp/media && mkdir -p "/tmp/media/$OGGI"
+          for f in $(python -c "import json; print(' '.join(m['file'] for m in json.load(open('out/media.json'))))"); do cp "out/$f" "/tmp/media/$OGGI/"; done
+          git -C /tmp/media init -q -b media
+          git -C /tmp/media -c user.name=bot -c user.email=bot@users.noreply.github.com add -A
+          git -C /tmp/media -c user.name=bot -c user.email=bot@users.noreply.github.com commit -q -m "Media del $OGGI"
+          git -C /tmp/media push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" media
+          sleep 30   # il tempo che l'indirizzo pubblico diventi raggiungibile
+          MEDIA_BASE_URL="https://raw.githubusercontent.com/${{ github.repository }}/media/$OGGI" python scripts/publish.py
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add posted.json 2>/dev/null && git commit -m "Registro del $OGGI" && git push || true
+
+      - name: Conserva i file di lavoro
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: out
+          path: out/
+          retention-days: 14

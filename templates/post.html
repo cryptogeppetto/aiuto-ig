@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<style>
+  /* Inter in locale: la versione di Google Fonts non ha la I con grazie (cv08) e "AIuto" si leggeva "Aluto" */
+  @font-face { font-family: 'Inter'; font-weight: 400; src: url('../templates/fonts/Inter-Regular.otf') format('opentype'); }
+  @font-face { font-family: 'Inter'; font-weight: 600; src: url('../templates/fonts/Inter-SemiBold.otf') format('opentype'); }
+  @font-face { font-family: 'Inter'; font-weight: 700; src: url('../templates/fonts/Inter-Bold.otf') format('opentype'); }
+  @font-face { font-family: 'Inter'; font-weight: 800; src: url('../templates/fonts/Inter-ExtraBold.otf') format('opentype'); }
+  :root {
+    --logo-bg: {{LOGO_BG}}; --logo-fg: {{LOGO_FG}};
+    --titolo-bg: {{TITOLO_BG}}; --titolo-fg: {{TITOLO_FG}};
+    --ev-bg: {{EVIDENZIA_BG}}; --ev-fg: {{EVIDENZIA_FG}};
+    --sotto-bg: {{SOTTO_BG}}; --sotto-fg: {{SOTTO_FG}};
+    --c-bg: {{COMMENTO_BG}}; --c-fg: {{COMMENTO_FG}}; --marc: {{MARCATORE}};
+    --fonte-bg: {{FONTE_BG}}; --fonte-fg: {{FONTE_FG}}; --bordo: {{BORDO}};
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: {{W}}px; height: {{H}}px; }
+  body { background: #1C1713; font-family: '{{FONT}}', 'Helvetica Neue', Arial, sans-serif; position: relative; overflow: hidden; }
+  .sfondo { position: absolute; inset: 0; }
+  .sfondo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* foto a colori, scurita in basso dove sta il testo */
+  .sfondo.foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(28,23,19,0) 38%, rgba(28,23,19,.55) 62%, rgba(28,23,19,.9) 100%); }
+  .sfondo svg.pattern { width: 100%; height: 100%; display: block; }
+  /* grana di carta */
+  body::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .12; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+
+  .alto { position: absolute; left: 56px; right: 56px; top: 56px; display: flex; justify-content: space-between; align-items: flex-start; z-index: 2; }
+  .scorri { width: 64px; height: 64px; background: var(--fonte-bg); color: var(--fonte-fg); font-size: 38px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .scorri:empty { display: none; }
+  .logo { display: flex; align-items: center; font-size: 40px; font-weight: 800; letter-spacing: -.02em; background: var(--logo-bg); color: var(--logo-fg); padding-right: 16px; }
+  .logo .rs { position: relative; top: -3px; }
+  .logo .ev { background: var(--logo-fg); color: var(--logo-bg); width: 64px; height: 64px; display: flex; align-items: center; justify-content: center;
+    font-size: 36px; letter-spacing: -.01em; padding-bottom: 3px; margin-right: 10px; font-feature-settings: 'cv08' 1; }
+  .piede { position: absolute; left: 56px; right: 56px; bottom: 28px; display: flex; justify-content: flex-start; align-items: center; z-index: 2; font-size: 17px; letter-spacing: .03em; }
+  .fonte, .handle { background: var(--fonte-bg); color: var(--fonte-fg); padding: 5px 11px; font-weight: 600; }
+  .fonte span { font-weight: 400; opacity: .75; }
+
+  .pila { position: absolute; left: 56px; right: 56px; bottom: 74px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; z-index: 2; }
+  .titolo { font-size: {{DIM_TITOLO}}px; font-weight: 800; letter-spacing: -.025em; line-height: 1.2; width: 880px; }
+  .titolo .w { display: inline-block; }
+  .linea { display: block; width: max-content; height: 1.2em; white-space: nowrap; }
+  .g { display: inline-block; height: 1.2em; line-height: 1.2em; padding: 0 .2em; background: var(--titolo-bg); color: var(--titolo-fg); }
+  .g.h { background: var(--ev-bg); color: var(--ev-fg); }
+  .riga { display: flex; align-items: flex-end; justify-content: space-between; width: 100%; margin-top: 4px; }
+  /* Un solo box: tutto ciò che non è titolo è il commento della mascotte */
+  .fumetto { position: relative; flex: 1; margin-right: 4px; padding: 18px 58px 18px 24px; color: #F3E9D8;
+    background: rgba(28,23,19,.42); -webkit-backdrop-filter: blur(18px) saturate(1.1); backdrop-filter: blur(18px) saturate(1.1); }
+  .fumetto svg.cont { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+  .fumetto p { font-size: 25px; line-height: 1.32; font-weight: 400; }
+  .fumetto .battuta { font-weight: 800; }
+  .fumetto .battuta::before { content: ""; display: inline-block; width: 10px; height: 10px; background: var(--ev-bg); margin: 0 8px 2px 4px; vertical-align: middle; }
+  .masc { width: 124px; height: 124px; flex: none; }
+  .masc svg { width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute"><filter id="duo" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values=".30 .59 .11 0 0  .30 .59 .11 0 0  .30 .59 .11 0 0  0 0 0 1 0"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues="{{DUO_R}}"/><feFuncG type="table" tableValues="{{DUO_G}}"/><feFuncB type="table" tableValues="{{DUO_B}}"/>
+    </feComponentTransfer></filter></svg>
+
+  <div class="sfondo{{CLASSE_SFONDO}}">{{SFONDO}}</div>
+
+  <div class="alto">
+    <div class="logo"><span class="ev">{{LOGO_EV}}</span><span class="rs">{{LOGO_RS}}</span></div>
+    <div class="scorri">{{SCORRI}}</div>
+  </div>
+
+  <div class="pila">
+    <h1 class="titolo" id="titolo"></h1>
+    <div class="riga">
+      <div class="fumetto"><p>{{CORPO}} <span class="battuta">{{COMMENTO}}</span></p></div>
+      <div class="masc">{{PERSONAGGIO}}</div>
+    </div>
+  </div>
+
+  <div class="piede">
+    <span class="fonte"><span>Fonte:</span> {{FONTE}}</span>
+  </div>
+<script>
+  /* Titolo composto riga per riga: ogni riga è un blocco che parte dallo stesso filo a sinistra,
+     e le parole evidenziate sono blocchi arancio affiancati, senza scarti. */
+  const TOKENS = {{TOKENS}};
+  function componi() {
+    const el = document.getElementById('titolo');
+    TOKENS.forEach((k, i) => {
+      if (i) el.appendChild(document.createTextNode(' '));
+      const s = document.createElement('span'); s.className = 'w'; s.textContent = k.w; s.dataset.h = k.h ? '1' : '0'; el.appendChild(s);
+    });
+    const parole = [...el.querySelectorAll('.w')];
+    const righe = []; let top = null;
+    parole.forEach(p => { if (top === null || Math.abs(p.offsetTop - top) > 5) { righe.push([]); top = p.offsetTop; } righe[righe.length - 1].push(p); });
+    const dati = righe.map(r => r.map(p => ({ w: p.textContent, h: p.dataset.h === '1' })));
+    el.textContent = '';
+    dati.forEach(r => {
+      const linea = document.createElement('div'); linea.className = 'linea';
+      let gruppo = null;
+      r.forEach(p => {
+        if (!gruppo || gruppo.h !== p.h) { gruppo = { h: p.h, testo: [] }; linea.appendChild(Object.assign(document.createElement('span'), { className: 'g' + (p.h ? ' h' : '') })); gruppo.el = linea.lastChild; }
+        gruppo.testo.push(p.w); gruppo.el.textContent = gruppo.testo.join(' ');
+      });
+      el.appendChild(linea);
+    });
+    /* La mascotte è un quadrato alto quanto il fumetto (si ricalcola perché la larghezza cambia il testo) */
+    const fum = document.querySelector('.fumetto'), masc = document.querySelector('.masc');
+    for (let i = 0; i < 4; i++) { const h = Math.round(fum.getBoundingClientRect().height); masc.style.width = masc.style.height = h + 'px'; }
+    /* Forma unica fumetto + punta: ritaglio del vetro e contorno sottile disegnati sullo stesso poligono */
+    const W = fum.offsetWidth, H = fum.offsetHeight, s = 34, c = getComputedStyle(document.body).getPropertyValue('--c-bg').trim();
+    const pts = [[0,0],[W-s,0],[W-s,H-64],[W,H-30],[W-s,H-30],[W-s,H],[0,H]];
+    fum.style.clipPath = 'polygon(' + pts.map(q => q[0] + 'px ' + q[1] + 'px').join(',') + ')';
+    fum.insertAdjacentHTML('beforeend', '<svg class="cont" width="' + W + '" height="' + H + '"><polygon points="' + pts.map(q => q.join(',')).join(' ') + '" fill="none" stroke="' + c + '" stroke-width="4" stroke-linejoin="miter"/></svg>');
+    document.body.dataset.pronto = '1';
+  }
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(componi));
+  setTimeout(() => { if (!document.body.dataset.pronto) componi(); }, 3000);
+</script>
+</body>
+</html>

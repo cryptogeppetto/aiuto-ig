@@ -1,0 +1,15 @@
+{
+  "_nota": "Solo fonti primarie o molto affidabili. Se un feed non risponde viene saltato. Aggiungi o togli righe a piacere.",
+  "feed": [
+    {"nome": "Anthropic News", "url": "https://www.anthropic.com/rss.xml"},
+    {"nome": "OpenAI News", "url": "https://openai.com/news/rss.xml"},
+    {"nome": "Google DeepMind", "url": "https://deepmind.google/blog/rss.xml"},
+    {"nome": "Google AI Blog", "url": "https://blog.google/technology/ai/rss/"},
+    {"nome": "Meta AI", "url": "https://ai.meta.com/blog/rss/"},
+    {"nome": "Mistral", "url": "https://mistral.ai/rss.xml"},
+    {"nome": "Hugging Face", "url": "https://huggingface.co/blog/feed.xml"},
+    {"nome": "Hacker News (AI, 100+ punti)", "url": "https://hnrss.org/newest?q=AI+OR+LLM&points=100"}
+  ],
+  "ore_massime_eta_notizia": 48,
+  "max_candidati": 25
+}
