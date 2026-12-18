@@ -37,6 +37,7 @@ Scarta: rumor, speculazioni, previsioni, annunci di finanziamento, polemiche per
 
 Il giro delle 17 non cerca la novità del giorno ma un **caso d'uso**: qualcuno (un'azienda, uno studio, un artista, un museo, un ente, una persona che ha pubblicato il suo progetto) che ha usato l'IA in modo curioso, intelligente o sorprendente, e che si può raccontare con un risultato concreto.
 
+- Priorità ai **progetti digitali** che si possono far vedere: siti, app, giochi, video, animazioni, grafiche, identità visive, interfacce, musica, installazioni interattive, piccoli strumenti costruiti con l'IA. Meglio se la pagina ha immagini o video del risultato. Le storie su oggetti fisici, processi aziendali interni o risparmi di tempo senza qualcosa da mostrare vanno scartate (non interessano a chi segue il profilo).
 - Cosa cercare tra i candidati: storie di clienti sui blog dei laboratori, progetti creativi, esperimenti pubblicati con immagini o video, "Show HN" con un risultato che si vede, usi nel lavoro quotidiano che un grafico o un comunicatore potrebbe copiare.
 - Il post risponde a: chi l'ha fatto, cosa ha fatto, con quale strumento, che risultato ha ottenuto (con un dettaglio preciso), e cosa può imparare o copiare chi legge.
 - Almeno una slide è pratica: "Come rifarlo" o "Cosa puoi prendere per il tuo lavoro", con passi semplici e veri. Se la fonte non dice come l'hanno fatto, presenta i passi come idea, non come fatto.
