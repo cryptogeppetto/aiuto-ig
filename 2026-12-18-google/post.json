@@ -1,0 +1,49 @@
+{
+  "pubblica": true,
+  "formato": "carosello",
+  "titolo": "Una scena mai filmata, *ricostruita con l'IA*",
+  "corpo": "Registi e stilisti non vogliono il look standard dell'IA: Google raccoglie le loro storie.",
+  "tema": "strumento",
+  "immagine_query": "film set camera lights",
+  "umore": "pensieroso",
+  "commento": "Finalmente.",
+  "slide": [
+    {
+      "titolo": "Un *incontro mai ripreso* torna in scena",
+      "testo": "Love, Rendered, di Liz Garbus e Darren Aronofsky, ricostruisce il giorno in cui Burt ed Ethelle Shatz si conobbero, circa 70 anni fa. Nessuno lo aveva ripreso.",
+      "umore": "sorpreso"
+    },
+    {
+      "titolo": "Niente *look standard*",
+      "testo": "Gli artisti vogliono una voce propria. Per Connie He, il team ha addestrato modelli sui suoi concept art dipinti a mano.",
+      "umore": "contento",
+      "commento": "Ognuno il suo stile."
+    },
+    {
+      "titolo": "L'IA *aiuta*, gli attori restano",
+      "testo": "Si gira con attori veri e l'IA aiuta con luci e ambienti. In moda serve a provare tessuti e colori prima di tagliare i campioni."
+    },
+    {
+      "titolo": "Si lavora *in squadra*",
+      "testo": "Google sta sviluppando Flow come studio per più persone, con una timeline condivisa. È ancora in sviluppo, senza data di uscita.",
+      "umore": "scettico",
+      "commento": "Lo provo quando esce."
+    }
+  ],
+  "didascalia": "Una scena di circa 70 anni fa, mai filmata, ricostruita fotogramma per fotogramma con l'IA.\n\nÈ uno degli esempi che Google racconta in un articolo su quello che ha imparato lavorando con registi, stilisti e musicisti nel 2026. Il filo comune: chi crea non vuole l'aspetto standard dell'IA, ma uno strumento che segua il proprio stile. Sul set si gira con attori veri, e l'IA aiuta con luci e ambienti. Per chi lavora con design e comunicazione è uno spunto utile, anche se a raccontarlo è Google stessa.\n\nUseresti l'IA per un lavoro così?\n\nFonte: Google (blog ufficiale). Foto e video: Google",
+  "hashtag": [
+    "#intelligenzaartificiale",
+    "#ia",
+    "#creatività",
+    "#design",
+    "#google"
+  ],
+  "fonte_nome": "Google",
+  "fonte_url": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
+  "verifica": "Aperta la pagina ufficiale del blog Google (17 dicembre 2026) con WebFetch; nomi, film e dati controllati sul testo. Fonte primaria.",
+  "revisione": "Titolo e prima riga della didascalia ora partono dalla scena mai filmata; corretto che a addestrare i modelli è il team, non Connie He; precisato il ruolo dell'IA sul set e aggiunto che Flow non ha data di uscita; domanda finale e commento rivisti.",
+  "video_titolo": "Il primo incontro, *ricostruito*",
+  "video_esterno": {
+    "credito": "Video: Google"
+  }
+}
