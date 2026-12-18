@@ -10,22 +10,27 @@
   "slide": [
     {
       "titolo": "Un *incontro mai ripreso* torna in scena",
-      "testo": "Love, Rendered, di Liz Garbus e Darren Aronofsky, ricostruisce il giorno in cui Burt ed Ethelle Shatz si conobbero, circa 70 anni fa. Nessuno lo aveva ripreso.",
+      "testo": "Nel corto «Love, Rendered» di Garbus e Aronofsky, Google ha ricostruito il giorno in cui Burt ed Ethelle Shatz si conobbero, 70 anni fa. Lei guidava i dettagli: la curva di una scala, il colore di una scarpa.",
       "umore": "sorpreso"
     },
     {
       "titolo": "Niente *look standard*",
-      "testo": "Gli artisti vogliono una voce propria. Per Connie He, il team ha addestrato modelli sui suoi concept art dipinti a mano.",
+      "testo": "I primi video fatti con l'IA si somigliavano tutti. Per il corto animato di Connie He, il team ha addestrato i modelli sui suoi bozzetti dipinti a mano, fino a imparare il ritmo delle sue pennellate.",
       "umore": "contento",
       "commento": "Ognuno il suo stile."
     },
     {
       "titolo": "L'IA *aiuta*, gli attori restano",
-      "testo": "Si gira con attori veri e l'IA aiuta con luci e ambienti. In moda serve a provare tessuti e colori prima di tagliare i campioni."
+      "testo": "Sul set di «Bitcoin: Killing Satoshi» si recita davvero, e l'IA crea luci e ambienti intorno agli attori. I tempi comici e le emozioni restano a loro.",
+      "tipo": "foto"
+    },
+    {
+      "titolo": "Gli stilisti *provano prima*",
+      "testo": "In vista della New York Fashion Week, Jane Wade e Sergio Hudson hanno provato al computer tessuti, colori e sfilata, prima di tagliare un solo campione. Meno sprechi e meno spese."
     },
     {
       "titolo": "Si lavora *in squadra*",
-      "testo": "Google sta sviluppando Flow come studio per più persone, con una timeline condivisa. È ancora in sviluppo, senza data di uscita.",
+      "testo": "Un film si fa in tanti. Per questo Google sta trasformando Flow in uno studio condiviso, dove registi, animatori e montatori lavorano insieme sulla stessa sequenza. Per ora non c'è una data di uscita.",
       "umore": "scettico",
       "commento": "Lo provo quando esce."
     }
