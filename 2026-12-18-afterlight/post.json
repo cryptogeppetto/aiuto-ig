@@ -12,12 +12,14 @@
       "titolo": "Una *piscina vuota* da esplorare",
       "testo": "Si chiama Afterlight e gira nel browser: cammini in prima persona dentro una piscina abbandonata e segui il suono dell'acqua. L'ha costruita Thomas Ricouard di OpenAI con GPT-6.3 Astra.",
       "umore": "sorpreso",
-      "commento": "Mi ci perderei un'ora."
+      "commento": "Mi ci perderei un'ora.",
+      "tipo": "grafica"
     },
     {
       "titolo": "La luce l'ha *calcolata* l'IA",
       "testo": "Astra ha scritto da sé il programma che calcola come la luce del giorno entra dalle vetrate e rimbalza tra le pareti. Nel browser, col tasto G, accendi e spegni l'effetto e vedi la differenza.",
-      "umore": "pensieroso"
+      "umore": "pensieroso",
+      "tipo": "testo"
     },
     {
       "titolo": "Piastrelle, pozzanghere, *acqua*",
@@ -41,7 +43,7 @@
       "commento": "Pazienza, non magia."
     }
   ],
-  "didascalia": "Questa piscina abbandonata non è un video: ci cammini dentro dal browser, e la luce l'ha calcolata un'IA.\n\nSi chiama Afterlight e l'ha costruita Thomas Ricouard di OpenAI con GPT-6.3 Astra e Codex, partendo da un'immagine di riferimento. Nelle slide trovi come rifarla. Per chi lavora con grafica e comunicazione è un modo per far vedere un ambiente a un cliente. Il caso lo racconta OpenAI, che vende lo strumento.\n\nPer provarla cerca «Afterlight OpenAI». Tu ci entreresti?\n\nFonte e immagini: OpenAI Developers (showcase)",
+  "didascalia": "Questa piscina abbandonata non è un video: ci cammini dentro dal browser, e la luce l'ha calcolata un'IA.\n\nSi chiama Afterlight e l'ha costruita Thomas Ricouard di OpenAI con GPT-6.3 Astra e Codex, partendo da un'immagine di riferimento. Nelle slide trovi come rifarla. Per chi lavora con grafica e comunicazione è un modo per far vedere un ambiente a un cliente. Il caso lo racconta OpenAI, che vende lo strumento.\n\nPer provarla cerca «Afterlight OpenAI». Tu ci entreresti?\n\nFonte e immagini: OpenAI Developers (showcase). Video: registrato da noi dentro Afterlight",
   "hashtag": [
     "#intelligenzaartificiale",
     "#ia",

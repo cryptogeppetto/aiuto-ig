@@ -4,6 +4,10 @@
     "file": "post.jpg"
   },
   {
+    "tipo": "video",
+    "file": "video.mp4"
+  },
+  {
     "tipo": "immagine",
     "file": "slide-2.jpg"
   },
@@ -29,6 +33,6 @@
   },
   {
     "tipo": "immagine",
-    "file": "slide-8.jpg"
+    "file": "slide-9.jpg"
   }
 ]
