@@ -88,6 +88,13 @@
     {
       "nome": "Hacker News (progetti con GPT-6.3 Astra)",
       "url": "https://hnrss.org/newest?q=%22GPT-6.3%22+OR+%22Astra%22&points=30"
+    },
+    {
+      "nome": "X, via AI News di Latent Space",
+      "url": "https://latent.space/feeds/news.xml",
+      "tipo": "riassunto_x",
+      "aggregatore": true,
+      "max_voci": 15
     }
   ],
   "ore_massime_eta_notizia": 48,
