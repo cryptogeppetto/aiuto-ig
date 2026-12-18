@@ -2,6 +2,7 @@
 """Legge i feed in config/fonti.json e scrive out/candidati.json con le notizie recenti.
 Usa solo la libreria standard."""
 import json
+import os
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -56,7 +57,7 @@ def leggi_feed(nome, url):
 
 def main():
     cfg = json.loads((ROOT / "config" / "fonti.json").read_text(encoding="utf-8"))
-    limite = datetime.now(timezone.utc) - timedelta(hours=cfg["ore_massime_eta_notizia"])
+    limite = datetime.now(timezone.utc) - timedelta(hours=int(os.environ.get("ORE_MASSIME") or cfg["ore_massime_eta_notizia"]))
     gia_pubblicati = set()
     posted = ROOT / "posted.json"
     if posted.exists():

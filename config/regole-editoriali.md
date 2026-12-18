@@ -33,6 +33,18 @@ A parità di importanza vince la notizia che si può far vedere. Una notizia sol
 
 Scarta: rumor, speculazioni, previsioni, annunci di finanziamento, polemiche personali, notizie già pubblicate negli ultimi 14 giorni (controlla `posted.json`).
 
+## Post del pomeriggio: caso d'uso
+
+Il giro delle 17 non cerca la novità del giorno ma un **caso d'uso**: qualcuno (un'azienda, uno studio, un artista, un museo, un ente, una persona che ha pubblicato il suo progetto) che ha usato l'IA in modo curioso, intelligente o sorprendente, e che si può raccontare con un risultato concreto.
+
+- Cosa cercare tra i candidati: storie di clienti sui blog dei laboratori, progetti creativi, esperimenti pubblicati con immagini o video, "Show HN" con un risultato che si vede, usi nel lavoro quotidiano che un grafico o un comunicatore potrebbe copiare.
+- Il post risponde a: chi l'ha fatto, cosa ha fatto, con quale strumento, che risultato ha ottenuto (con un dettaglio preciso), e cosa può imparare o copiare chi legge.
+- Almeno una slide è pratica: "Come rifarlo" o "Cosa puoi prendere per il tuo lavoro", con passi semplici e veri. Se la fonte non dice come l'hanno fatto, presenta i passi come idea, non come fatto.
+- Titolo da giornale come sempre, centrato sul risultato ("Un museo ha *ridato voce* a 200 lettere dimenticate"), non sullo strumento.
+- Niente pubblicità travestita: se la storia è solo un comunicato di vendita senza un risultato concreto, scartala. Se è raccontata dall'azienda che vende lo strumento, dillo in didascalia.
+- Non deve ripetere la notizia del mattino né un caso già pubblicato (controlla `posted.json`).
+- Se tra i candidati non c'è un caso d'uso che regge, non pubblicare: `{"pubblica": false, "motivo": "..."}`. Meglio saltare che riempire.
+
 ## Verifica (obbligatoria)
 
 - Ogni notizia deve poggiare su una fonte primaria (il sito dell'azienda o del laboratorio) oppure su almeno due fonti indipendenti.

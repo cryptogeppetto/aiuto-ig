@@ -1,15 +1,91 @@
 {
   "_nota": "Solo fonti primarie o molto affidabili. Se un feed non risponde viene saltato. Aggiungi o togli righe a piacere.",
   "feed": [
-    {"nome": "Anthropic News", "url": "https://www.anthropic.com/rss.xml"},
-    {"nome": "OpenAI News", "url": "https://openai.com/news/rss.xml"},
-    {"nome": "Google DeepMind", "url": "https://deepmind.google/blog/rss.xml"},
-    {"nome": "Google AI Blog", "url": "https://blog.google/technology/ai/rss/"},
-    {"nome": "Meta AI", "url": "https://ai.meta.com/blog/rss/"},
-    {"nome": "Mistral", "url": "https://mistral.ai/rss.xml"},
-    {"nome": "Hugging Face", "url": "https://huggingface.co/blog/feed.xml"},
-    {"nome": "Hacker News (AI, 100+ punti)", "url": "https://hnrss.org/newest?q=AI+OR+LLM&points=100"}
+    {
+      "nome": "Anthropic News",
+      "url": "https://www.anthropic.com/rss.xml"
+    },
+    {
+      "nome": "OpenAI News",
+      "url": "https://openai.com/news/rss.xml"
+    },
+    {
+      "nome": "Google DeepMind",
+      "url": "https://deepmind.google/blog/rss.xml"
+    },
+    {
+      "nome": "Google AI Blog",
+      "url": "https://blog.google/technology/ai/rss/"
+    },
+    {
+      "nome": "Meta AI",
+      "url": "https://ai.meta.com/blog/rss/"
+    },
+    {
+      "nome": "Mistral",
+      "url": "https://mistral.ai/rss.xml"
+    },
+    {
+      "nome": "Hugging Face",
+      "url": "https://huggingface.co/blog/feed.xml"
+    },
+    {
+      "nome": "Hacker News (AI, 100+ punti)",
+      "url": "https://hnrss.org/newest?q=AI+OR+LLM&points=100"
+    },
+    {
+      "nome": "Hacker News Show HN (AI)",
+      "url": "https://hnrss.org/show?q=AI&points=50"
+    },
+    {
+      "nome": "The Verge AI",
+      "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+    },
+    {
+      "nome": "Adobe Blog",
+      "url": "https://blog.adobe.com/en/feed.xml"
+    },
+    {
+      "nome": "ElevenLabs Blog",
+      "url": "https://elevenlabs.io/blog/rss.xml"
+    },
+    {
+      "nome": "Runway News",
+      "url": "https://runwayml.com/news/rss.xml"
+    },
+    {
+      "nome": "Google Arts & Culture",
+      "url": "https://blog.google/outreach-initiatives/arts-culture/rss/"
+    },
+    {
+      "nome": "Canva Newsroom",
+      "url": "https://www.canva.com/newsroom/news/feed/"
+    },
+    {
+      "nome": "Stability AI",
+      "url": "https://stability.ai/news?format=rss"
+    },
+    {
+      "nome": "Black Forest Labs",
+      "url": "https://bfl.ai/blog/rss.xml"
+    },
+    {
+      "nome": "Figma Blog",
+      "url": "https://www.figma.com/blog/feed/atom.xml"
+    },
+    {
+      "nome": "Creative Bloq (IA)",
+      "url": "https://www.creativebloq.com/feeds.xml"
+    },
+    {
+      "nome": "It's Nice That",
+      "url": "https://www.itsnicethat.com/rss"
+    },
+    {
+      "nome": "Hacker News (strumenti creativi)",
+      "url": "https://hnrss.org/newest?q=Midjourney+OR+Runway+OR+Sora+OR+Veo+OR+ElevenLabs&points=50"
+    }
   ],
   "ore_massime_eta_notizia": 48,
-  "max_candidati": 25
+  "max_candidati": 40
 }
