@@ -82,7 +82,18 @@ def titolo_token(titolo):
     """Spezza il titolo in parole; quelle tra *asterischi* sono marcate come evidenziate."""
     token = []
     for i, parte in enumerate(titolo.split("*")):
-        token += [{"w": w, "h": i % 2 == 1} for w in parte.split()]
+        parole = parte.split()
+        # la punteggiatura attaccata all'asterisco chiuso ("*abbandonata*. L'ha") resta con la parola prima,
+        # altrimenti finirebbe da sola a inizio riga
+        if token and parole and parte[:1] not in (" ", ""):
+            p0 = parole[0]
+            n = len(p0) - len(p0.lstrip(".,;:!?»)"))
+            if n:
+                token[-1]["w"] += p0[:n]
+                parole[0] = p0[n:]
+                if not parole[0]:
+                    parole.pop(0)
+        token += [{"w": w, "h": i % 2 == 1} for w in parole]
     return token
 
 
