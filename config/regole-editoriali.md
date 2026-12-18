@@ -51,6 +51,7 @@ Il giro delle 17 non cerca la novità del giorno ma un **caso d'uso**: qualcuno 
 ## Verifica (obbligatoria)
 
 - Ogni notizia deve poggiare su una fonte primaria (il sito dell'azienda o del laboratorio) oppure su almeno due fonti indipendenti.
+- I candidati con fonte "X, via AI News di Latent Space" sono post pubblicati su X, riassunti in inglese da terzi: sono una pista, non una fonte. Il link a x.com spesso non si apre senza accesso, quindi apri con WebFetch la pagina delle novità o il blog ufficiale dell'azienda o del laboratorio, trova lì l'annuncio e usa quello come `fonte_url` e `fonte_nome`. Se non lo trovi, scarta il candidato. Non citare mai il riassunto come fonte.
 - Non scrivere nessun numero, data, prezzo o nome che non compaia nella fonte.
 - Se un dato non è chiaro, lascialo fuori. Se la notizia non regge senza quel dato, scartala.
 - Se nessun candidato supera la verifica, non pubblicare niente: scrivi `{"pubblica": false, "motivo": "..."}`.

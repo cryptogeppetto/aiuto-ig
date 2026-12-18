@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Trova la foto per il post e la salva in out/foto.jpg.
 Ordine: 1) immagine di copertina (og:image) della pagina della notizia, SOLO se il sito è quello di una fonte ufficiale
-(i domini dei feed in config/fonti.json, escluso l'aggregatore Hacker News)  2) Pexels (serve PEXELS_API_KEY)
+(i domini dei feed in config/fonti.json, esclusi gli aggregatori: Hacker News e il riassunto di X)  2) Pexels (serve PEXELS_API_KEY)
 3) libreria propria in immagini-libreria/<tema>/  4) niente (il render usa il pattern di quadrati).
 Aggiunge il credito alla didascalia. Non fallisce mai: senza foto il post esce comunque."""
 import json
@@ -100,7 +100,7 @@ def domini_ufficiali():
     domini = set()
     for f in cfg["feed"]:
         host = urllib.parse.urlparse(f["url"]).hostname or ""
-        if "hnrss" in host or "ycombinator" in host:
+        if f.get("aggregatore") or "hnrss" in host or "ycombinator" in host:
             continue
         domini.add(".".join(host.split(".")[-2:]))   # anthropic.com, openai.com, google.com, ...
     return domini
