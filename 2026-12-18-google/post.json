@@ -17,7 +17,8 @@
       "titolo": "Un altro esempio: *lo stile dell'artista*",
       "testo": "Di solito i video fatti con l'IA si somigliano tutti. Per il cartone animato di Connie He, invece, Google ha addestrato i modelli sui suoi bozzetti dipinti a mano, fino a imparare le sue pennellate.",
       "umore": "contento",
-      "commento": "Così sì."
+      "commento": "Così sì.",
+      "tipo": "foto"
     },
     {
       "titolo": "Sul set l'IA *aiuta*, gli attori restano",
