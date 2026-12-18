@@ -45,8 +45,8 @@ def main():
     registro = json.loads(registro_path.read_text(encoding="utf-8")) if registro_path.exists() else []
     oggi = date.today().isoformat()
     limite = int(os.environ.get("MAX_POST_AL_GIORNO", "2"))
-    if sum(1 for p in registro if p["data"] == oggi) >= limite:
-        sys.exit("Limite giornaliero raggiunto: non pubblico.")
+    # il post fisso non conta nel limite: è un post del profilo, non una notizia
+    gia_oggi = sum(1 for p in registro if p["data"] == oggi and p.get("fonte_url") != "post-fisso")
 
     didascalia = post["didascalia"].strip() + "\n\n" + " ".join(post["hashtag"])
     if len(didascalia) > 2000:
@@ -58,6 +58,9 @@ def main():
         m = json.loads((ROOT / "out" / "media.json").read_text(encoding="utf-8"))
         print("\nContenuti:", ", ".join(f"{x['file']} ({x['tipo']})" for x in m))
         return
+
+    if gia_oggi >= limite:
+        sys.exit("Limite giornaliero raggiunto: non pubblico.")
 
     media = json.loads((ROOT / "out" / "media.json").read_text(encoding="utf-8"))
     base = os.environ["MEDIA_BASE_URL"].rstrip("/")
