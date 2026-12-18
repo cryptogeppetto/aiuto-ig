@@ -16,3 +16,5 @@ Controlla, campo per campo (titolo, corpo, commento, slide, video_titolo, didasc
 Non cambiare: pubblica, formato, fonte_nome, fonte_url, hashtag, tema, immagine_query, umore. Non aggiungere fatti nuovi.
 
 Riscrivi out/post.json (solo JSON valido) e aggiungi il campo "revisione" con una riga su cosa hai cambiato.
+
+Controlla anche il filo del carosello: ogni slide si capisce da sola, si lega alla precedente e spiega con calma (nomi, contesto, un dettaglio concreto). Se una slide è frettolosa o sembra staccata, riscrivila.
