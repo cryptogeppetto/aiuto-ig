@@ -1,0 +1,3 @@
+out/extra-1.jpg
+out/extra-2.jpg
+out/extra-3.jpg

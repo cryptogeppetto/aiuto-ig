@@ -1,0 +1,54 @@
+{
+  "pubblica": true,
+  "formato": "carosello",
+  "titolo": "Guidi un treno *del metrò di Parigi* dal browser",
+  "corpo": "Sali su una delle 16 linee come passeggero o ti metti ai comandi. Senza installare niente.",
+  "tema": "strumento",
+  "immagine_query": "metro train station platform",
+  "umore": "contento",
+  "commento": "Biglietto non richiesto.",
+  "slide": [
+    {
+      "titolo": "Tutte le *16 linee*, anche in cabina",
+      "testo": "Thomas Ricouard ha creato un simulatore nel browser: sali come passeggero o ti metti alla guida di un treno su ognuna delle 16 linee del metrò di Parigi.",
+      "umore": "sorpreso"
+    },
+    {
+      "titolo": "Una *mappa* con il traffico in diretta",
+      "testo": "Sullo schermo c'è una mappa con il traffico in tempo reale, e puoi salire su qualsiasi treno. I dati di trasporto arrivano da Île-de-France Mobilités.",
+      "umore": "contento",
+      "commento": "Finalmente un treno puntuale."
+    },
+    {
+      "titolo": "Come rifarlo 1/3: *la rete*",
+      "testo": "Si parte da un primo messaggio che descrive il simulatore: treni su una mappa di Parigi, passeggeri o conducente. Lo strumento è GPT-6.3 Astra di OpenAI, e il messaggio è sulla sua vetrina."
+    },
+    {
+      "titolo": "Come rifarlo 2/3: *le stazioni*",
+      "testo": "Secondo passo: si chiede di dare a ogni stazione un aspetto diverso e di migliorare la vista dalla cabina di guida. Si rifinisce un pezzo alla volta, senza chiedere tutto insieme.",
+      "umore": "pensieroso"
+    },
+    {
+      "titolo": "Come rifarlo 3/3: *i suoni*",
+      "testo": "Ultimo passo: l'audio. Il rumore del motore deve seguire il treno quando accelera e quando frena. È un dettaglio che si nota poco, ma cambia l'effetto.",
+      "umore": "contento",
+      "commento": "Il rumore giusto fa metà del lavoro."
+    },
+    {
+      "titolo": "Cosa *prendere* per il tuo lavoro",
+      "testo": "Idea: lo stesso metodo potrebbe servire per una mappa interattiva di un quartiere o di un museo. Descrivi l'esperienza che vuoi, poi correggi un dettaglio per volta.",
+      "umore": "pensieroso"
+    }
+  ],
+  "didascalia": "Un treno verde e bianco attraversa il Pont de Bir-Hakeim al tramonto, e a guidarlo puoi essere tu, dal browser.\n\nThomas Ricouard ha costruito un simulatore del metrò di Parigi con GPT-6.3 Astra di OpenAI: 16 linee, mappa del traffico in tempo reale, si può salire come passeggero o guidare. Il progetto sta nella vetrina di OpenAI, quindi la racconta chi vende lo strumento. Per chi lavora con grafica e comunicazione è un buon esempio di come si passa da una descrizione a un'esperienza interattiva.\n\nTu cosa simuleresti?\n\nFonte: OpenAI Showcase, progetto di Thomas Ricouard. Immagine dalla pagina ufficiale.\nImmagine: OpenAI Showcase",
+  "hashtag": [
+    "#intelligenzaartificiale",
+    "#ia",
+    "#openai",
+    "#parigi",
+    "#design"
+  ],
+  "fonte_nome": "OpenAI Showcase",
+  "fonte_url": "https://developers.openai.com/showcase/metro-paris",
+  "verifica": "Aperta con WebFetch la pagina ufficiale developers.openai.com/showcase/metro-paris (fonte primaria): autore, modello, 16 linee, passi di costruzione e immagine confermati. Non presente in posted.json."
+}
