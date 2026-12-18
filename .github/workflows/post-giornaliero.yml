@@ -106,6 +106,21 @@ jobs:
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
           python scripts/fetch_video.py || true
 
+      - name: Controllo immagini con Claude
+        if: steps.raccolta.outputs.vuoto != '1'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          python -c "import json,sys; sys.exit(0 if json.load(open('out/post.json')).get('pubblica') else 1)" || exit 0
+          ls out/foto.jpg out/extra-*.jpg out/fotogramma.jpg 2>/dev/null > /tmp/immagini.txt || true
+          [ -s /tmp/immagini.txt ] || exit 0
+          claude -p "Leggi out/post.json, poi guarda una per una queste immagini: $(tr '\n' ' ' < /tmp/immagini.txt). Vanno scartate quelle che non c'entrano con la storia del post (per esempio immagini di altri articoli o di altri clienti), quelle dominate da loghi o marchi di altre aziende, quelle con testo grande in un'altra lingua, e quelle con persone riconoscibili che non sono i protagonisti della storia. Scrivi in out/scarta.txt i percorsi da scartare, uno per riga (file vuoto se vanno tutte bene)." \
+            --allowedTools "Read,Write" --max-turns 10 || true
+          if [ -f out/scarta.txt ]; then
+            echo "Immagini scartate:"; cat out/scarta.txt
+            while read -r f; do f="${f#./}"; case "$f" in out/*.jpg) rm -f "$f";; esac; done < out/scarta.txt
+          fi
+
       - name: Immagini
         id: immagini
         if: steps.raccolta.outputs.vuoto != '1'

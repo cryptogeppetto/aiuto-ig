@@ -359,7 +359,7 @@ def main():
             ultimo_visivo = tipo if tipo != "testo" else ultimo_visivo
             media.append({"tipo": "immagine", "file": nome})
         nome = f"slide-{tot}.jpg"
-        lavori.append((compila_slide(brand, len(slide) + 1, "Ti è stato utile?\n*Salvalo* e segui AIuto.", "Una notizia sull'IA al giorno,\nspiegata chiara.",
+        lavori.append((compila_slide(brand, len(slide) + 1, "Ti è stato utile?\n*Salvalo* e segui AIuto.", "Le novità sull'IA,\nspiegate chiare.",
                                      "contento", "", conta=f"{tot}/{tot}", chiusura=True, fonte=post["fonte_nome"]), dst.with_name(nome)))
         media.append({"tipo": "immagine", "file": nome})
     scatta(lavori, brand["formato"]["larghezza"], brand["formato"]["altezza"])
