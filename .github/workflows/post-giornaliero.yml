@@ -45,6 +45,18 @@ jobs:
             --max-turns 15
           test -s out/post.json
 
+      - name: Revisione con Claude
+        if: steps.raccolta.outputs.vuoto != '1'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          cp out/post.json out/post-prima-stesura.json
+          python -c "import json,sys; sys.exit(0 if json.load(open('out/post.json')).get('pubblica') else 1)" || exit 0
+          claude -p "Leggi config/revisione.md e config/regole-editoriali.md, poi rivedi out/post.json seguendo la revisione alla lettera." \
+            --allowedTools "Read,Write,WebFetch" \
+            --max-turns 12 || cp out/post-prima-stesura.json out/post.json
+          python -c "import json; json.load(open('out/post.json'))" || cp out/post-prima-stesura.json out/post.json
+
       - name: Foto
         if: steps.raccolta.outputs.vuoto != '1'
         env:

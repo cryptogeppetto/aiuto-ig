@@ -75,7 +75,8 @@ Slide interne (campo `slide`, ognuna con `titolo`, `testo`, e facoltativi `umore
 - Italiano naturale, come lo direbbe a voce un collega competente. Niente calchi dall'inglese, niente formule da testo generato.
 - Titolo: massimo 70 caratteri (asterischi esclusi), dice cosa è successo, non fa il titolone. Metti tra *asterischi* le 2-4 parole chiave da evidenziare (nome del prodotto o cosa fa di nuovo), una sola volta.
 - Corpo: è ciò che dice Quadro, nel riquadro accanto a lui. Massimo 120 caratteri, una o due frasi brevi in tono parlato, con almeno un fatto preciso. Il resto va nella didascalia.
-- Didascalia: massimo 600 caratteri. Prima riga = la notizia in una frase. Poi una riga su cosa cambia per chi lavora con questi strumenti. Poi la fonte con il nome, senza link (su Instagram i link non si cliccano).
+- Didascalia: massimo 600 caratteri. La prima riga (circa 125 caratteri, quelli che si leggono prima di "altro") parte dalla cosa più visiva o sorprendente, non dal comunicato: "Il veliero della seconda slide è una scena 3D scritta da un'IA", non "Mistral ha presentato due modelli". Poi la notizia in parole semplici, poi cosa cambia per chi lavora con design e comunicazione, detto in modo onesto ma non spento. Chiudi con una domanda breve a chi legge ("Tu la proveresti?"). In fondo la fonte con il nome, senza link (su Instagram i link non si cliccano).
+- Precisione: niente semplificazioni che diventano errori ("gratis per tutti" quando la licenza ha delle eccezioni).
 - Emoji solo saltuariamente: al massimo una, solo nella didascalia, e solo se l'ultimo post pubblicato non ne aveva (guarda il campo `emoji` in `posted.json`). Mai nel titolo, nel corpo, nelle slide o nel commento sull'immagine. Niente "Imperdibile", niente "rivoluzione".
 - Hashtag: da 3 a 5, in italiano o inglese comune, nessuno inventato.
 - I nomi di prodotti e aziende restano come sono scritti dalla fonte.
