@@ -151,6 +151,8 @@ def compila(post, brand, nome_variante, foto=None):
         "SFONDO": sfondo,
         "SCORRI": "&rarr;" if post.get("formato") == "carosello" else "",
         "CLASSE_SFONDO": " foto" if foto else "",
+        # il contorno del fumetto è dello stesso colore del fondo arancio: lì si toglie, se no il box sembra rientrare di 2 pixel
+        "BORDO_COMMENTO": "0" if (nome_variante == "arancio" and not foto) else "4",
         "DUO_R": f"{scuro[0]:.3f} {chiaro[0]:.3f}",
         "DUO_G": f"{scuro[1]:.3f} {chiaro[1]:.3f}",
         "DUO_B": f"{scuro[2]:.3f} {chiaro[2]:.3f}",

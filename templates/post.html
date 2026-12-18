@@ -43,11 +43,11 @@
   .titolo { font-size: {{DIM_TITOLO}}px; font-weight: 800; letter-spacing: -.025em; line-height: 1.15; width: 968px; }
   .titolo .w { display: inline-block; }
   .linea { display: block; width: max-content; height: 1.2em; white-space: nowrap; }
-  .g { display: inline-block; height: 1.2em; line-height: 1.2em; padding: 0 .2em; background: var(--titolo-bg); color: var(--titolo-fg); }
+  .g { display: inline-block; height: 1.2em; line-height: 1.2em; padding: 0 18px; background: var(--titolo-bg); color: var(--titolo-fg); }
   .g.h { background: var(--ev-bg); color: var(--ev-fg); }
   .riga { display: flex; align-items: flex-end; justify-content: space-between; width: 100%; margin-top: 4px; }
   /* Un solo box: tutto ciò che non è titolo è il commento della mascotte */
-  .fumetto { position: relative; flex: 1; margin-right: 4px; padding: 18px 58px 18px 24px; color: #F3E9D8;
+  .fumetto { position: relative; flex: 1; margin-right: 4px; padding: 18px 58px 18px 18px; color: #F3E9D8;
     background: rgba(28,23,19,.42); -webkit-backdrop-filter: blur(18px) saturate(1.1); backdrop-filter: blur(18px) saturate(1.1); }
   .fumetto svg.cont { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
   .fumetto p { font-size: 25px; line-height: 1.32; font-weight: 400; }
@@ -113,7 +113,7 @@
     const W = fum.offsetWidth, H = fum.offsetHeight, s = 34, c = getComputedStyle(document.body).getPropertyValue('--c-bg').trim();
     const pts = [[0,0],[W-s,0],[W-s,H-64],[W,H-30],[W-s,H-30],[W-s,H],[0,H]];
     fum.style.clipPath = 'polygon(' + pts.map(q => q[0] + 'px ' + q[1] + 'px').join(',') + ')';
-    fum.insertAdjacentHTML('beforeend', '<svg class="cont" width="' + W + '" height="' + H + '"><polygon points="' + pts.map(q => q.join(',')).join(' ') + '" fill="none" stroke="' + c + '" stroke-width="4" stroke-linejoin="miter"/></svg>');
+    fum.insertAdjacentHTML('beforeend', '<svg class="cont" width="' + W + '" height="' + H + '"><polygon points="' + pts.map(q => q.join(',')).join(' ') + '" fill="none" stroke="' + c + '" stroke-width="{{BORDO_COMMENTO}}" stroke-linejoin="miter"/></svg>');
     document.body.dataset.pronto = '1';
   }
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(componi));
