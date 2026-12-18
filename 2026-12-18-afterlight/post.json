@@ -1,0 +1,52 @@
+{
+  "pubblica": true,
+  "formato": "carosello",
+  "titolo": "Entri in una *piscina abbandonata*. L'ha costruita un'IA",
+  "corpo": "Cammini in una piscina vuota e segui il rumore dell'acqua. La luce l'ha calcolata GPT-6.3 Astra.",
+  "tema": "immagini",
+  "immagine_query": "empty swimming pool tiles",
+  "umore": "sorpreso",
+  "commento": "Le pozzanghere riflettono davvero.",
+  "slide": [
+    {
+      "titolo": "Una *piscina vuota* da esplorare",
+      "testo": "Si chiama Afterlight e gira nel browser. Cammini in prima persona dentro una piscina abbandonata e segui il suono dell'acqua che scorre. L'ha costruito Thomas Ricouard di OpenAI.",
+      "umore": "sorpreso",
+      "commento": "Mi ci perderei un'ora."
+    },
+    {
+      "titolo": "La luce l'ha *calcolata* l'IA",
+      "testo": "GPT-6.3 Astra ha scritto un programma che calcola come la luce del giorno rimbalza tra le pareti. Col tasto G accendi e spegni l'effetto."
+    },
+    {
+      "titolo": "Piastrelle, pozzanghere, *acqua*",
+      "testo": "L'IA ha generato una piastrellatura crepata e opaca, e le pozzanghere riflettono la stanza. L'onda che si rompe è una simulazione dell'acqua in tempo reale.",
+      "umore": "pensieroso",
+      "commento": "Più dettagli di quanti ne noti.",
+      "tipo": "foto"
+    },
+    {
+      "titolo": "Come *rifarlo*, a modo tuo",
+      "testo": "Idea per il tuo lavoro: fatti generare un'immagine di riferimento della stanza, poi falla costruire in 3D e rifinisci luce e materiali. Ricouard è partito da un'immagine creata da Astra.",
+      "umore": "contento",
+      "commento": "Un set da mostrare al cliente."
+    },
+    {
+      "titolo": "Da tenere *a mente*",
+      "testo": "È un esempio scelto da OpenAI, che vende lo strumento, e non dice quanto tempo ci è voluto. Per provarlo cerca «Afterlight OpenAI showcase»: si apre nel browser, senza installare nulla.",
+      "umore": "scettico"
+    }
+  ],
+  "didascalia": "Questa piscina abbandonata non è un video: ci cammini dentro dal browser, e la luce l'ha calcolata un'IA.\n\nSi chiama Afterlight e l'ha costruita Thomas Ricouard di OpenAI con GPT-6.3 Astra, che ha creato anche le piastrelle, i riflessi nelle pozzanghere e l'acqua in movimento, partendo da un'immagine di riferimento. Per chi lavora con grafica e comunicazione è un esempio di ambiente 3D da far vedere a un cliente. Il caso lo racconta OpenAI, che vende lo strumento.\n\nTu ci entreresti?\n\nFonte e immagini: OpenAI Developers (showcase)",
+  "hashtag": [
+    "#intelligenzaartificiale",
+    "#ia",
+    "#openai",
+    "#gamedesign",
+    "#3d"
+  ],
+  "fonte_nome": "OpenAI Developers (showcase)",
+  "fonte_url": "https://developers.openai.com/showcase/afterlight",
+  "verifica": "Aperta con WebFetch la pagina ufficiale della vetrina OpenAI e la scheda di Afterlight; tutti i fatti vengono da lì. Non in posted.json.",
+  "revisione": "Tolto 'dentro Codex' e 'con Codex' (la scheda lo cita solo come link per provare una build simile); 'gioco' diventato 'visita/scena 3D'; aggiunto il tasto G; accorciata la slide 2 sotto i 160 caratteri; didascalia riscritta con aggancio visivo nei primi 125 caratteri."
+}
