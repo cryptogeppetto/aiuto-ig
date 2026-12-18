@@ -2,7 +2,7 @@
 """Legge out/post.json (e la foto out/foto.jpg, se c'è), compila templates/post.html e salva out/post.jpg (1080x1350, formato 4:5).
 Uso: python scripts/render.py [post.json] [post.jpg] [variante] [foto]
 La variante (chiara, arancio, scura) ruota ogni giorno, oppure si forza con il campo "variante" del post o con il terzo argomento.
-Senza foto, lo sfondo è un pattern di quadrati nei colori del brand."""
+Senza foto, lo sfondo è la faccia di Quadro al vivo su fondo arancio (niente griglie di quadratini)."""
 import html
 import json
 import random
@@ -133,7 +133,12 @@ def compila(post, brand, nome_variante, foto=None):
     if foto and Path(foto).exists():
         sfondo = f'<img src="{Path(foto).resolve().as_uri()}">'
     else:
-        sfondo = pattern_svg([pal.get(x, x) for x in v["fallback"]], post["titolo"], brand["formato"]["larghezza"], brand["formato"]["altezza"])
+        # faccia di Quadro al vivo su arancio, come nel post fisso: occupa la parte alta, il titolo resta sotto
+        faccia = personaggio_svg(post.get("umore") if post.get("umore") in UMORI else "neutro",
+                                 {"corpo": pal["arancio"], "occhi": pal["beige"], "tratti": pal["nero"]})
+        faccia = faccia.replace('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">',
+                                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -2 136 136" preserveAspectRatio="xMidYMin meet" style="position:absolute;left:0;top:90px;width:100%;height:860px">')
+        sfondo = f'<div style="position:absolute;inset:0;background:{pal["arancio"]}">{faccia}</div>'
     senza_ast = post["titolo"].replace("*", "")
     valori.update({
         "FONT": brand["font"],
@@ -150,7 +155,7 @@ def compila(post, brand, nome_variante, foto=None):
         "PERSONAGGIO": personaggio_svg(post["umore"], masc),
         "SFONDO": sfondo,
         "SCORRI": "&rarr;" if post.get("formato") == "carosello" else "",
-        "CLASSE_SFONDO": " foto" if foto else "",
+        "CLASSE_SFONDO": " foto" if foto and Path(foto).exists() else "",
         # il contorno del fumetto è dello stesso colore del fondo arancio: lì si toglie, se no il box sembra rientrare di 2 pixel
         "BORDO_COMMENTO": "0" if (nome_variante == "arancio" and not foto) else "4",
         "DUO_R": f"{scuro[0]:.3f} {chiaro[0]:.3f}",
@@ -359,7 +364,7 @@ def main():
         media.append({"tipo": "immagine", "file": nome})
     scatta(lavori, brand["formato"]["larghezza"], brand["formato"]["altezza"])
     (dst.parent / "media.json").write_text(json.dumps(media, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Salvate {len(lavori)} immagini in {dst.parent} (variante: {variante}, foto: {'si' if foto.exists() else 'no, pattern'})")
+    print(f"Salvate {len(lavori)} immagini in {dst.parent} (variante: {variante}, foto: {'si' if foto.exists() else 'no, Quadro al vivo'})")
 
 
 if __name__ == "__main__":
