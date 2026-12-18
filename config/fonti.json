@@ -84,6 +84,10 @@
     {
       "nome": "Hacker News (strumenti creativi)",
       "url": "https://hnrss.org/newest?q=Midjourney+OR+Runway+OR+Sora+OR+Veo+OR+ElevenLabs&points=50"
+    },
+    {
+      "nome": "Hacker News (progetti con GPT-6.3 Astra)",
+      "url": "https://hnrss.org/newest?q=%22GPT-6.3%22+OR+%22Astra%22&points=30"
     }
   ],
   "ore_massime_eta_notizia": 48,
