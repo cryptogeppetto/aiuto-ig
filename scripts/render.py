@@ -207,19 +207,34 @@ def compila_slide(brand, k, titolo, testo="", umore="neutro", commento="", conta
     return pagina
 
 
-def controlla(post):
-    senza_ast = post["titolo"].replace("*", "")
-    if len(senza_ast) > 70 or len(post["corpo"]) > 120:
-        sys.exit("Titolo o corpo troppo lunghi: il post non viene generato.")
-    if len(post["commento"]) > 40 or post["umore"] not in UMORI:
-        sys.exit("Commento troppo lungo o umore non valido: il post non viene generato.")
+def problemi(post):
+    """Elenca i campi fuori misura, in una forma che si può passare a Claude per correggerli."""
+    out = []
+    def lung(nome, testo, mx, ast=False):
+        n = len((testo or "").replace("*", "") if ast else (testo or ""))
+        if n > mx:
+            out.append(f"{nome}: {n} caratteri, massimo {mx}")
+    lung("titolo", post.get("titolo"), 70, True)
+    lung("corpo", post.get("corpo"), 120)
+    lung("commento", post.get("commento"), 40)
+    lung("video_titolo", post.get("video_titolo"), 50, True)
+    if post.get("umore") not in UMORI:
+        out.append(f"umore non valido: {post.get('umore')}")
     if post.get("formato") == "carosello":
         slide = post.get("slide") or []
         if not 2 <= len(slide) <= 6:
-            sys.exit("Un carosello vuole da 2 a 6 slide interne.")
-        for s in slide:
-            if len(s["titolo"].replace("*", "")) > 50 or len(s["testo"]) > 220 or len(s.get("commento", "")) > 40:
-                sys.exit("Una slide ha titolo, testo o commento troppo lunghi: il post non viene generato.")
+            out.append(f"il carosello ha {len(slide)} slide interne, ne servono da 2 a 6")
+        for i, s in enumerate(slide, 1):
+            lung(f"slide {i} titolo", s.get("titolo"), 50, True)
+            lung(f"slide {i} testo", s.get("testo"), 220)
+            lung(f"slide {i} commento", s.get("commento"), 40)
+    return out
+
+
+def controlla(post):
+    p = problemi(post)
+    if p:
+        sys.exit("Testi troppo lunghi, il post non viene generato:\n- " + "\n- ".join(p))
 
 
 def componi_video(cornice, clip, dst):
@@ -264,6 +279,10 @@ def scatta(lavori, w, h):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "--controlla":
+        p = problemi(json.loads((ROOT / "out" / "post.json").read_text(encoding="utf-8")))
+        print("\n".join(p))
+        sys.exit(1 if p else 0)
     src = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "out" / "post.json"
     dst = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "out" / "post.jpg"
     forzata = sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] != "-" else None

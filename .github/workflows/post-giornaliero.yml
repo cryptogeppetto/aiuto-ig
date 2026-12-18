@@ -57,6 +57,23 @@ jobs:
             --max-turns 12 || cp out/post-prima-stesura.json out/post.json
           python -c "import json; json.load(open('out/post.json'))" || cp out/post-prima-stesura.json out/post.json
 
+      - name: Controllo lunghezze
+        if: steps.raccolta.outputs.vuoto != '1'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          pip install -q playwright
+          python -c "import json,sys; sys.exit(0 if json.load(open('out/post.json')).get('pubblica') else 1)" || exit 0
+          for giro in 1 2; do
+            python scripts/render.py --controlla > /tmp/problemi.txt && exit 0
+            echo "Testi da accorciare:"; cat /tmp/problemi.txt
+            cp out/post.json out/post-prima-dei-tagli.json
+            claude -p "In out/post.json questi campi superano il limite di caratteri: $(cat /tmp/problemi.txt | tr '\n' ';'). Riscrivi solo quei campi, più corti, senza perdere il senso e in italiano naturale (regole in config/regole-editoriali.md). Non toccare nient'altro. Salva in out/post.json, solo JSON valido." \
+              --allowedTools "Read,Write" --max-turns 6 || cp out/post-prima-dei-tagli.json out/post.json
+            python -c "import json; json.load(open('out/post.json'))" || cp out/post-prima-dei-tagli.json out/post.json
+          done
+          python scripts/render.py --controlla
+
       - name: Foto
         if: steps.raccolta.outputs.vuoto != '1'
         env:
@@ -101,6 +118,17 @@ jobs:
           git config user.name "bot"
           git config user.email "bot@users.noreply.github.com"
           git add posted.json 2>/dev/null && git commit -m "Registro del $OGGI" && git push || true
+
+      - name: Anteprima sul ramo prove
+        if: always() && steps.raccolta.outputs.vuoto != '1'
+        run: |
+          # copia di out/ (senza i video pesanti) sul ramo "prove", riscritto ogni volta: serve a rivedere il post prima di approvarlo
+          rm -rf /tmp/prove && mkdir -p /tmp/prove && cp -r out/. /tmp/prove/ 2>/dev/null || true
+          find /tmp/prove -name '*.mp4' -size +40M -delete
+          git -C /tmp/prove init -q -b prove
+          git -C /tmp/prove -c user.name=bot -c user.email=bot@users.noreply.github.com add -A
+          git -C /tmp/prove -c user.name=bot -c user.email=bot@users.noreply.github.com commit -q -m "Prova del $(date +%F)"
+          git -C /tmp/prove push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" prove
 
       - name: Conserva i file di lavoro
         if: always()
