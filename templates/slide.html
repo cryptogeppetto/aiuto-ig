@@ -90,7 +90,7 @@
       masc.style.width = masc.style.height = '110px';
       for (let i = 0; i < 4; i++) { const h = Math.round(fum.getBoundingClientRect().height); masc.style.width = masc.style.height = h + 'px'; }
       const W = fum.offsetWidth, H = fum.offsetHeight, s = 34;
-      const pts = [[0,0],[W-s,0],[W-s,H-64],[W,H-30],[W-s,H-30],[W-s,H],[0,H]];
+      const m = Math.round(H / 2), pts = [[0,0],[W-s,0],[W-s,m-17],[W,m+17],[W-s,m+17],[W-s,H],[0,H]];  /* punta a metà altezza, mai attaccata all'angolo */
       fum.insertAdjacentHTML('beforeend', '<svg class="cont" width="' + W + '" height="' + H + '"><polygon points="' + pts.map(q => q.join(',')).join(' ') + '" fill="none" stroke="' + getComputedStyle(document.body).color + '" stroke-width="2"/></svg>');
     }
     document.body.dataset.pronto = '1';

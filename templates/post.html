@@ -111,7 +111,7 @@
     for (let i = 0; i < 4; i++) { const h = Math.round(fum.getBoundingClientRect().height); masc.style.width = masc.style.height = h + 'px'; }
     /* Forma unica fumetto + punta: ritaglio del vetro e contorno sottile disegnati sullo stesso poligono */
     const W = fum.offsetWidth, H = fum.offsetHeight, s = 34, c = getComputedStyle(document.body).getPropertyValue('--c-bg').trim();
-    const pts = [[0,0],[W-s,0],[W-s,H-64],[W,H-30],[W-s,H-30],[W-s,H],[0,H]];
+    const m = Math.round(H / 2), pts = [[0,0],[W-s,0],[W-s,m-17],[W,m+17],[W-s,m+17],[W-s,H],[0,H]];  /* punta a metà altezza, mai attaccata all'angolo */
     fum.style.clipPath = 'polygon(' + pts.map(q => q[0] + 'px ' + q[1] + 'px').join(',') + ')';
     fum.insertAdjacentHTML('beforeend', '<svg class="cont" width="' + W + '" height="' + H + '"><polygon points="' + pts.map(q => q.join(',')).join(' ') + '" fill="none" stroke="' + c + '" stroke-width="{{BORDO_COMMENTO}}" stroke-linejoin="miter"/></svg>');
     document.body.dataset.pronto = '1';
