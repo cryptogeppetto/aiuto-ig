@@ -1,0 +1,59 @@
+{
+  "pubblica": true,
+  "formato": "carosello",
+  "titolo": "Questo film l'ha disegnato *un programma scritto dall'IA*",
+  "corpo": "Pescatori che recuperano una campana da un oceano sospeso nel cielo: 40 secondi fatti con GPT-6.3 Astra.",
+  "tema": "video",
+  "immagine_query": "bell tower sky clouds",
+  "umore": "sorpreso",
+  "commento": "Questo l'avrei guardato due volte.",
+  "video_titolo": "Una campana *ripescata dal cielo*",
+  "slide": [
+    {
+      "titolo": "Un oceano *sopra una città*",
+      "testo": "Il corto The Bell Fishers, firmato da Hayden Bleasel, racconta dei pescatori che recuperano una campana di cattedrale dentro un oceano sospeso nel cielo, sopra una città abbandonata.",
+      "umore": "pensieroso",
+      "commento": "Un'idea da film vero.",
+      "tipo": "foto"
+    },
+    {
+      "titolo": "Non c'è *nessun generatore* di video",
+      "testo": "Il messaggio di partenza vieta i modelli che generano video. L'IA deve scrivere da zero un programma che disegna ogni fotogramma in 4K: il corto è il risultato di quel programma.",
+      "umore": "sorpreso",
+      "commento": "Ecco il trucco."
+    },
+    {
+      "titolo": "Si parte dalle *regole del mondo*",
+      "testo": "Il primo passo è stabilire come funziona questo mondo. Solo l'oceano sospeso è impossibile, tutto il resto deve rispettare la fisica. Il suono della campana compare anche nella colonna sonora.",
+      "umore": "neutro",
+      "tipo": "foto"
+    },
+    {
+      "titolo": "Come rifarlo 1/2: *gli strumenti*",
+      "testo": "Serve GPT-6.3 Astra, il modello indicato per questo corto. La pagina ha un pulsante per provarlo in Codex, lo strumento di OpenAI, con il messaggio di partenza già pronto.",
+      "umore": "neutro",
+      "tipo": "foto"
+    },
+    {
+      "titolo": "Come rifarlo 2/2: *il primo messaggio*",
+      "testo": "Il messaggio si può copiare. Chiede un film di 40 secondi, con una ripresa continua di 14 secondi in cui la campana sale nell'acqua, e indica sei ore di lavoro.",
+      "umore": "contento",
+      "commento": "Sei ore, non sei mesi."
+    }
+  ],
+  "didascalia": "Sopra una città vuota c'è un oceano sospeso, e dei pescatori ne tirano su una campana. Non è un video generato: ogni fotogramma l'ha disegnato un programma scritto da un'IA.\n\nÈ The Bell Fishers, un corto di 40 secondi di Hayden Bleasel, pubblicato nella vetrina di OpenAI e fatto con GPT-6.3 Astra. Sulla pagina c'è anche il messaggio di partenza, da copiare e provare. Per chi lavora con video e comunicazione è un bell'esempio di come descrivere un'idea in modo preciso. Il caso lo racconta OpenAI, che lo strumento lo vende.\n\nTu lo proveresti per un tuo progetto?\n\nFonte, immagini e video: OpenAI, vetrina per sviluppatori.",
+  "hashtag": [
+    "#intelligenzaartificiale",
+    "#ia",
+    "#videoai",
+    "#cortometraggio",
+    "#openai"
+  ],
+  "fonte_nome": "OpenAI, vetrina per sviluppatori",
+  "fonte_url": "https://developers.openai.com/showcase/the-bell-fishers",
+  "verifica": "Aperte con WebFetch la vetrina ufficiale OpenAI e la pagina del progetto; dati (autore, modello, 40 secondi, 14 secondi, sei ore, renderer scritto da zero senza modelli generativi) dal messaggio di partenza sulla pagina.",
+  "revisione": "Corretto un errore di precisione: il corto non è un video generato ma il risultato di un programma scritto dal modello (nuova slide 2, corpo e didascalia); 'squadra di recupero' diventa 'pescatori'; le sei ore sono quelle indicate nel messaggio, non un tempo misurato; didascalia accorciata, con aggancio nei primi 125 caratteri e domanda prima della fonte, senl'indirizzo web.",
+  "video_esterno": {
+    "credito": "Video: OpenAI, vetrina per sviluppatori"
+  }
+}
