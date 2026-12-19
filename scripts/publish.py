@@ -76,7 +76,12 @@ def main():
             time.sleep(5)
         sys.exit("Instagram non ha finito di elaborare il contenuto.")
 
-    if len(media) == 1:
+    if media[0]["tipo"] == "reel":
+        # Reel: un solo video verticale, condiviso anche nella griglia del profilo
+        cid = chiama(f"{GRAPH}/{uid}/media", {"media_type": "REELS", "video_url": f"{base}/{media[0]['file']}", "caption": didascalia,
+                                              "share_to_feed": "true", "thumb_offset": "500", "access_token": token})["id"]
+        attendi(cid, 90)
+    elif len(media) == 1:
         contenitore = chiama(f"{GRAPH}/{uid}/media", {"image_url": f"{base}/{media[0]['file']}", "caption": didascalia, "access_token": token})
         cid = contenitore["id"]
         attendi(cid, 12)
