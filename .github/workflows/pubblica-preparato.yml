@@ -8,6 +8,10 @@ on:
       cartella:
         description: "Cartella sul ramo preparati (es. 2026-12-18)"
         required: true
+      oltre_limite:
+        description: "Pubblica anche se oggi sono già usciti 2 post (solo se Matteo lo chiede)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -39,6 +43,7 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           PUBLISH_MODE: auto
+          MAX_POST_AL_GIORNO: ${{ inputs.oltre_limite && '9' || '2' }}
           CARTELLA: ${{ inputs.cartella }}
         run: |
           rm -rf /tmp/media && mkdir -p "/tmp/media/$CARTELLA"
@@ -51,4 +56,4 @@ jobs:
           MEDIA_BASE_URL="https://raw.githubusercontent.com/${{ github.repository }}/media/$CARTELLA" python scripts/publish.py
           git config user.name "bot"
           git config user.email "bot@users.noreply.github.com"
-          git add posted.json && git commit -m "Registro: pubblicato $CARTELLA" && git push || true
+          git add posted.json && git commit -m "Registro: pubblicato $CARTELLA" && (git pull -q --rebase origin main; git push) || true
