@@ -46,5 +46,13 @@
     "ig_media_id": "18083410790418137",
     "elementi": 8,
     "emoji": false
+  },
+  {
+    "data": "2026-12-19",
+    "titolo": "Questo film l'ha disegnato *un programma scritto dall'IA*",
+    "fonte_url": "https://developers.openai.com/showcase/the-bell-fishers",
+    "ig_media_id": "18255211258313979",
+    "elementi": 1,
+    "emoji": false
   }
 ]
