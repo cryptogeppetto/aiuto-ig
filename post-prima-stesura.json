@@ -1,0 +1,48 @@
+{
+  "pubblica": true,
+  "formato": "carosello",
+  "titolo": "ChatGPT ora *ti guarda* mentre gli parli",
+  "corpo": "Accendi la fotocamera e ti spiega cosa fare mentre lo fai. Anche sullo schermo del telefono.",
+  "tema": "strumento",
+  "immagine_query": "smartphone camera hand",
+  "umore": "sorpreso",
+  "commento": "Ora ti corregge pure la posa.",
+  "slide": [
+    {
+      "titolo": "Parla e *vede* insieme",
+      "testo": "OpenAI ha presentato GPT-Live-1.2, il nuovo modello della voce di ChatGPT. Ascolta, parla e guarda nello stesso momento, senza aspettare che tu finisca la frase per poi rispondere.",
+      "umore": "pensieroso"
+    },
+    {
+      "titolo": "Gli mostri *cosa hai davanti*",
+      "testo": "Nella conversazione vocale tocchi l'icona del video e il telefono inquadra. Dal menu col + puoi anche condividere lo schermo.",
+      "umore": "sorpreso",
+      "commento": "La fotocamera parte solo se vuoi."
+    },
+    {
+      "titolo": "A cosa *serve* davvero",
+      "testo": "Gli esempi di OpenAI: montare un mobile passo passo, tradurre un menu o un cartello in viaggio, capire un'impostazione del telefono condividendo lo schermo. Può anche correggerti la posizione mentre fai yoga."
+    },
+    {
+      "titolo": "Chi lo ha, *chi no*",
+      "testo": "Con Plus, Pro, Business ed Enterprise è la voce predefinita di ChatGPT, con video e schermo su iOS e Android. Chi ha il piano gratuito o Go usa una versione più leggera, GPT-Live-1.2 Quip.",
+      "umore": "neutro",
+      "commento": "Sul video gratuito: non lo dicono."
+    },
+    {
+      "titolo": "Ci sono *15 voci nuove*",
+      "testo": "In ChatGPT arrivano 15 voci in più, con accenti inglesi di Regno Unito, India, Australia e Irlanda, e poi arabo egiziano, cinese mandarino, spagnolo di Spagna e turco. In tutto sono 41 voci in 11 lingue."
+    },
+    {
+      "titolo": "Dove *sbaglia ancora*",
+      "testo": "OpenAI ammette che può perdere i movimenti rapidi, leggere male le scritte piccole e dire che hai fatto un passaggio che invece hai saltato.",
+      "umore": "scettico",
+      "commento": "Il passaggio saltato, però, lo vedo io."
+    }
+  ],
+  "didascalia": "Mostri a ChatGPT il forno che non capisci e lui ti dice quale tasto premere. La voce ora guarda anche, con fotocamera o schermo condiviso. OpenAI l'ha presentata il 18 dicembre: per chi ha un piano a pagamento è la voce predefinita, con video su iOS e Android. Chi usa la versione gratuita ha una voce più leggera. Per chi lavora in creatività può servire come secondo paio d'occhi: gli fai vedere un layout o uno schermo e ne parli a voce. Con qualche limite: può leggere male le scritte piccole. Tu lo useresti così? Fonte: OpenAI.",
+  "hashtag": ["#intelligenzaartificiale", "#ia", "#chatgpt", "#openai"],
+  "fonte_nome": "OpenAI",
+  "fonte_url": "https://openai.com/index/introducing-gpt-live-1-2/",
+  "verifica": "Candidato arrivato da AI News/X; trovato e aperto l'annuncio ufficiale sul sito OpenAI (18 dicembre 2026), tutti i dati vengono da quella pagina."
+}
