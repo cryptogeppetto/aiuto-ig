@@ -1,33 +1,39 @@
 {
   "pubblica": true,
   "formato": "carosello",
-  "titolo": "ChatGPT ora *ti guarda* mentre gli parli",
-  "corpo": "Accendi la fotocamera e ti spiega cosa fare mentre lo fai. Anche sullo schermo del telefono.",
+  "titolo": "Inquadri il menu e *ChatGPT lo traduce*",
+  "corpo": "La voce di ChatGPT ora vede: accendi la fotocamera e ti spiega cosa hai davanti mentre parli.",
   "tema": "strumento",
   "immagine_query": "smartphone camera hand",
   "umore": "sorpreso",
-  "commento": "Ora ti corregge pure la posa.",
+  "commento": "Finalmente so cosa ordino.",
   "slide": [
     {
       "titolo": "Parla e *vede* insieme",
       "testo": "OpenAI ha presentato GPT-Live-1.2, il nuovo modello della voce di ChatGPT. Ascolta, parla e guarda nello stesso momento, senza aspettare che tu finisca la frase per poi rispondere.",
-      "umore": "pensieroso"
+      "umore": "pensieroso",
+      "tipo": "foto"
     },
     {
       "titolo": "Gli mostri *cosa hai davanti*",
       "testo": "Nella conversazione vocale tocchi l'icona del video e il telefono inquadra. Dal menu col + puoi anche condividere lo schermo.",
       "umore": "sorpreso",
-      "commento": "La fotocamera parte solo se vuoi."
+      "commento": "La fotocamera parte solo se vuoi.",
+      "tipo": "foto",
+      "credito_immagine": "Illustrazione generata con IA"
     },
     {
       "titolo": "A cosa *serve* davvero",
-      "testo": "Gli esempi di OpenAI: montare un mobile passo passo, tradurre un menu o un cartello in viaggio, capire un'impostazione del telefono condividendo lo schermo. Può anche correggerti la posizione mentre fai yoga."
+      "testo": "Gli esempi di OpenAI: montare un mobile passo passo, tradurre un menu o un cartello in viaggio, capire un'impostazione del telefono condividendo lo schermo. Può anche correggerti la posizione mentre fai yoga.",
+      "tipo": "foto",
+      "credito_immagine": "Illustrazione generata con IA"
     },
     {
       "titolo": "Chi lo ha, *chi no*",
       "testo": "Con Plus, Pro, Business ed Enterprise è la voce predefinita di ChatGPT, con video e schermo su iOS e Android. Chi ha il piano gratuito o Go usa una versione più leggera, GPT-Live-1.2 Quip.",
       "umore": "neutro",
-      "commento": "Gratis col video? Non è chiaro."
+      "commento": "Gratis col video? Non è chiaro.",
+      "tipo": "grafica"
     },
     {
       "titolo": "Ci sono *15 voci nuove*",
@@ -40,7 +46,7 @@
       "commento": "Meglio controllare due volte."
     }
   ],
-  "didascalia": "Mostri a ChatGPT il forno che non capisci e lui ti dice quale tasto premere: la voce ora guarda anche, con la fotocamera o lo schermo condiviso.\n\nOpenAI l'ha presentata il 18 dicembre. Per chi ha un piano a pagamento è la voce predefinita, con video su iOS e Android; chi usa la versione gratuita ha una voce più leggera. Per chi lavora in creatività può fare da secondo paio d'occhi: gli mostri un layout o uno schermo e ne parli a voce. Con qualche limite, perché può leggere male le scritte piccole.\n\nTu lo useresti così?\n\nFonte e immagini: OpenAI",
+  "didascalia": "Mostri a ChatGPT il forno che non capisci e lui ti dice quale tasto premere: la voce ora guarda anche, con la fotocamera o lo schermo condiviso.\n\nOpenAI l'ha presentata il 18 dicembre. Per chi ha un piano a pagamento è la voce predefinita, con video su iOS e Android; chi usa la versione gratuita ha una voce più leggera. Per chi lavora in creatività può fare da secondo paio d'occhi: gli mostri un layout o uno schermo e ne parli a voce. Con qualche limite, perché può leggere male le scritte piccole.\n\nTu lo useresti così?\n\nFonte: OpenAI. Le foto di copertina e delle slide 4 e 5 sono illustrazioni generate con l'IA (Nano Banana 3), video e schermata delle slide 2 e 3 sono di OpenAI.",
   "hashtag": [
     "#intelligenzaartificiale",
     "#ia",
@@ -49,5 +55,9 @@
   ],
   "fonte_nome": "OpenAI",
   "fonte_url": "https://openai.com/index/introducing-gpt-live-1-2/",
-  "verifica": "Candidato arrivato da AI News/X; trovato e aperto l'annuncio ufficiale sul sito OpenAI (18 dicembre 2026), tutti i dati vengono da quella pagina."
+  "verifica": "Candidato arrivato da AI News/X; trovato e aperto l'annuncio ufficiale sul sito OpenAI (18 dicembre 2026), tutti i dati vengono da quella pagina.",
+  "video_titolo": "Una torta, *guardata in diretta*",
+  "video_esterno": {
+    "credito": "Video: OpenAI"
+  }
 }
