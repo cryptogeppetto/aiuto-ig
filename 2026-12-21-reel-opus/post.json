@@ -1,0 +1,48 @@
+{
+  "pubblica": true,
+  "formato": "reel",
+  "titolo": "Claude Opus 5.6 non genera video. *Li programma*",
+  "tema": "modello",
+  "umore": "sorpreso",
+  "commento": "Mi è venuta fame.",
+  "didascalia": "Lo sciroppo, la fiamma e i popcorn che vedi non li ha filmati nessuno. E non vengono da un generatore di video: Claude Opus 5.6 li ha costruiti scrivendo codice e usando software 3D.\n\nAnthropic l'ha presentato il 21 dicembre. Lavora meglio con 3D, simulazioni e grafica, e sa usare i programmi con mouse e tastiera, come nel Golden Gate e nel puzzle. È nei piani a pagamento; chi usa Claude gratis ha Sonnet 5.6. Le demo le ha scelte Anthropic, quindi mostrano il meglio.\n\nTu cosa gli faresti costruire?\n\nFonte e video: Anthropic. Alcune scene sono accelerate.\nPer approfondire: anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+  "hashtag": [
+    "#intelligenzaartificiale",
+    "#ia",
+    "#claude",
+    "#3d",
+    "#motiondesign"
+  ],
+  "fonte_nome": "Anthropic",
+  "fonte_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+  "video_esterno": {
+    "credito": "Video: Anthropic"
+  },
+  "reel": [
+    {
+      "secondi": 6,
+      "testo": "Claude Opus 5.6 non genera video. *Li programma*",
+      "commento": "Mi è venuta fame."
+    },
+    {
+      "secondi": 6,
+      "testo": "Palloncino, fiamma, popcorn: *sono simulazioni*",
+      "commento": "Nessun popcorn è stato cotto."
+    },
+    {
+      "secondi": 8,
+      "testo": "Dalla foresta *agli atomi* di un ago di sequoia",
+      "commento": "Tutto scritto in codice."
+    },
+    {
+      "secondi": 6,
+      "testo": "Il Golden Gate in 3D, *con mouse e tastiera*",
+      "commento": "Qui niente codice: ha usato Blender."
+    },
+    {
+      "secondi": 6,
+      "testo": "E un puzzle da 144 pezzi *in circa 16 minuti*",
+      "commento": "Io sarei ancora ai bordi."
+    }
+  ]
+}
