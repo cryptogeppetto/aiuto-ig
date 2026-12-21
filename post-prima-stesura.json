@@ -1,0 +1,46 @@
+{
+  "pubblica": true,
+  "formato": "carosello",
+  "titolo": "Da un film a un *videogioco* in circa *due settimane*",
+  "corpo": "Un piccolo gruppo di OpenAI ha reso giocabile l'isola di CRITTERZ, un film d'animazione.",
+  "tema": "immagini",
+  "immagine_query": "game controller colorful desk",
+  "umore": "sorpreso",
+  "commento": "Voglio il joystick.",
+  "video_titolo": "Il film diventa *un gioco*",
+  "slide": [
+    {
+      "titolo": "Dal film al *mondo giocabile*",
+      "testo": "Il gruppo ha lavorato con gli autori del film, partendo da spezzoni e disegni. Il nuovo modello GPT-Ada ha ricreato in 3D personaggi e isola.",
+      "umore": "contento"
+    },
+    {
+      "titolo": "Anche le *espressioni* si regolano",
+      "testo": "Per la protagonista Skye hanno creato con Codex, l'assistente di OpenAI, uno strumento per muovere sopracciglia, palpebre e bocca.",
+      "umore": "pensieroso",
+      "commento": "Controllo fino al sopracciglio."
+    },
+    {
+      "titolo": "Secondo gioco: una *spillatrice* affamata",
+      "testo": "Si chiama Bite Size Town: sei una spillatrice che morde gli oggetti e cresce, finché in bocca ci sta una casa.",
+      "umore": "sorpreso",
+      "commento": "Finalmente un'eroina da ufficio."
+    },
+    {
+      "titolo": "Una paperella in *circa 4 ore*",
+      "testo": "Modello 3D, pezzi che si staccano a morsi e animazione: per OpenAI a un artista servirebbe circa una settimana.",
+      "umore": "scettico",
+      "commento": "Il cronometro è di chi vende."
+    },
+    {
+      "titolo": "L'idea da copiare: *provare tanto*",
+      "testo": "Per il secondo gioco il team ha fatto concept art con ChatGPT Images e provato decine di prototipi in Codex, poi ha scelto. Un metodo utile anche in studio.",
+      "umore": "pensieroso"
+    }
+  ],
+  "didascalia": "Una spillatrice che mangia oggetti fino a ingoiare una casa: è uno dei due giochi di prova creati da OpenAI con GPT-Ada. L'altro nasce dal film d'animazione CRITTERZ e si può scaricare per Mac e Windows, come anteprima sperimentale. GPT-Ada per ora è riservato ad aziende selezionate, e il racconto è di chi lo vende. Per chi fa design l'idea interessante è partire dai disegni e provare presto se funzionano in 3D. Quale tuo disegno vorresti giocare?\nFonte: OpenAI.\nDa provare: openai.com/index/next-generation-game-development",
+  "hashtag": ["#intelligenzaartificiale", "#videogiochi", "#gamedesign", "#animazione"],
+  "fonte_nome": "OpenAI",
+  "fonte_url": "https://openai.com/index/next-generation-game-development",
+  "verifica": "Aperta con WebFetch la pagina ufficiale di OpenAI del 21 dicembre 2026: giochi, tempi, strumenti e disponibilità vengono da lì."
+}

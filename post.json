@@ -1,0 +1,52 @@
+{
+  "pubblica": true,
+  "formato": "carosello",
+  "titolo": "Da un film a un *videogioco* in circa *due settimane*",
+  "corpo": "Un piccolo gruppo di OpenAI ha reso giocabile l'isola di CRITTERZ, un film d'animazione.",
+  "tema": "immagini",
+  "immagine_query": "game controller colorful desk",
+  "umore": "sorpreso",
+  "commento": "Voglio il joystick.",
+  "video_titolo": "Il film diventa *un gioco*",
+  "slide": [
+    {
+      "titolo": "Dal film al *mondo giocabile*",
+      "testo": "Il gruppo ha lavorato con Native Foreign e Amersia, autori del film. Da spezzoni e disegni, il nuovo modello GPT-Ada ha ricreato in 3D l'isola e i personaggi.",
+      "umore": "contento"
+    },
+    {
+      "titolo": "Anche le *espressioni* si regolano",
+      "testo": "Per la protagonista Skye hanno creato con Codex, l'assistente di OpenAI, uno strumento per muovere sopracciglia, palpebre e bocca.",
+      "umore": "pensieroso",
+      "commento": "Controllo fino al sopracciglio."
+    },
+    {
+      "titolo": "Secondo gioco: una *spillatrice* affamata",
+      "testo": "Questo è inventato da zero, con esperti di Epic Games. In Bite Size Town sei una spillatrice che morde oggetti e cresce, finché in bocca ci sta una casa.",
+      "umore": "sorpreso",
+      "commento": "Finalmente un'eroina da ufficio."
+    },
+    {
+      "titolo": "Una paperella in *circa 4 ore*",
+      "testo": "Tra le cose da mordere c'è una paperella di legno. GPT-Ada ne ha fatto il modello 3D, i pezzi in cui si rompe e l'animazione. A un artista, stima OpenAI, servirebbe una settimana.",
+      "umore": "scettico",
+      "commento": "Il cronometro è di chi vende."
+    },
+    {
+      "titolo": "L'idea da copiare: *provare tanto*",
+      "testo": "Per Bite Size Town hanno creato bozzetti con ChatGPT Images, provato decine di versioni giocabili in Codex e poi scelto. Si può fare anche in studio.",
+      "umore": "pensieroso"
+    }
+  ],
+  "didascalia": "Una spillatrice che morde oggetti fino a mettersi in bocca una casa: è uno dei due giochi di prova creati da OpenAI con GPT-Ada. L'altro nasce dal film d'animazione CRITTERZ e si può scaricare per Mac e Windows, in versione sperimentale. GPT-Ada per ora è riservato ad aziende e centri di ricerca selezionati, e a raccontarlo è chi lo vende. Per chi fa design l'idea interessante è partire dai disegni e vedere presto se funzionano in 3D. Quale tuo disegno trasformeresti in un gioco?\nFonte: OpenAI.\nDa provare: openai.com/index/next-generation-game-development\nImmagine: OpenAI",
+  "hashtag": [
+    "#intelligenzaartificiale",
+    "#videogiochi",
+    "#gamedesign",
+    "#animazione"
+  ],
+  "fonte_nome": "OpenAI",
+  "fonte_url": "https://openai.com/index/next-generation-game-development",
+  "verifica": "Aperta con WebFetch la pagina ufficiale di OpenAI del 21 dicembre 2026: giochi, tempi, strumenti e disponibilità vengono da lì.",
+  "revisione": "Slide più chiare (autori del film, secondo gioco inventato da zero, paperella fatta da GPT-Ada), meno gergo, didascalia più naturale e precisa."
+}
