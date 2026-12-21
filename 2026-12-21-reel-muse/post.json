@@ -1,0 +1,73 @@
+{
+  "pubblica": true,
+  "formato": "reel",
+  "titolo": "*Muse Glimmer 1.5*, l'IA gratis di Meta che gira anche col Wi-Fi spento",
+  "corpo": "Meta ha reso scaricabile un'IA gratuita. Da un file di 271 righe di dati ha costruito una dashboard.",
+  "tema": "modello",
+  "immagine_query": "laptop desk night screen",
+  "umore": "sorpreso",
+  "commento": "Io la proverei col Wi-Fi spento.",
+  "slide": [
+    {
+      "titolo": "Si scarica e *gira da te*",
+      "testo": "Muse Glimmer 1.5 è la nuova IA di Meta. Gira su un Mac o su un PC con una sola scheda video. Il download è gratuito, con licenza Apache 2.0.",
+      "umore": "neutro"
+    },
+    {
+      "titolo": "Da un file *una dashboard*",
+      "testo": "Primo esempio di Meta: da un file di 271 righe di spese ha costruito una pagina web sola, con gli abbonamenti da tenere o disdire.",
+      "umore": "contento",
+      "commento": "Un file Excel, ma con più testa."
+    },
+    {
+      "titolo": "Anche *giochi e piccole app*",
+      "testo": "Dopo la dashboard, Meta mostra altre demo: un tracker per l'allenamento, un controllo delle spese, scacchi in 2D e un gioco chiamato Neon Breaker.",
+      "umore": "neutro"
+    },
+    {
+      "titolo": "Anche *senza internet*",
+      "testo": "Un'altra demo di Meta è la registrazione dello schermo di un MacBook Pro con il Wi-Fi spento: l'IA costruisce una pagina web. Capisce anche immagini e video.",
+      "umore": "pensieroso",
+      "commento": "I dati restano a casa tua."
+    },
+    {
+      "titolo": "Dov'è il *trucco*",
+      "testo": "Per ora si installa con qualche riga di comando nel terminale. Meta la dice la migliore tra le IA della sua taglia da usare sul proprio computer: giudizio suo.",
+      "umore": "scettico",
+      "commento": "Aspetto le prove di chi lo usa."
+    }
+  ],
+  "didascalia": "Da un file di 271 righe di spese a una dashboard in una pagina web: l'ha fatto un'IA che puoi installare sul tuo computer.\n\nSi chiama Muse Glimmer 1.5, l'ha rilasciata Meta e si scarica gratis. Funziona su un Mac o un PC, anche senza connessione, e capisce anche immagini e video. Per chi lavora con grafica e comunicazione vuol dire poter fare prove con materiali riservati senza mandarli online. Per ora l'installazione richiede qualche riga di comando, e il giudizio di «migliore della sua taglia» è di Meta.\n\nTu la installeresti?\n\nFonte e video: Meta.\nDa provare: dev.meta.ai/platform/models/download/muse-glimmer-1-5",
+  "hashtag": [
+    "#intelligenzaartificiale",
+    "#ia",
+    "#meta",
+    "#design",
+    "#strumenti"
+  ],
+  "fonte_nome": "Meta",
+  "fonte_url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+  "verifica": "Aperta con WebFetch la pagina ufficiale Meta (research.meta.ai/blog/muse-glimmer-1-5): esempi, licenza Apache 2.0, download e installazione verificati lì. Non ho citato dati dai riassunti su X. Skydive scartato: fonte Verge non apribile e pagina OpenAI non trovata.",
+  "revisione": "Titolo e corpo più concreti (Wi-Fi spento); slide riscritte con più contesto e aderenti alla fonte (spese, abbonamenti, demo con Wi-Fi spento, «migliore della sua taglia»); prima riga della didascalia più visiva; corretto il link da provare.",
+  "video_esterno": {
+    "credito": "Video: Meta"
+  },
+  "reel": [
+    {
+      "testo": "*Muse Glimmer 1.5*: l'IA gratis di Meta che gira anche col Wi-Fi spento",
+      "commento": "Naufrago, ma col portatile."
+    },
+    {
+      "testo": "Si scarica sul tuo computer e lavora *senza internet*",
+      "commento": "I dati restano a casa tua."
+    },
+    {
+      "testo": "Da un file di spese costruisce *una dashboard* in una pagina",
+      "commento": "Un Excel con più testa."
+    },
+    {
+      "testo": "E anche *giochi e piccole app*, come gli scacchi",
+      "commento": "Aspetto le prove di chi lo usa."
+    }
+  ]
+}
