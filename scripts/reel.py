@@ -1,6 +1,6 @@
 """Monta un Reel 9:16 (1080x1920) da out/video-clip.mp4 e dal campo "reel" di out/post.json.
 
-"reel" è una lista di cartelli, mostrati uno dopo l'altro sopra il video, divisi in parti uguali:
+"reel" è una lista di cartelli, mostrati uno dopo l'altro sopra il video, in parti uguali o per i "secondi" indicati:
   [{"testo": "Questo film l'ha disegnato *un programma scritto dall'IA*"}, ...]
 Gli asterischi evidenziano in arancio. Sotto il video: Quadro col commento del post, fonte e handle.
 Scrive out/reel.mp4 e out/media.json ([{"tipo": "reel", ...}]).
@@ -31,7 +31,7 @@ def pagina(brand, testo, commento, fonte, umore, video_y, video_h, conta):
 @font-face {{ font-family: 'Inter'; font-weight: 700; src: url('{(ROOT / "templates/fonts/Inter-Bold.otf").as_uri()}'); }}
 @font-face {{ font-family: 'Inter'; font-weight: 800; src: url('{(ROOT / "templates/fonts/Inter-ExtraBold.otf").as_uri()}'); }}
 * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-body {{ width: {W}px; height: {H}px; background: {pal["nero"]}; color: {pal["beige"]}; font-family: Inter; position: relative; overflow: hidden; }}
+body {{ width: {W}px; height: {H}px; background: {pal["nero"]}; color: {pal["beige"]}; font-family: Inter; font-feature-settings: 'cv08' 1; position: relative; overflow: hidden; }}
 .logo {{ position: absolute; left: 64px; top: 120px; display: flex; font-weight: 800; font-size: 40px; }}
 .logo b {{ background: {pal["arancio"]}; color: {pal["beige"]}; padding: 4px 10px; }}
 .logo i {{ font-style: normal; background: {pal["beige"]}; color: {pal["nero"]}; padding: 4px 10px; }}
@@ -69,7 +69,7 @@ def main():
     vw, vh = info["streams"][0]["width"], info["streams"][0]["height"]
     durata = float(info["format"]["duration"])
     video_h = round(W * vh / vw / 2) * 2
-    video_y = round((H - video_h) / 2 / 2) * 2 + 40  # un po' sotto il centro: sopra serve spazio per il testo
+    video_y = round((H - video_h) / 2 / 2) * 2 + (40 if video_h < 700 else 0)  # video basso: un po' sotto il centro; video alto: al centro, perché in fondo Instagram copre con i suoi pulsanti
     fonte = (post.get("video_esterno") or {}).get("credito", "").replace("Video: ", "") or post["fonte_nome"]
     n = len(cartelli)
     lavori = []
@@ -79,13 +79,14 @@ def main():
                        out / f"_reel{i}.png"))
     scatta(lavori, W, H)
     # sfondo che cambia a ogni cartello, video sopra al suo posto
-    pezzo = durata / n
+    tempi = [float(c.get("secondi") or durata / n) for c in cartelli]
+    inizi = [sum(tempi[:i]) for i in range(n)]
     cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(clip)]
     for i in range(n):
         cmd += ["-loop", "1", "-t", f"{durata:.3f}", "-i", str(out / f"_reel{i}.png")]
     filtri, ultimo = [], "[1:v]"
     for i in range(1, n):
-        filtri.append(f"{ultimo}[{i + 1}:v]overlay=enable='gte(t,{i * pezzo:.3f})'[b{i}]")
+        filtri.append(f"{ultimo}[{i + 1}:v]overlay=enable='gte(t,{inizi[i]:.3f})'[b{i}]")
         ultimo = f"[b{i}]"
     filtri.append(f"[0:v]scale={W}:{video_h},setsar=1[v]")
     filtri.append(f"{ultimo}[v]overlay=0:{video_y}:shortest=1,fps=30,format=yuv420p[o]")
