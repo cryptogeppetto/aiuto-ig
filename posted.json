@@ -70,5 +70,13 @@
     "ig_media_id": "18142734085709952",
     "elementi": 1,
     "emoji": false
+  },
+  {
+    "data": "2026-12-21",
+    "titolo": "Claude Opus 5.6 non genera video. *Li programma*",
+    "fonte_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "ig_media_id": "17998134717119857",
+    "elementi": 1,
+    "emoji": false
   }
 ]
