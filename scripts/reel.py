@@ -89,14 +89,22 @@ def main():
         ultimo = f"[b{i}]"
     filtri.append(f"[0:v]scale={W}:{video_h},setsar=1[v]")
     filtri.append(f"{ultimo}[v]overlay=0:{video_y}:shortest=1,fps=30,format=yuv420p[o]")
-    cmd += ["-filter_complex", ";".join(filtri), "-map", "[o]", "-map", "0:a?", "-c:v", "libx264", "-crf", "20",
-            "-preset", "medium", "-c:a", "aac", "-movflags", "+faststart", "-t", f"{durata:.3f}", str(out / "reel.mp4")]
+    # Instagram mostra nero i Reel senza traccia audio: se il video non ne ha, aggiungo silenzio
+    ha_audio = bool(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",
+                                             "-of", "csv=p=0", str(clip)]).strip())
+    if not ha_audio:
+        cmd += ["-f", "lavfi", "-t", f"{durata:.3f}", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000"]
+    audio = "0:a" if ha_audio else f"{n + 1}:a"
+    cmd += ["-filter_complex", ";".join(filtri), "-map", "[o]", "-map", audio,
+            "-c:v", "libx264", "-profile:v", "high", "-level", "4.1", "-crf", "20", "-preset", "medium",
+            "-g", "60", "-keyint_min", "60", "-sc_threshold", "0", "-maxrate", "8M", "-bufsize", "16M",
+            "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-movflags", "+faststart", "-t", f"{durata:.3f}", str(out / "reel.mp4")]
     subprocess.run(cmd, check=True)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "0.5", "-i", str(out / "reel.mp4"), "-frames:v", "1", "-q:v", "2",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1.5", "-i", str(out / "reel.mp4"), "-frames:v", "1", "-q:v", "2",
                     str(out / "reel-copertina.jpg")], check=True)
     for i in range(n):
         (out / f"_reel{i}.png").unlink(missing_ok=True)
-    (out / "media.json").write_text(json.dumps([{"tipo": "reel", "file": "reel.mp4"}], indent=2), encoding="utf-8")
+    (out / "media.json").write_text(json.dumps([{"tipo": "reel", "file": "reel.mp4", "copertina": "reel-copertina.jpg"}], indent=2), encoding="utf-8")
     print(f"Pronto out/reel.mp4 ({durata:.1f} s, {n} cartelli)")
 
 

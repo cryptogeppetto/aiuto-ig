@@ -79,7 +79,8 @@ def main():
     if media[0]["tipo"] == "reel":
         # Reel: un solo video verticale, condiviso anche nella griglia del profilo
         cid = chiama(f"{GRAPH}/{uid}/media", {"media_type": "REELS", "video_url": f"{base}/{media[0]['file']}", "caption": didascalia,
-                                              "share_to_feed": "true", "thumb_offset": "500", "access_token": token})["id"]
+                                              "share_to_feed": "true", "access_token": token,
+                                              **({"cover_url": f"{base}/{media[0]['copertina']}"} if media[0].get("copertina") else {"thumb_offset": "1500"})})["id"]
         attendi(cid, 90)
     elif len(media) == 1:
         contenitore = chiama(f"{GRAPH}/{uid}/media", {"image_url": f"{base}/{media[0]['file']}", "caption": didascalia, "access_token": token})
