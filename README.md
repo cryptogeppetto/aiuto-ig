@@ -34,7 +34,8 @@ Il profilo si chiama **AIuto** (logotipo con "AI" in un quadrato arancione) e ha
 | `templates/post.html` | il template quadrato dell'immagine (foto, titolo, mascotte) |
 | `immagini-libreria/` | foto proprie per tema, usate se Pexels non risponde |
 | `scripts/` | raccolta notizie, generazione immagine, pubblicazione |
-| `.github/workflows/post-giornaliero.yml` | il flusso che parte ogni giorno |
+| `.github/workflows/reel-giornaliero.yml` | i due Reel al giorno, mattina e sera: sceglie la storia, monta, controlla e pubblica da solo |
+| `.github/workflows/post-giornaliero.yml` | prepara un carosello, solo quando lo si lancia a mano |
 | `posted.json` | registro dei post usciti (si crea da solo) |
 
 ## Impostazione, una volta sola
@@ -67,7 +68,7 @@ Quando il risultato ti convince, imposta `PUBLISH_MODE` = `auto`. Da lì pubblic
 
 ## Controlli di sicurezza
 
-- **Interruttore di emergenza:** svuota `PUBLISH_MODE` oppure disattiva il workflow in *Actions*.
+- **Interruttore di emergenza:** per fermare i Reel disattiva *Reel giornaliero* in *Actions* (tre puntini, *Disable workflow*). Per i caroselli svuota `PUBLISH_MODE`.
 - **Nessuna notizia buona:** se Claude non trova nulla che regga la verifica, non pubblica.
 - **Doppioni:** non ripropone notizie già uscite (registro `posted.json`).
 - **Limite giornaliero** nello script di pubblicazione.
