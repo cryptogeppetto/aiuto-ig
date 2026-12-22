@@ -2,7 +2,8 @@
 
 "reel" è una lista di cartelli, mostrati uno dopo l'altro sopra il video, in parti uguali o per i "secondi" indicati:
   [{"testo": "Questo film l'ha disegnato *un programma scritto dall'IA*"}, ...]
-Gli asterischi evidenziano in arancio. Sotto il video: Quadro col commento del post, fonte e handle.
+Gli asterischi evidenziano in arancio. Ogni cartello può avere anche "commento", "umore" e "secondi";
+"copertina_secondi" nel post sceglie il fotogramma di copertina. Sotto il video: Quadro col commento del post, fonte e handle.
 Scrive out/reel.mp4 e out/media.json ([{"tipo": "reel", ...}]).
 """
 import html
@@ -38,7 +39,7 @@ body {{ width: {W}px; height: {H}px; background: {pal["nero"]}; color: {pal["bei
 .conta {{ position: absolute; right: 64px; top: 124px; display: flex; gap: 10px; }}
 .conta span {{ width: 18px; height: 18px; border: 2px solid {pal["beige"]}; }}
 .conta span.on {{ background: {pal["arancio"]}; border-color: {pal["arancio"]}; }}
-.testo {{ position: absolute; left: 64px; right: 64px; bottom: {H - video_y + 56}px; font-weight: 800; font-size: 74px; line-height: 1.08; letter-spacing: -1.5px; }}
+.testo {{ position: absolute; left: 64px; right: 64px; bottom: {H - video_y + 56}px; font-weight: 800; font-size: 74px; line-height: 1.08; letter-spacing: -1.5px; text-wrap: balance; }}
 .ev {{ color: {pal["arancio"]}; }}
 .video {{ position: absolute; left: 0; top: {video_y}px; width: {W}px; height: {video_h}px; background: #0f0; }}
 .fum {{ position: absolute; left: 64px; right: 64px; top: {video_y + video_h + 64}px; display: flex; align-items: center; gap: 0; }}
@@ -75,7 +76,7 @@ def main():
     lavori = []
     for i, c in enumerate(cartelli):
         conta = "".join(f'<span class="{"on" if j == i else ""}"></span>' for j in range(n)) if n > 1 else ""
-        lavori.append((pagina(brand, c["testo"], c.get("commento", post.get("commento", "")), fonte, post.get("umore"), video_y, video_h, conta),
+        lavori.append((pagina(brand, c["testo"], c.get("commento", post.get("commento", "")), fonte, c.get("umore") or post.get("umore"), video_y, video_h, conta),
                        out / f"_reel{i}.png"))
     scatta(lavori, W, H)
     # sfondo che cambia a ogni cartello, video sopra al suo posto
@@ -101,7 +102,7 @@ def main():
             "-g", "60", "-keyint_min", "60", "-sc_threshold", "0", "-maxrate", "8M", "-bufsize", "16M",
             "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-movflags", "+faststart", "-t", f"{durata:.3f}", str(out / "reel.mp4")]
     subprocess.run(cmd, check=True)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1.5", "-i", str(out / "reel.mp4"), "-frames:v", "1", "-q:v", "2",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(post.get("copertina_secondi", 1.5)), "-i", str(out / "reel.mp4"), "-frames:v", "1", "-q:v", "2",
                     str(out / "reel-copertina.jpg")], check=True)
     for i in range(n):
         (out / f"_reel{i}.png").unlink(missing_ok=True)
