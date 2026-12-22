@@ -9,6 +9,7 @@ Variabili d'ambiente:
   MEDIA_BASE_URL     indirizzo pubblico della cartella con i file (lo imposta il workflow)
   PUBLISH_MODE       "auto" per pubblicare davvero, qualsiasi altro valore = prova a vuoto
   MAX_POST_AL_GIORNO limite di sicurezza (default 2)
+  FASCIA             facoltativo, "mattina" o "sera": finisce in posted.json, così il giro dei Reel sa se ha già pubblicato
 """
 import json
 import os
@@ -102,6 +103,7 @@ def main():
     risultato = chiama(f"{GRAPH}/{uid}/media_publish", {"creation_id": cid, "access_token": token})
 
     registro.append({"data": oggi, "titolo": post["titolo"], "fonte_url": post["fonte_url"], "ig_media_id": risultato["id"], "elementi": len(media),
+                     **({"fascia": os.environ["FASCIA"]} if os.environ.get("FASCIA") else {}),
                      "emoji": bool(re.search("[\U0001F300-\U0001FAFF\u2600-\u27BF]", didascalia))})
     registro_path.write_text(json.dumps(registro, ensure_ascii=False, indent=2), encoding="utf-8")
     print("Pubblicato, id:", risultato["id"])

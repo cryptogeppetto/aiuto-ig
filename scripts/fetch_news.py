@@ -158,7 +158,7 @@ def main():
             trovati.append(v)
 
     trovati.sort(key=lambda v: v["data"] or datetime.min.replace(tzinfo=timezone.utc), reverse=True)
-    trovati = trovati[: cfg["max_candidati"]]
+    trovati = trovati[: int(os.environ.get("MAX_CANDIDATI") or cfg["max_candidati"])]
     for v in trovati:
         v["data"] = v["data"].isoformat() if v["data"] else None
         v["sommario"] = v["sommario"][:600]

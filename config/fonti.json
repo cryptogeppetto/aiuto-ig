@@ -98,5 +98,86 @@
     }
   ],
   "ore_massime_eta_notizia": 48,
-  "max_candidati": 40
+  "max_candidati": 40,
+  "video": {
+    "_nota": "Fonti in più per i Reel: pagine ufficiali che di solito pubblicano file video. 'link' è il modello degli indirizzi da seguire.",
+    "pagine": [
+      {
+        "nome": "Anthropic",
+        "url": "https://www.anthropic.com/news",
+        "link": "anthropic\\.com/(news/)?[a-z0-9-]*[a-z]-[a-z0-9-]+$"
+      },
+      {
+        "nome": "Runway",
+        "url": "https://runwayml.com/news",
+        "link": "runwayml\\.com/(news|research)/.+"
+      },
+      {
+        "nome": "Luma",
+        "url": "https://lumalabs.ai/news",
+        "link": "lumalabs\\.ai/(news|blog)/.+"
+      },
+      {
+        "nome": "World Labs",
+        "url": "https://www.worldlabs.ai/blog",
+        "link": "worldlabs\\.ai/blog/.+"
+      },
+      {
+        "nome": "Black Forest Labs",
+        "url": "https://bfl.ai/blog",
+        "link": "bfl\\.ai/blog/.+"
+      },
+      {
+        "nome": "Stability AI",
+        "url": "https://stability.ai/news",
+        "link": "stability\\.ai/news.*/.+"
+      },
+      {
+        "nome": "Krea",
+        "url": "https://www.krea.ai/blog",
+        "link": "krea\\.ai/blog/.+"
+      },
+      {
+        "nome": "Meta AI",
+        "url": "https://ai.meta.com/blog/",
+        "link": "ai\\.meta\\.com/blog/.+"
+      },
+      {
+        "nome": "Mistral",
+        "url": "https://mistral.ai/news",
+        "link": "mistral\\.ai/news/.+"
+      },
+      {
+        "nome": "Google DeepMind",
+        "url": "https://deepmind.google/blog/",
+        "link": "deepmind\\.google/blog/.+"
+      },
+      {
+        "nome": "Google Research",
+        "url": "https://research.google/blog/",
+        "link": "research\\.google/blog/[a-z0-9-]{12,}"
+      },
+      {
+        "nome": "Google Labs",
+        "url": "https://blog.google/technology/google-labs/",
+        "link": "blog\\.google/.+/.+/.{12,}"
+      },
+      {
+        "nome": "NVIDIA Research",
+        "url": "https://research.nvidia.com/labs/toronto-ai/",
+        "link": "research\\.nvidia\\.com/labs/.+/.+"
+      },
+      {
+        "nome": "Ricerca su Hugging Face",
+        "tipo": "ricerche",
+        "url": "https://huggingface.co/api/daily_papers?limit=100",
+        "max_voci": 25
+      }
+    ],
+    "escludi": [
+      "theverge.com",
+      "creativebloq.com",
+      "itsnicethat.com"
+    ]
+  }
 }

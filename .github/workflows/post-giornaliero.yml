@@ -1,9 +1,7 @@
 name: Post giornaliero
 
 on:
-  schedule:
-    - cron: "0 7 * * *"    # notizia del giorno: 07:00 UTC (08:00 in inverno, 09:00 in estate in Italia)
-    - cron: "0 16 * * *"   # caso d'uso: 16:00 UTC (17:00 in inverno, 18:00 in estate)
+  # Dal 22/12/2026 escono due Reel al giorno (reel-giornaliero.yml): questo giro prepara i caroselli solo a mano.
   workflow_dispatch:        # per lanciarlo a mano
     inputs:
       tipo:
