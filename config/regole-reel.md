@@ -29,12 +29,13 @@ Escono due Reel al giorno, mattina e sera, senza che Matteo li veda prima. Quind
 - Ogni cartello ha 1-4 scene da 1,5 a 6 secondi. Alterna: tagli più corti nel primo cartello, dove conta di più colpire.
 - La primissima scena è la più bella di tutte: è anche la copertina. Scegli un'immagine nitida con un soggetto chiaro al centro, senza scritte.
 - Il video viene ritagliato al centro nel formato di `area`: "4:3" di norma; "16:9" se ai lati c'è qualcosa che non va tagliato (testi, interfacce); "5:4" se i video sono verticali o quadrati.
+- I provini mostrano un fotogramma ogni pochi secondi, e in mezzo può esserci altro. Prima di scegliere una scena guardala da vicino: `python scripts/fotogrammi.py s1v2 12.5 3` (video, inizio, durata) scrive out/fotogrammi.jpg con 12 fotogrammi. Scartala se compaiono scritte in inglese, titoli o un inizio nero.
 - `tagli` nei candidati elenca i secondi in cui il video cambia inquadratura: fai cominciare ogni scena almeno 0,1 secondi dopo un taglio e falla finire prima del successivo, così non resta un pezzetto di un'altra inquadratura.
 - Evita dissolvenze, schermate nere, titoli di testa, sottotitoli in inglese. Non usare due volte la stessa scena.
 
 ## Didascalia
 
-Massimo 600 caratteri più la riga finale. La prima riga parte dalla cosa più visiva. Poi chi l'ha fatto e come, in parole semplici, poi a chi serve e i limiti (se a raccontare i risultati è chi vende lo strumento, dillo). Una domanda breve a chi legge. In fondo "Fonte e video: NOME." e, se c'è qualcosa da provare o da leggere, "Da provare: indirizzo.breve/pagina" oppure "Per approfondire: ..." senza https://.
+Massimo 600 caratteri più le righe finali, in 2-3 paragrafi separati da una riga vuota. La prima riga parte dalla cosa più visiva. Poi chi l'ha fatto e come, in parole semplici, poi a chi serve e i limiti (se a raccontare i risultati è chi vende lo strumento, dillo). Una domanda breve a chi legge. In fondo "Fonte e video: NOME." e, se c'è qualcosa da provare o da leggere, "Da provare: indirizzo.breve/pagina" oppure "Per approfondire: ..." senza https://.
 
 ## Formato dell'output
 

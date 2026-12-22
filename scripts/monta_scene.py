@@ -5,6 +5,7 @@ Ogni cartello del campo "reel" ha "scene": [{"video": "s1v2", "inizio": 12.5, "d
 "area" nel post è il riquadro del video: "4:3" (di norma), "16:9" se ai bordi c'è qualcosa da non tagliare, "5:4" per video verticali.
 Con --controlla verifica soltanto e stampa i problemi, uno per riga (codice di uscita 1 se ce ne sono)."""
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -59,6 +60,14 @@ def problemi(post, video):
     return p
 
 
+def sistema_didascalia(testo):
+    """Paragrafi separati da una riga vuota, fonte e indirizzo attaccati tra loro in fondo."""
+    righe = [" ".join(r.split()) for r in testo.replace("\\n", "\n").split("\n") if r.strip()]
+    righe = [re.sub(r"^(Da provare|Per approfondire|Fonte e video|Fonte):\s*", r"\1: ", r).replace("https://", "") for r in righe]
+    fondo = [r for r in righe if re.match(r"(Da provare|Per approfondire|Fonte)", r)]
+    return "\n\n".join([r for r in righe if r not in fondo] + ["\n".join(fondo)]).strip()
+
+
 def main():
     post = json.loads((OUT / "post.json").read_text(encoding="utf-8"))
     if not post.get("pubblica"):
@@ -88,6 +97,7 @@ def main():
     cmd += ["-filter_complex", ";".join(filtri), "-map", "[o]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "15", str(OUT / "video-clip.mp4")]
     subprocess.run(cmd, check=True)
     post["formato"] = "reel"
+    post["didascalia"] = sistema_didascalia(post["didascalia"])
     post["video_esterno"] = {"credito": f"Video: {post['fonte_nome']}"}
     (OUT / "post.json").write_text(json.dumps(post, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Scene unite: {sum(c['secondi'] for c in post['reel']):.1f} s")

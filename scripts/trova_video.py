@@ -13,6 +13,7 @@ import subprocess
 import sys
 import urllib.parse
 import urllib.request
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -21,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fetch_image import OUT, ROOT, sito_ufficiale  # noqa: E402
 
 UA = {"User-Agent": "Mozilla/5.0 (compatible; profilo-ig-ai)"}
-FILE_VIDEO = re.compile(r"""(?:https?:)?/[^\s"'<>\\()]+?\.(?:mp4|webm|mov|m4v)(?:\?[^\s"'<>\\()]*)?""", re.I)
+FILE_VIDEO = re.compile(r"""(?<![\w.:/-])(?:https?:)?/[^\s"'<>\\()]+?\.(?:mp4|webm|mov|m4v)(?:\?[^\s"'<>\\()]*)?""", re.I)
 MAX_BYTE = 70_000_000
 VIDEO_PER_STORIA = 3
 MAX_STORIE = 10
@@ -90,8 +91,8 @@ def raccogli():
 
 def indirizzi_video(testo, base):
     testo = html.unescape(testo.replace("\\u002F", "/").replace("\\/", "/").replace("\\u0026", "&"))
-    grezzi = FILE_VIDEO.findall(testo)
-    grezzi += re.findall(r"""<(?:video|source)\b[^>]*\bsrc=["']([^"']+\.(?:mp4|webm|mov|m4v)[^"']*)""", testo, re.I)
+    grezzi = re.findall(r"""<(?:video|source)\b[^>]*\bsrc=["']([^"']+\.(?:mp4|webm|mov|m4v)[^"']*)""", testo, re.I)
+    grezzi += FILE_VIDEO.findall(testo)
     visti, fuori = set(), []
     for u in grezzi:
         u = urllib.parse.urljoin(base, u)
@@ -177,12 +178,16 @@ def main():
     limite = (datetime.now(timezone.utc) - timedelta(days=21)).isoformat()
     storie = [s for s in storie if not s.get("data") or s["data"] >= limite]
     print(f"{len(storie)} pagine ufficiali da esaminare")
-    con_video = []
     with ThreadPoolExecutor(12) as ex:
-        for storia, video, esito in ex.map(esamina, storie):
-            print(f"- {storia['fonte']} | {storia['titolo'][:70]} | {esito}")
-            if sum(v["durata"] for v in video) >= 8:
-                con_video.append((storia, video))
+        esaminate = list(ex.map(esamina, storie))
+    # un video che compare in più pagine è un riempitivo del sito (testata, pubblicità), non la notizia
+    volte = Counter(v["url"] for _, video, _ in esaminate for v in video)
+    con_video = []
+    for storia, video, esito in esaminate:
+        propri = [v for v in video if volte[v["url"]] == 1]
+        print(f"- {storia['fonte']} | {storia['titolo'][:70]} | {esito}" + (f", {len(propri)} solo suoi" if len(propri) != len(video) else ""))
+        if sum(v["durata"] for v in propri) >= 8:
+            con_video.append((storia, propri))
     # prima una storia per fonte, poi le seconde e così via: così la scelta è varia
     per_fonte = {}
     for s, v in con_video:

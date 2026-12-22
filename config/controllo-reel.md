@@ -11,6 +11,10 @@ Guarda `out/controllo.jpg` (fotogrammi del Reel finito, con il secondo scritto s
 5. **Impaginazione.** Il testo non tocca il logo, sta in tre righe al massimo, la battuta di Quadro sta nel suo riquadro.
 6. **Interesse.** Colpirebbe un grafico che scorre Instagram la sera? Se è noioso, non va pubblicato.
 
+Se un fotogramma ti lascia un dubbio, guardalo da vicino: `python scripts/fotogrammi.py reel 4 6` (il Reel dal secondo 4 per 6 secondi) oppure `python scripts/fotogrammi.py s1v2 12.5 3` (una scena del video originale) scrivono out/fotogrammi.jpg. Prima di mettere una scena nuova guardala sempre così: deve essere pulita dall'inizio alla fine.
+
+Correggi solo quello che è sbagliato: fatti non veri, frasi che non si capiscono, italiano brutto, scritte in inglese o immagini che non c'entrano. Una frase che va già bene non si riscrive solo perché ne preferiresti un'altra. Correggi tutto in una volta, così al giro dopo resta solo da dire ok.
+
 Se basta correggere, correggi `out/post.json` (testi o scene: i provini sono in `out/provini/`, i secondi e i tagli in `out/candidati-video.json`). Non cambiare storia. Rispetta i limiti delle regole.
 
 Alla fine scrivi `out/controllo.json`, solo JSON valido:
