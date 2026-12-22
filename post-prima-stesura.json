@@ -1,0 +1,22 @@
+{
+  "pubblica": true,
+  "formato": "carosello",
+  "titolo": "Descrivi un oggetto e *Claude lo progetta* da *stampare in 3D*",
+  "corpo": "Scrivi cosa ti serve, Claude prepara il modello e tu lo correggi in chat. Non serve saper usare programmi 3D.",
+  "tema": "strumento",
+  "immagine_query": "3d printer printing object",
+  "umore": "sorpreso",
+  "commento": "La mensola storta ha le ore contate.",
+  "slide": [
+    {"titolo": "Si parte da *una frase* o uno schizzo", "testo": "La funzione si chiama 3D Builds. Descrivi l'oggetto, oppure carichi una foto o un disegno. Meglio indicare le misure e come vuoi costruirlo.", "umore": "contento", "commento": "Vale anche lo scarabocchio?"},
+    {"titolo": "Un esempio: il *giocattolo* che si muove", "testo": "Tra gli esempi di Anthropic c'è un unicorno alato: lo spingi e gli ingranaggi a vista muovono zampe e ali.", "umore": "sorpreso"},
+    {"titolo": "Prima di stampare lo *metti alla prova*", "testo": "Una simulazione mostra come si muove e dà una stima di dove potrebbe piegarsi o rompersi. Se deve reggere un peso, va comunque provato dal vero.", "umore": "scettico", "commento": "La libreria la testo dal vero."},
+    {"titolo": "Poi arrivano *pezzi e istruzioni*", "testo": "Claude elenca le parti e spiega come montarle. Scarichi i file per la stampante 3D, o sagome da stampare se costruisci a mano.", "umore": "contento"},
+    {"titolo": "Chi può *provarlo* adesso", "testo": "È in prova per chi ha un piano a pagamento, come Pro o Max, e consuma più di una normale chat. Niente armi né personaggi protetti da diritto d'autore.", "umore": "pensieroso", "commento": "Il tuo eroe preferito resta fuori."}
+  ],
+  "didascalia": "Un unicorno giocattolo che muove zampe e ali quando lo spingi: è uno degli esempi di 3D Builds, la nuova funzione di Claude.\n\nDescrivi un oggetto, lo correggi in chat e ottieni i file per stamparlo in 3D o le indicazioni per costruirlo a mano. È ancora in prova, nei piani a pagamento.\n\nPer chi fa design può essere un modo rapido per passare da uno schizzo a un prototipo, per esempio di un espositore. La solidità va verificata dal vero.\n\nTu cosa costruiresti?\n\nFonte: Anthropic\nPer approfondire: claude.com/resources/articles/claude-3d-builds",
+  "hashtag": ["#intelligenzaartificiale", "#stampa3d", "#design", "#claude"],
+  "fonte_nome": "Anthropic",
+  "fonte_url": "https://claude.com/resources/articles/claude-3d-builds",
+  "verifica": "Aperto l'annuncio ufficiale su claude.com (21 dicembre 2026): funzione, esempi, simulazione, file, piani e limiti presi da lì."
+}
