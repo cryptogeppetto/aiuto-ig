@@ -1,0 +1,54 @@
+{
+  "pubblica": true,
+  "formato": "reel",
+  "titolo": "Due videogiochi *in due settimane*, grazie all'IA",
+  "tema": "caso d'uso",
+  "umore": "sorpreso",
+  "commento": "Io ci metto di più a finirne uno.",
+  "copertina_secondi": 0.7,
+  "didascalia": "Una creatura pelosa che vola in deltaplano e una spillatrice che divora una città. Sono due videogiochi che un piccolo gruppo di OpenAI ha creato in due settimane con GPT-Ada, un'IA che costruisce mondi in 3D.\n\nCRITTERZ nasce da un film d'animazione: l'IA ha ricreato l'isola e la protagonista Skye partendo da scene e disegni degli autori. Bite Size Town invece è inventato da zero. GPT-Ada per ora è riservata ad aziende e centri di ricerca selezionati, e i risultati li racconta OpenAI, che l'ha creata.\n\nQuale film vorresti poter giocare?\n\nFonte e video: OpenAI.\nDa provare: openai.com/index/next-generation-game-development",
+  "hashtag": [
+    "#intelligenzaartificiale",
+    "#ia",
+    "#videogiochi",
+    "#gamedev",
+    "#openai"
+  ],
+  "fonte_nome": "OpenAI",
+  "fonte_url": "https://openai.com/index/next-generation-game-development",
+  "video_esterno": {
+    "credito": "Video: OpenAI"
+  },
+  "reel": [
+    {
+      "secondi": 5.0,
+      "testo": "Due videogiochi *in due settimane*, grazie all'IA",
+      "commento": "Io ci metto di più a finirne uno.",
+      "umore": "sorpreso"
+    },
+    {
+      "secondi": 6.8,
+      "testo": "CRITTERZ nasce come film. *Ora si può giocare*",
+      "commento": "Quella pelosa è Skye.",
+      "umore": "contento"
+    },
+    {
+      "secondi": 5.0,
+      "testo": "L'IA ha programmato *anche vento e gravità*",
+      "commento": "Io soffro di vertigini.",
+      "umore": "scettico"
+    },
+    {
+      "secondi": 7.9,
+      "testo": "Bite Size Town: sei una spillatrice *che divora la città*",
+      "commento": "Finalmente un'eroina da ufficio.",
+      "umore": "sorpreso"
+    },
+    {
+      "secondi": 5.4,
+      "testo": "Si scaricano *dal sito di OpenAI*, per Mac e Windows",
+      "commento": "Sono ancora versioni di prova.",
+      "umore": "neutro"
+    }
+  ]
+}
