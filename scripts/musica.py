@@ -153,7 +153,7 @@ def riverbero(x, caso, secondi=1.6):
     return uscita
 
 
-def componi(stile, durata, cambi=(), battute_quadro=(), seme="AIuto", tracce=None):
+def componi(stile, durata, cambi=(), battute_quadro=(), seme="AIuto", tracce=None, solo_effetti=False):
     """cambi: secondi in cui cambia cartello. battute_quadro: (secondo, commento, umore). Restituisce un array 2 x campioni."""
     s = STILI[stile]
     caso = np.random.default_rng(zlib.crc32(f"{stile}|{seme}".encode()))
@@ -236,6 +236,9 @@ def componi(stile, durata, cambi=(), battute_quadro=(), seme="AIuto", tracce=Non
         musica = musica * np.convolve(curva, np.ones(k) / k, "same")
     if tracce is not None:
         tracce.update(armonia=armonia.x * schiaccia, ritmo=ritmo.x, melodia=melodia.x, extra=extra.x)
+    if solo_effetti:    # soffi e voce di Quadro da sovrapporre a un brano della libreria di Instagram
+        x = (extra.x + 0.2 * riverbero(extra.x, caso, 0.9))[:, : int(durata * SR)]
+        return 0.25 * x / max(1e-6, np.max(np.abs(x)))
     x = musica + extra.x + 0.16 * riverbero(armonia.x + 1.3 * melodia.x + 0.6 * extra.x, caso)
     x = np.vstack([filtra(c, 15000, 32) for c in x])[:, : int(durata * SR)]
     x = np.tanh(1.25 * x / np.quantile(np.abs(x), 0.999) * 0.8)
@@ -255,8 +258,8 @@ def salva(x, file):
         w.writeframes((np.clip(x, -1, 1).T * 32767).astype("<i2").tobytes())
 
 
-def per_reel(post, durata, file):
-    """Colonna sonora del Reel descritto in out/post.json (i cartelli devono avere i "secondi")."""
+def per_reel(post, durata, file, file_effetti=None):
+    """Colonna sonora del Reel descritto in out/post.json. In file_effetti va la versione con i soli suoni, senza musica."""
     cartelli = post["reel"]
     tempi = [float(c.get("secondi") or durata / len(cartelli)) for c in cartelli]
     inizi = [sum(tempi[:i]) for i in range(len(tempi))]
@@ -265,6 +268,8 @@ def per_reel(post, durata, file):
         stile = list(STILI)[zlib.crc32(post["titolo"].encode()) % len(STILI)]
     parla = [(t + (0.7 if i else 1.0), c.get("commento", ""), c.get("umore", "neutro")) for i, (t, c) in enumerate(zip(inizi, cartelli)) if c.get("commento")]
     salva(componi(stile, durata, inizi[1:], parla, post["titolo"]), file)
+    if file_effetti:
+        salva(componi(stile, durata, inizi[1:], parla, post["titolo"], solo_effetti=True), file_effetti)
     return stile
 
 

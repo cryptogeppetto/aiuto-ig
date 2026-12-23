@@ -1,17 +1,33 @@
 #!/usr/bin/env python3
-"""Cerca brani nella libreria musicale di Instagram con l'API ufficiale (Instagram Audio API, solo con login Facebook).
-Restituisce solo musica che Meta autorizza per la pubblicazione tramite API. Sola lettura: non pubblica niente.
+"""Sceglie un brano dalla libreria musicale di Instagram con l'API ufficiale (Instagram Audio API, solo con login Facebook).
+Meta restituisce solo musica autorizzata per la pubblicazione tramite API. Sola lettura: a pubblicare è publish.py.
 
 Variabili d'ambiente: IG_USER_ID, IG_ACCESS_TOKEN, IG_GRAPH (facoltativa).
-Uso: python scripts/musica_ig.py "lofi instrumental" "ambient cinematic"      (senza parole: i brani di tendenza)"""
+Uso: python scripts/musica_ig.py --scegli                     brano per out/post.json, in base al campo "musica"
+     python scripts/musica_ig.py "lofi instrumental" ""        elenca i risultati (senza parole: i brani di tendenza)"""
 import json
 import os
+import random
+import re
+import subprocess
 import sys
+import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
+from pathlib import Path
 
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
 GRAPH = os.environ.get("IG_GRAPH", "https://graph.facebook.com/v27.0").rstrip("/")
+RICERCHE = {
+    "curiosa": ["lofi instrumental", "chill instrumental", "jazzy instrumental"],
+    "sognante": ["ambient cinematic instrumental", "dreamy instrumental", "peaceful piano instrumental"],
+    "giocosa": ["playful instrumental", "happy instrumental", "funk instrumental"],
+    "elettrica": ["electronic instrumental", "synthwave instrumental", "house instrumental"],
+}
+SENZA_RIPETERE = 20   # un brano non torna prima di tanti Reel
 
 
 def cerca(parole="", tipo="music"):
@@ -27,18 +43,70 @@ def cerca(parole="", tipo="music"):
     return risposta.get("audio") or risposta.get("data") or []
 
 
+def parte_subito(url):
+    """Il Reel usa l'inizio del brano: si scartano quelli che cominciano quasi in silenzio. Restituisce (va bene, differenza in dB)."""
+    with tempfile.TemporaryDirectory() as d:
+        file = Path(d) / "brano"
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=40) as r:
+            file.write_bytes(r.read(30_000_000))
+        grezzo = subprocess.run(["ffmpeg", "-v", "error", "-t", "35", "-i", str(file), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                                capture_output=True, check=True, timeout=60).stdout
+    x = np.frombuffer(grezzo, np.float32)
+    if len(x) < 16000 * 20:
+        return False, -99.0
+    forza = lambda y: 20 * np.log10(np.sqrt(np.mean(y ** 2)) + 1e-6)  # noqa: E731
+    differenza = forza(x[: 16000 * 3]) - forza(x)
+    return bool(differenza > -8), round(float(differenza), 1)
+
+
+def scegli(stile, seme, usati):
+    brani, visti = [], set()
+    for parole in RICERCHE[stile]:
+        try:
+            for b in cerca(parole):
+                if b.get("audio_id") and b["audio_id"] not in visti:
+                    visti.add(b["audio_id"])
+                    brani.append(b)
+        except RuntimeError as exc:
+            print(f"[salto] {parole}: {exc}", file=sys.stderr)
+    buoni = [b for b in brani if b["audio_id"] not in usati and (b.get("duration_in_ms") or 0) >= 45_000 and b.get("download_url")
+             and not re.search(r"feat\.|cover|remix|sped up|christmas|xmas", b.get("title", ""), re.I)]
+    random.Random(seme).shuffle(buoni)
+    # prima quelli dichiarati strumentali: con le parole cantate si legge peggio
+    buoni.sort(key=lambda b: "instrumental" not in b.get("title", "").lower())
+    for b in buoni[:12]:
+        try:
+            ok, diff = parte_subito(b["download_url"])
+        except Exception as exc:
+            print(f"   {b['title']}: non ascoltabile ({exc})", file=sys.stderr)
+            continue
+        print(f"   {b['title']} | {b.get('display_artist')} | inizio {diff:+} dB | {'scelto' if ok else 'parte troppo piano'}")
+        if ok:
+            return {"id": b["audio_id"], "titolo": b["title"], "artista": b.get("display_artist", ""), "stile": stile}
+    return None
+
+
+def per_post():
+    file = ROOT / "out" / "post.json"
+    post = json.loads(file.read_text(encoding="utf-8"))
+    registro = json.loads((ROOT / "posted.json").read_text(encoding="utf-8"))
+    usati = {p["brano"]["id"] for p in registro[-SENZA_RIPETERE:] if p.get("brano")}
+    stile = post.get("musica") if post.get("musica") in RICERCHE else "curiosa"
+    brano = scegli(stile, post["titolo"], usati)
+    post.pop("brano", None)
+    if brano:
+        post["brano"] = brano
+        print(f"Brano: {brano['titolo']} di {brano['artista']}")
+    else:
+        print("Nessun brano adatto: il Reel esce con la nostra musica.")
+    file.write_text(json.dumps(post, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--scegli"]:
+        per_post()
+        sys.exit(0)
     for parole in sys.argv[1:] or [""]:
         print(f"== {parole or 'tendenze'}")
-        try:
-            brani = cerca(parole)
-        except RuntimeError as exc:
-            print("  ", exc)
-            continue
-        if not brani:
-            print("   nessun risultato")
-        if brani:
-            print("   campi:", ", ".join(sorted(brani[0])))
-        for b in brani[:25]:
-            print("  ", b.get("audio_id") or b.get("id"), "|", b.get("title"), "|", b.get("display_artist") or b.get("ig_username"), "|",
-                  round((b.get("duration_in_ms") or 0) / 1000), "s |", "anche per inserzioni" if b.get("is_ads_eligible") else "")
+        for b in cerca(parole)[:25]:
+            print("  ", b.get("audio_id"), "|", b.get("title"), "|", b.get("display_artist") or b.get("ig_username"), "|", round((b.get("duration_in_ms") or 0) / 1000), "s")

@@ -115,6 +115,13 @@ jobs:
           done
           echo "Dopo quattro giri il controllo non ha ancora detto ok: non pubblico"
 
+      - name: Brano dalla libreria di Instagram
+        if: steps.controllo.outputs.ok == '1'
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python scripts/musica_ig.py --scegli || true   # senza brano il Reel esce con la nostra musica
+
       - name: Pubblicazione
         if: steps.controllo.outputs.ok == '1' && inputs.prova != true
         env:
@@ -123,7 +130,7 @@ jobs:
           PUBLISH_MODE: auto
         run: |
           C="$(date +%F)-$FASCIA"
-          rm -rf /tmp/media && mkdir -p "/tmp/media/$C" && cp out/reel.mp4 out/reel-copertina.jpg "/tmp/media/$C/"
+          rm -rf /tmp/media && mkdir -p "/tmp/media/$C" && cp out/reel*.mp4 out/reel-copertina.jpg "/tmp/media/$C/"
           git -C /tmp/media init -q -b media
           git -C /tmp/media -c user.name=bot -c user.email=bot@users.noreply.github.com add -A
           git -C /tmp/media -c user.name=bot -c user.email=bot@users.noreply.github.com commit -q -m "Media del $C"

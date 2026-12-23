@@ -24,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # Login Facebook (pagina collegata): graph.facebook.com. Con il login Instagram: IG_GRAPH=https://graph.instagram.com/v27.0
 GRAPH = os.environ.get("IG_GRAPH", "https://graph.facebook.com/v27.0").rstrip("/")
+VOLUME_BRANO = 60   # da 1 a 100: volume del brano di Instagram rispetto ai suoni di Quadro
 
 
 def chiama(url, dati=None):
@@ -79,10 +80,24 @@ def main():
 
     if media[0]["tipo"] == "reel":
         # Reel: un solo video verticale, condiviso anche nella griglia del profilo
-        cid = chiama(f"{GRAPH}/{uid}/media", {"media_type": "REELS", "video_url": f"{base}/{media[0]['file']}", "caption": didascalia,
-                                              "share_to_feed": "true", "access_token": token,
-                                              **({"cover_url": f"{base}/{media[0]['copertina']}"} if media[0].get("copertina") else {"thumb_offset": "1500"})})["id"]
-        attendi(cid, 90)
+        m = media[0]
+        dati = {"media_type": "REELS", "caption": didascalia, "share_to_feed": "true", "access_token": token,
+                **({"cover_url": f"{base}/{m['copertina']}"} if m.get("copertina") else {"thumb_offset": "1500"})}
+        cid = None
+        if post.get("brano") and m.get("file_effetti"):
+            # brano della libreria di Instagram sopra i suoni di Quadro; se Meta lo rifiuta si torna alla nostra musica
+            audio = {"audio_id": post["brano"]["id"], "audio_volume": VOLUME_BRANO, "video_volume": 100}
+            try:
+                cid = chiama(f"{GRAPH}/{uid}/media", {**dati, "video_url": f"{base}/{m['file_effetti']}", "audio_configuration": json.dumps(audio)})["id"]
+                attendi(cid, 90)
+                print("Musica: ", post["brano"]["titolo"], "di", post["brano"]["artista"])
+            except SystemExit as exc:
+                print(f"Brano non utilizzabile ({exc}): uso la nostra musica.")
+                cid = None
+                post.pop("brano")
+        if cid is None:
+            cid = chiama(f"{GRAPH}/{uid}/media", {**dati, "video_url": f"{base}/{m['file']}"})["id"]
+            attendi(cid, 90)
     elif len(media) == 1:
         contenitore = chiama(f"{GRAPH}/{uid}/media", {"image_url": f"{base}/{media[0]['file']}", "caption": didascalia, "access_token": token})
         cid = contenitore["id"]
@@ -105,6 +120,7 @@ def main():
     registro.append({"data": oggi, "titolo": post["titolo"], "fonte_url": post["fonte_url"], "ig_media_id": risultato["id"], "elementi": len(media),
                      **({"fascia": os.environ["FASCIA"]} if os.environ.get("FASCIA") else {}),
                      **({"musica": post["musica"]} if post.get("musica") else {}),
+                     **({"brano": post["brano"]} if post.get("brano") else {}),
                      "emoji": bool(re.search("[\U0001F300-\U0001FAFF\u2600-\u27BF]", didascalia))})
     registro_path.write_text(json.dumps(registro, ensure_ascii=False, indent=2), encoding="utf-8")
     print("Pubblicato, id:", risultato["id"])

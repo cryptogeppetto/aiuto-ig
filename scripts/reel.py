@@ -97,7 +97,7 @@ def main():
                                              "-of", "csv=p=0", str(clip)]).strip())
     if not ha_audio:
         try:
-            print("Musica:", musica.per_reel({**post, "reel": cartelli}, durata, out / "_musica.wav"))
+            print("Musica:", musica.per_reel({**post, "reel": cartelli}, durata, out / "_musica.wav", out / "_effetti.wav"))
             cmd += ["-i", str(out / "_musica.wav")]
         except Exception as exc:  # senza musica il Reel esce lo stesso, con una traccia muta
             print(f"[musica] non riuscita: {exc}", file=sys.stderr)
@@ -108,12 +108,19 @@ def main():
             "-g", "60", "-keyint_min", "60", "-sc_threshold", "0", "-maxrate", "8M", "-bufsize", "16M",
             "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", "-t", f"{durata:.3f}", str(out / "reel.mp4")]
     subprocess.run(cmd, check=True)
+    media = {"tipo": "reel", "file": "reel.mp4", "copertina": "reel-copertina.jpg"}
+    if (out / "_effetti.wav").exists():
+        # stesso video con i soli suoni: si usa quando Instagram ci mette sopra un brano della sua libreria
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out / "reel.mp4"), "-i", str(out / "_effetti.wav"), "-map", "0:v", "-map", "1:a",
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out / "reel-effetti.mp4")], check=True)
+        media["file_effetti"] = "reel-effetti.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(post.get("copertina_secondi", 1.5)), "-i", str(out / "reel.mp4"), "-frames:v", "1", "-q:v", "2",
                     str(out / "reel-copertina.jpg")], check=True)
     for i in range(n):
         (out / f"_reel{i}.png").unlink(missing_ok=True)
-    (out / "_musica.wav").unlink(missing_ok=True)
-    (out / "media.json").write_text(json.dumps([{"tipo": "reel", "file": "reel.mp4", "copertina": "reel-copertina.jpg"}], indent=2), encoding="utf-8")
+    for f in ("_musica.wav", "_effetti.wav"):
+        (out / f).unlink(missing_ok=True)
+    (out / "media.json").write_text(json.dumps([media], indent=2), encoding="utf-8")
     print(f"Pronto out/reel.mp4 ({durata:.1f} s, {n} cartelli)")
 
 

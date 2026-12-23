@@ -35,7 +35,7 @@ Escono due Reel al giorno, mattina e sera, senza che Matteo li veda prima. Quind
 
 ## Musica
 
-La colonna sonora la compone il sistema: è musica nostra, senza diritti di altri. Tu scegli solo lo stile nel campo `musica`, in base a quello che si vede, evitando quello dell'ultimo Reel (campo `musica` in `posted.json`):
+Il sistema prende un brano strumentale dalla libreria di Instagram e, se non ne trova uno adatto, usa la musica composta da noi. Tu scegli solo lo stile nel campo `musica`, in base a quello che si vede, evitando quello dell'ultimo Reel (campo `musica` in `posted.json`):
 
 - `curiosa`: calda e rilassata, va bene quasi sempre (strumenti da provare, storie, lavori creativi)
 - `sognante`: lenta e ariosa (paesaggi, mondi in 3D, film, spazio, arte)

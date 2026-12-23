@@ -47,7 +47,7 @@ jobs:
           CARTELLA: ${{ inputs.cartella }}
         run: |
           rm -rf /tmp/media && mkdir -p "/tmp/media/$CARTELLA"
-          for f in $(python -c "import json; print(' '.join(f for m in json.load(open('out/media.json')) for f in (m['file'], m.get('copertina')) if f))"); do cp "out/$f" "/tmp/media/$CARTELLA/"; done
+          for f in $(python -c "import json; print(' '.join(f for m in json.load(open('out/media.json')) for f in (m['file'], m.get('copertina'), m.get('file_effetti')) if f))"); do cp "out/$f" "/tmp/media/$CARTELLA/"; done
           git -C /tmp/media init -q -b media
           git -C /tmp/media -c user.name=bot -c user.email=bot@users.noreply.github.com add -A
           git -C /tmp/media -c user.name=bot -c user.email=bot@users.noreply.github.com commit -q -m "Media del $CARTELLA"

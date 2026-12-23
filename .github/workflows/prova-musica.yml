@@ -24,4 +24,5 @@ jobs:
           PAROLE: ${{ inputs.parole }}
         run: |
           IFS=';' read -ra Q <<< "$PAROLE"
+          pip install -q numpy
           python3 scripts/musica_ig.py "${Q[@]}"
