@@ -3,7 +3,7 @@
 "reel" è una lista di cartelli, mostrati uno dopo l'altro sopra il video, in parti uguali o per i "secondi" indicati:
   [{"testo": "Questo film l'ha disegnato *un programma scritto dall'IA*"}, ...]
 Gli asterischi evidenziano in arancio. Ogni cartello può avere anche "commento", "umore" e "secondi";
-"copertina_secondi" nel post sceglie il fotogramma di copertina. Sotto il video: Quadro col commento del post, fonte e handle.
+"copertina_secondi" nel post sceglie il fotogramma di copertina, "musica" lo stile della colonna sonora (vedi musica.py). Sotto il video: Quadro col commento del post, fonte e handle.
 Scrive out/reel.mp4 e out/media.json ([{"tipo": "reel", ...}]).
 """
 import html
@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+import musica  # noqa: E402
 from render import ROOT, personaggio_svg, scatta  # noqa: E402
 
 W, H = 1080, 1920
@@ -91,21 +92,27 @@ def main():
         ultimo = f"[b{i}]"
     filtri.append(f"[0:v]scale={W}:{video_h},setsar=1[v]")
     filtri.append(f"{ultimo}[v]overlay=0:{video_y}:shortest=1,fps=30,format=yuv420p[o]")
-    # Instagram mostra nero i Reel senza traccia audio: se il video non ne ha, aggiungo silenzio
+    # Instagram mostra nero i Reel senza traccia audio: se il video non ne ha, si compone una musica nostra (musica.py)
     ha_audio = bool(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",
                                              "-of", "csv=p=0", str(clip)]).strip())
     if not ha_audio:
-        cmd += ["-f", "lavfi", "-t", f"{durata:.3f}", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000"]
+        try:
+            print("Musica:", musica.per_reel({**post, "reel": cartelli}, durata, out / "_musica.wav"))
+            cmd += ["-i", str(out / "_musica.wav")]
+        except Exception as exc:  # senza musica il Reel esce lo stesso, con una traccia muta
+            print(f"[musica] non riuscita: {exc}", file=sys.stderr)
+            cmd += ["-f", "lavfi", "-t", f"{durata:.3f}", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000"]
     audio = "0:a" if ha_audio else f"{n + 1}:a"
     cmd += ["-filter_complex", ";".join(filtri), "-map", "[o]", "-map", audio,
             "-c:v", "libx264", "-profile:v", "high", "-level", "4.1", "-crf", "20", "-preset", "medium",
             "-g", "60", "-keyint_min", "60", "-sc_threshold", "0", "-maxrate", "8M", "-bufsize", "16M",
-            "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-movflags", "+faststart", "-t", f"{durata:.3f}", str(out / "reel.mp4")]
+            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", "-t", f"{durata:.3f}", str(out / "reel.mp4")]
     subprocess.run(cmd, check=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(post.get("copertina_secondi", 1.5)), "-i", str(out / "reel.mp4"), "-frames:v", "1", "-q:v", "2",
                     str(out / "reel-copertina.jpg")], check=True)
     for i in range(n):
         (out / f"_reel{i}.png").unlink(missing_ok=True)
+    (out / "_musica.wav").unlink(missing_ok=True)
     (out / "media.json").write_text(json.dumps([{"tipo": "reel", "file": "reel.mp4", "copertina": "reel-copertina.jpg"}], indent=2), encoding="utf-8")
     print(f"Pronto out/reel.mp4 ({durata:.1f} s, {n} cartelli)")
 

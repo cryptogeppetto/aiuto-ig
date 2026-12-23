@@ -10,6 +10,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from musica import STILI  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "out"
 AREE = {"4:3": (1080, 810), "16:9": (1080, 608), "5:4": (1080, 864)}
@@ -49,6 +52,8 @@ def problemi(post, video):
         totale += durata
     if cartelli and not 20 <= totale <= 38:
         p.append(f"reel: la durata totale deve stare tra 20 e 38 secondi, è {totale:.1f}")
+    if post.get("musica") not in STILI:
+        p.append(f"musica: deve essere uno di questi stili: {', '.join(STILI)}")
     didascalia = post.get("didascalia", "")
     if not 200 <= len(didascalia) <= 850:
         p.append(f"didascalia: deve stare tra 200 e 850 caratteri (fonte compresa), ne ha {len(didascalia)}")

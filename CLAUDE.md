@@ -14,7 +14,7 @@ Profilo Instagram in italiano con novità sull'intelligenza artificiale, pubblic
 - config/brand.json: palette, varianti, logotipo, handle. config/regole-editoriali.md: cosa scegliere, come scrivere, formato JSON. config/fonti.json: feed.
 - scripts/: fetch_news.py, fetch_image.py, fetch_video.py, render.py (HTML -> JPEG con Playwright), publish.py (API Meta).
 - templates/post.html (copertina) e slide.html (slide interne e chiusura).
-- .github/workflows/reel-giornaliero.yml: due Reel al giorno (mattina e sera), pubblicati senza approvazione per scelta di Matteo del 22/12/2026. Passi: trova_video.py (storie con video ufficiale scaricabile e provini), scelta di Claude (config/regole-reel.md), monta_scene.py, reel.py, controllo finale (config/controllo-reel.md), publish.py. Il risultato finisce sul ramo prove-reel. Con l'input prova=true non pubblica.
+- .github/workflows/reel-giornaliero.yml: due Reel al giorno (mattina e sera), pubblicati senza approvazione per scelta di Matteo del 22/12/2026. Passi: trova_video.py (storie con video ufficiale scaricabile e provini), scelta di Claude (config/regole-reel.md), monta_scene.py, reel.py (con la musica originale composta da musica.py), controllo finale (config/controllo-reel.md), publish.py. Il risultato finisce sul ramo prove-reel. Con l'input prova=true non pubblica.
 - .github/workflows/post-giornaliero.yml: caroselli, solo a mano. .github/workflows/pubblica-preparato.yml: pubblica una cartella del ramo preparati.
 - README.md: guida all'installazione.
 

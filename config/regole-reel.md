@@ -33,6 +33,15 @@ Escono due Reel al giorno, mattina e sera, senza che Matteo li veda prima. Quind
 - `tagli` nei candidati elenca i secondi in cui il video cambia inquadratura: fai cominciare ogni scena almeno 0,1 secondi dopo un taglio e falla finire prima del successivo, così non resta un pezzetto di un'altra inquadratura.
 - Evita dissolvenze, schermate nere, titoli di testa, sottotitoli in inglese. Non usare due volte la stessa scena.
 
+## Musica
+
+La colonna sonora la compone il sistema: è musica nostra, senza diritti di altri. Tu scegli solo lo stile nel campo `musica`, in base a quello che si vede, evitando quello dell'ultimo Reel (campo `musica` in `posted.json`):
+
+- `curiosa`: calda e rilassata, va bene quasi sempre (strumenti da provare, storie, lavori creativi)
+- `sognante`: lenta e ariosa (paesaggi, mondi in 3D, film, spazio, arte)
+- `giocosa`: saltellante e allegra (giochi, personaggi, animazioni, cose buffe)
+- `elettrica`: ritmata (robot, app, novità veloci, tecnologia)
+
 ## Didascalia
 
 Massimo 600 caratteri più le righe finali, in 2-3 paragrafi separati da una riga vuota. La prima riga parte dalla cosa più visiva. Poi chi l'ha fatto e come, in parole semplici, poi a chi serve e i limiti (se a raccontare i risultati è chi vende lo strumento, dillo). Una domanda breve a chi legge. In fondo "Fonte e video: NOME." e, se c'è qualcosa da provare o da leggere, "Da provare: indirizzo.breve/pagina" oppure "Per approfondire: ..." senza https://.
@@ -49,6 +58,7 @@ Solo JSON valido in `out/post.json`:
   "tema": "video",
   "umore": "sorpreso",
   "area": "4:3",
+  "musica": "giocosa",
   "copertina_secondi": 0.8,
   "reel": [
     {"testo": "Due videogiochi *in due settimane*, grazie all'IA", "commento": "Io ci metto di più a finirne uno.", "umore": "sorpreso",

@@ -104,6 +104,7 @@ def main():
 
     registro.append({"data": oggi, "titolo": post["titolo"], "fonte_url": post["fonte_url"], "ig_media_id": risultato["id"], "elementi": len(media),
                      **({"fascia": os.environ["FASCIA"]} if os.environ.get("FASCIA") else {}),
+                     **({"musica": post["musica"]} if post.get("musica") else {}),
                      "emoji": bool(re.search("[\U0001F300-\U0001FAFF\u2600-\u27BF]", didascalia))})
     registro_path.write_text(json.dumps(registro, ensure_ascii=False, indent=2), encoding="utf-8")
     print("Pubblicato, id:", risultato["id"])

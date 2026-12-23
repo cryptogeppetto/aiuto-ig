@@ -65,7 +65,7 @@ jobs:
         if: steps.fascia.outputs.salta != '1'
         run: |
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
-          pip install -q playwright pillow
+          pip install -q playwright pillow numpy
           npm install -g @anthropic-ai/claude-code
 
       - name: Storie con un video ufficiale
