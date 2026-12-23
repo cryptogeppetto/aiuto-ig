@@ -1,0 +1,27 @@
+name: Prova musica
+
+# Cerca brani nella libreria di Instagram e li elenca nel log. Sola lettura: non pubblica niente.
+on:
+  workflow_dispatch:
+    inputs:
+      parole:
+        description: "Ricerche separate da punto e virgola (vuoto = brani di tendenza)"
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  cerca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ricerca
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          PAROLE: ${{ inputs.parole }}
+        run: |
+          IFS=';' read -ra Q <<< "$PAROLE"
+          python3 scripts/musica_ig.py "${Q[@]}"
