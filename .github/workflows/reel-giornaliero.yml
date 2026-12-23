@@ -52,8 +52,10 @@ jobs:
         run: |
           ORA=$(TZ=Europe/Rome date +%-H)
           if [ "$EVENTO" = "schedule" ]; then
-            if [ "$ORA" -lt 14 ]; then F=mattina; else F=sera; fi
-            if [ "$ORA" -lt 7 ] || [ "$ORA" -ge 22 ]; then echo "Troppo tardi o troppo presto ($ORA): salto"; echo "salta=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+            # gli orari di riserva possono partire con molte ore di ritardo: si accettano solo se cadono ancora nella loro fascia
+            if [ "$ORA" -ge 9 ] && [ "$ORA" -lt 13 ]; then F=mattina
+            elif [ "$ORA" -ge 19 ] && [ "$ORA" -lt 22 ]; then F=sera
+            else echo "Partito fuori orario (sono le $ORA): salto"; echo "salta=1" >> "$GITHUB_OUTPUT"; exit 0; fi
           else F="$SCELTA"; fi
           echo "FASCIA=$F" >> "$GITHUB_ENV"
           echo "Fascia: $F"
