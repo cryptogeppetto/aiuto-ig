@@ -17,7 +17,7 @@ Escono due Reel al giorno, mattina e sera, senza che Matteo li veda prima. Quind
 ## Come si racconta
 
 - Da 4 a 6 cartelli, in tutto 20-38 secondi (l'ideale è 28-32). Un'idea per cartello, ognuno da 4 a 9 secondi.
-- Il primo cartello è il titolo: massimo 58 caratteri, da giornale, e deve dire subito cosa si sta guardando. Chi legge non sa niente della storia. Se la notizia è l'uscita di un modello o di uno strumento, il nome sta nel titolo ("Claude Opus 5.6 non genera video. *Li programma*"). Niente metafore da decifrare.
+- Il primo cartello è il titolo: massimo 58 caratteri, da giornale, e deve dire subito cosa si sta guardando. Chi legge non sa niente della storia. Se il Reel parla di un modello o di uno strumento, anche non nuovissimo, il nome sta nel titolo ("Claude Opus 5.6 non genera video. *Li programma*"). Niente metafore da decifrare.
 - I cartelli dopo spiegano: chi l'ha fatto, come funziona in parole semplici, un dettaglio che sorprende. L'ultimo dice se si può provare, dove e quanto costa, oppure che per ora non si può.
 - Ogni cartello deve parlare di quello che si vede in quel momento: scegli le scene leggendo i secondi sui provini.
 - `testo`: massimo 58 caratteri, con *asterischi* attorno a un solo gruppo di 2-5 parole. Niente punto finale.
@@ -31,7 +31,7 @@ Escono due Reel al giorno, mattina e sera, senza che Matteo li veda prima. Quind
 - Il video viene ritagliato al centro nel formato di `area`: "4:3" di norma; "16:9" se ai lati c'è qualcosa che non va tagliato (testi, interfacce); "5:4" se i video sono verticali o quadrati.
 - I provini mostrano un fotogramma ogni pochi secondi, e in mezzo può esserci altro. Prima di scegliere una scena guardala da vicino: `python scripts/fotogrammi.py s1v2 12.5 3` (video, inizio, durata) scrive out/fotogrammi.jpg con 12 fotogrammi. Scartala se compaiono scritte in inglese, titoli o un inizio nero.
 - `tagli` nei candidati elenca i secondi in cui il video cambia inquadratura: fai cominciare ogni scena almeno 0,1 secondi dopo un taglio e falla finire prima del successivo, così non resta un pezzetto di un'altra inquadratura.
-- Evita dissolvenze, schermate nere, titoli di testa, sottotitoli in inglese. Non usare due volte la stessa scena.
+- Evita dissolvenze, schermate nere, titoli di testa, sottotitoli in inglese. Non usare due volte la stessa scena e non tornare più di due volte sullo stesso soggetto, se ci sono altri video.
 
 ## Musica
 

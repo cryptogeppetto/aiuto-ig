@@ -25,6 +25,7 @@ UA = {"User-Agent": "Mozilla/5.0 (compatible; profilo-ig-ai)"}
 FILE_VIDEO = re.compile(r"""(?<![\w.:/-])(?:https?:)?/[^\s"'<>\\()]+?\.(?:mp4|webm|mov|m4v)(?:\?[^\s"'<>\\()]*)?""", re.I)
 MAX_BYTE = 70_000_000
 VIDEO_PER_STORIA = 3
+VIDEO_MASSIMI = 7
 MAX_STORIE = 10
 FONT = ROOT / "templates" / "fonts" / "Inter-Bold.otf"
 
@@ -120,14 +121,15 @@ def esamina(storia):
         return storia, [], f"pagina non leggibile ({exc})"
     trovati = indirizzi_video(testo, base)
     buoni = []
-    for u in trovati[:8]:
+    for u in trovati[:16]:
         try:
             w, h, d = misura(u)
         except Exception:
             continue
         if min(w, h) >= 540 and 3 <= d <= 900:
             buoni.append({"url": u, "larghezza": w, "altezza": h, "durata": round(d, 1)})
-        if len(buoni) == VIDEO_PER_STORIA:
+        # se i video sono brevi se ne prendono di più, così le scene non si ripetono
+        if len(buoni) == VIDEO_MASSIMI or (len(buoni) >= VIDEO_PER_STORIA and sum(v["durata"] for v in buoni) >= 60):
             break
     return storia, buoni, f"{len(trovati)} file video, {len(buoni)} adatti"
 
