@@ -96,5 +96,21 @@
     "elementi": 1,
     "fascia": "mattina",
     "emoji": false
+  },
+  {
+    "data": "2026-12-23",
+    "titolo": "FLUX 3.1 Video fa *ballare un cavaliere* in armatura",
+    "fonte_url": "https://bfl.ai/blog/flux-3-1-video",
+    "ig_media_id": "17960069049037172",
+    "elementi": 1,
+    "fascia": "sera",
+    "musica": "giocosa",
+    "brano": {
+      "id": "1018682932882496",
+      "titolo": "Made It Out (Instrumental)",
+      "artista": "Robin-Huws",
+      "stile": "giocosa"
+    },
+    "emoji": false
   }
 ]
