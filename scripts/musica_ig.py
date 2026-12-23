@@ -24,7 +24,7 @@ def cerca(parole="", tipo="music"):
     except urllib.error.HTTPError as e:
         # si riporta solo il messaggio di Meta, mai l'indirizzo (contiene il token)
         raise RuntimeError(f"Meta {e.code}: {e.read().decode('utf-8', 'replace')[:400]}") from None
-    return risposta.get("data", risposta if isinstance(risposta, list) else [])
+    return risposta.get("audio") or risposta.get("data") or []
 
 
 if __name__ == "__main__":
@@ -35,8 +35,10 @@ if __name__ == "__main__":
         except RuntimeError as exc:
             print("  ", exc)
             continue
+        if not brani:
+            print("   nessun risultato")
         if brani:
             print("   campi:", ", ".join(sorted(brani[0])))
         for b in brani[:25]:
             print("  ", b.get("audio_id") or b.get("id"), "|", b.get("title"), "|", b.get("display_artist") or b.get("ig_username"), "|",
-                  round((b.get("duration_in_ms") or 0) / 1000), "s")
+                  round((b.get("duration_in_ms") or 0) / 1000), "s |", "anche per inserzioni" if b.get("is_ads_eligible") else "")
