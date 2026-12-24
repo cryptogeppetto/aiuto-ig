@@ -112,5 +112,21 @@
       "stile": "giocosa"
     },
     "emoji": false
+  },
+  {
+    "data": "2026-12-24",
+    "titolo": "Con GPT-Ada le animazioni 3D *restano modificabili*",
+    "fonte_url": "https://openai.com/index/animating-worlds",
+    "ig_media_id": "17972327031218533",
+    "elementi": 1,
+    "fascia": "mattina",
+    "musica": "sognante",
+    "brano": {
+      "id": "692868096200013",
+      "titolo": "Echoes Of Us (Instrumental)",
+      "artista": "Giulio Cercato",
+      "stile": "sognante"
+    },
+    "emoji": false
   }
 ]
