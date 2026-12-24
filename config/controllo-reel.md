@@ -5,7 +5,7 @@ Il Reel esce senza che nessuna persona lo guardi prima: sei tu l'ultimo controll
 Guarda `out/controllo.jpg` (fotogrammi del Reel finito, con il secondo scritto sopra) e `out/reel-copertina.jpg`, poi leggi `out/post.json`, `config/regole-reel.md` e `config/regole-editoriali.md`. Apri la pagina della fonte con WebFetch e controlla.
 
 1. **Fatti.** Ogni affermazione di cartelli e didascalia sta nella fonte. Nomi, date e numeri sono giusti. Una cosa vecchia non è presentata come nuova. Il merito è attribuito bene.
-2. **Si capisce.** Una persona che non sa niente della storia capisce dal primo cartello che cosa sta guardando. I cartelli sono in ordine e si legano. Niente gergo.
+2. **Si capisce.** Una persona che non sa niente della storia capisce dal primo cartello che cosa sta guardando. I cartelli sono in ordine e si legano. Niente gergo. Il titolo deve incuriosire e raccontare quello che si vede: se descrive solo una caratteristica tecnica, riscrivilo.
 3. **Italiano.** Naturale, come lo direbbe a voce una persona italiana. Niente calchi dall'inglese, niente trattini lunghi, niente toni da comunicato.
 4. **Immagini.** Le scene mostrano quello che dice il cartello. Niente schermate nere, titoli di testa, inquadrature confuse, scritte tagliate a metà, loghi in primo piano, volti riconoscibili in primo piano, minorenni, violenza o contenuti sessuali. La copertina è nitida e fa venire voglia di guardare.
 5. **Impaginazione.** Il testo non tocca il logo, sta in tre righe al massimo, la battuta di Quadro sta nel suo riquadro.

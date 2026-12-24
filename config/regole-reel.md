@@ -17,7 +17,7 @@ Escono due Reel al giorno, mattina e sera, senza che Matteo li veda prima. Quind
 ## Come si racconta
 
 - Da 4 a 6 cartelli, in tutto 20-38 secondi (l'ideale è 28-32). Un'idea per cartello, ognuno da 4 a 9 secondi.
-- Il primo cartello è il titolo: massimo 58 caratteri, da giornale, e deve dire subito cosa si sta guardando. Chi legge non sa niente della storia. Se il Reel parla di un modello o di uno strumento, anche non nuovissimo, il nome sta nel titolo ("Claude Opus 5.6 non genera video. *Li programma*"). Niente metafore da decifrare.
+- Il primo cartello è il titolo: massimo 58 caratteri, da giornale, e deve dire subito cosa si sta guardando. Chi legge non sa niente della storia. Se il Reel parla di un modello o di uno strumento, anche non nuovissimo, il nome sta nel titolo ("Claude Opus 5.6 non genera video. *Li programma*"). Niente metafore da decifrare. Il titolo racconta la scena o la cosa sorprendente, non una caratteristica tecnica: "FLUX 3.1 Video fa *ballare un cavaliere* in armatura" va bene, "Con GPT-Ada le animazioni 3D *restano modificabili*" no, perché non dice che cosa si vede e non incuriosisce. Meglio "GPT-Ada ha animato *una capra con la sciarpa*".
 - I cartelli dopo spiegano: chi l'ha fatto, come funziona in parole semplici, un dettaglio che sorprende. L'ultimo dice se si può provare, dove e quanto costa, oppure che per ora non si può.
 - Ogni cartello deve parlare di quello che si vede in quel momento: scegli le scene leggendo i secondi sui provini.
 - `testo`: massimo 58 caratteri, con *asterischi* attorno a un solo gruppo di 2-5 parole. Niente punto finale.

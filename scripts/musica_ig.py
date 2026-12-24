@@ -56,7 +56,7 @@ def parte_subito(url):
         return False, -99.0
     forza = lambda y: 20 * np.log10(np.sqrt(np.mean(y ** 2)) + 1e-6)  # noqa: E731
     differenza = forza(x[: 16000 * 3]) - forza(x)
-    return bool(differenza > -8), round(float(differenza), 1)
+    return bool(differenza > -5), round(float(differenza), 1)
 
 
 def scegli(stile, seme, usati):
