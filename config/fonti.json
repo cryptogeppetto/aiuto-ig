@@ -135,7 +135,7 @@
       {
         "nome": "Krea",
         "url": "https://www.krea.ai/blog",
-        "link": "krea\\.ai/blog/.+"
+        "link": "krea\\.ai/blog/(?!category/).+"
       },
       {
         "nome": "Meta AI",

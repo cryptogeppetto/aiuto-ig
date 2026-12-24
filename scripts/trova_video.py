@@ -4,7 +4,9 @@
 Parte da out/candidati.json (feed), aggiunge le pagine elenco e i lavori di ricerca indicati in config/fonti.json
 ("video"), apre ogni pagina ufficiale e cerca file video diretti (mp4, webm, mov). Scarica i migliori in out/fonti-video/
 e per ognuno prepara un provino: una griglia di fotogrammi con il secondo scritto sopra, da guardare per scegliere le scene.
-Scrive out/candidati-video.json. YouTube, X e Vimeo non si usano: servono file pubblicati sulla pagina ufficiale.
+Scrive out/candidati-video.json. Le storie già proposte nei giri precedenti (viste.json) passano in fondo, così ogni giro
+guarda soprattutto cose nuove; quelle che non entrano nel primo gruppo restano in out/riserva.json e si preparano con
+"trova_video.py --altre" se nel primo non c'è niente di buono. YouTube, X e Vimeo non si usano: servono file pubblicati sulla pagina ufficiale.
 Esce con codice 3 se non trova niente."""
 import html
 import json
@@ -27,6 +29,8 @@ MAX_BYTE = 70_000_000
 VIDEO_PER_STORIA = 3
 VIDEO_MASSIMI = 7
 MAX_STORIE = 10
+VISTE = ROOT / "viste.json"
+RISERVA = OUT / "riserva.json"
 FONT = ROOT / "templates" / "fonts" / "Inter-Bold.otf"
 
 
@@ -173,9 +177,55 @@ def prepara(n, storia, video):
     return pronti
 
 
+def sito(link):
+    return ".".join(urllib.parse.urlparse(link).netloc.lower().split(".")[-2:])
+
+
+def in_ordine(con_video):
+    """Prima le storie mai proposte, una per fonte alla volta e con i laboratori degli ultimi 3 post in coda; poi le già viste, dalla più vecchia."""
+    viste = json.loads(VISTE.read_text(encoding="utf-8")) if VISTE.exists() else {}
+    recenti = {sito(p["fonte_url"]) for p in json.loads((ROOT / "posted.json").read_text(encoding="utf-8"))[-3:]}
+    turno, nuove, vecchie = Counter(), [], []
+    for s, v in con_video:
+        if s["link"] in viste:
+            vecchie.append((viste[s["link"]], (s, v)))
+        else:
+            nuove.append(((turno[s["fonte"]], sito(s["link"]) in recenti), (s, v)))
+            turno[s["fonte"]] += 1
+    return [x for _, x in sorted(nuove, key=lambda t: t[0])] + [x for _, x in sorted(vecchie, key=lambda t: t[0])]
+
+
+def segna_viste(storie):
+    oggi = datetime.now(timezone.utc).date()
+    viste = json.loads(VISTE.read_text(encoding="utf-8")) if VISTE.exists() else {}
+    viste |= {s["link"]: oggi.isoformat() for s in storie}
+    limite = (oggi - timedelta(days=60)).isoformat()
+    VISTE.write_text(json.dumps({k: d for k, d in viste.items() if d >= limite}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def prepara_gruppo(coda, primo):
+    """Scarica i video delle prossime storie, scrive i candidati e mette da parte le altre."""
+    scelte, resto = coda[:MAX_STORIE], coda[MAX_STORIE:]
+    with ThreadPoolExecutor(4) as ex:
+        pronti = list(ex.map(lambda t: prepara(t[0], *t[1]), enumerate(scelte, start=primo)))
+    elenco = [{k: s.get(k) for k in ("fonte", "titolo", "link", "data", "sommario")} | {"video": v}
+              for (s, _), v in zip(scelte, pronti) if sum(x["durata"] for x in v) >= 8]
+    (OUT / "candidati-video.json").write_text(json.dumps(elenco, ensure_ascii=False, indent=2), encoding="utf-8")
+    RISERVA.write_text(json.dumps({"primo": primo + len(scelte), "storie": resto}, ensure_ascii=False), encoding="utf-8")
+    segna_viste([s for s, _ in scelte])
+    print(f"{len(elenco)} storie con video pronte in out/candidati-video.json, {len(resto)} di riserva")
+    for s in elenco:
+        print(f"   * {s['fonte']} | {s['titolo'][:80]}")
+    if not elenco:
+        sys.exit(3)
+
+
 def main():
     for cartella in ("fonti-video", "provini"):
         (OUT / cartella).mkdir(parents=True, exist_ok=True)
+    if "--altre" in sys.argv:
+        riserva = json.loads(RISERVA.read_text(encoding="utf-8")) if RISERVA.exists() else {"primo": 1, "storie": []}
+        return prepara_gruppo(riserva["storie"], riserva["primo"])
     storie = raccogli()
     limite = (datetime.now(timezone.utc) - timedelta(days=21)).isoformat()
     storie = [s for s in storie if not s.get("data") or s["data"] >= limite]
@@ -190,19 +240,7 @@ def main():
         print(f"- {storia['fonte']} | {storia['titolo'][:70]} | {esito}" + (f", {len(propri)} solo suoi" if len(propri) != len(video) else ""))
         if sum(v["durata"] for v in propri) >= 8:
             con_video.append((storia, propri))
-    # prima una storia per fonte, poi le seconde e così via: così la scelta è varia
-    per_fonte = {}
-    for s, v in con_video:
-        per_fonte.setdefault(s["fonte"], []).append((s, v))
-    scelte = [gruppo[i] for i in range(MAX_STORIE) for gruppo in per_fonte.values() if i < len(gruppo)][:MAX_STORIE]
-    with ThreadPoolExecutor(4) as ex:
-        pronti = list(ex.map(lambda t: prepara(t[0], *t[1]), enumerate(scelte, start=1)))
-    elenco = [{k: s.get(k) for k in ("fonte", "titolo", "link", "data", "sommario")} | {"video": v}
-              for (s, _), v in zip(scelte, pronti) if sum(x["durata"] for x in v) >= 8]
-    (OUT / "candidati-video.json").write_text(json.dumps(elenco, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"{len(elenco)} storie con video pronte in out/candidati-video.json")
-    if not elenco:
-        sys.exit(3)
+    prepara_gruppo(in_ordine(con_video), 1)
 
 
 if __name__ == "__main__":
