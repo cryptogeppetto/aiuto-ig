@@ -153,5 +153,21 @@
     "elementi": 1,
     "musica": "curiosa",
     "emoji": false
+  },
+  {
+    "data": "2026-12-25",
+    "titolo": "Con Spark questi *mondi 3D* girano nel browser",
+    "fonte_url": "https://worldlabs.ai/blog/spark-2.0",
+    "ig_media_id": "17960486013034645",
+    "elementi": 1,
+    "fascia": "sera",
+    "musica": "sognante",
+    "brano": {
+      "id": "1540755600953104",
+      "titolo": "Stardust (Instrumental)",
+      "artista": "Giulio Cercato",
+      "stile": "sognante"
+    },
+    "emoji": false
   }
 ]
