@@ -18,6 +18,10 @@ on:
         description: "Prova a vuoto: prepara tutto ma non pubblica"
         type: boolean
         default: false
+      oltre_limite:
+        description: "Pubblica anche se oggi sono già usciti 2 post (solo se Matteo lo chiede)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -49,6 +53,7 @@ jobs:
           EVENTO: ${{ github.event_name }}
           SCELTA: ${{ inputs.fascia }}
           PROVA: ${{ inputs.prova }}
+          MASSIMO: ${{ inputs.oltre_limite && '3' || '2' }}
         run: |
           ORA=$(TZ=Europe/Rome date +%-H)
           if [ "$EVENTO" = "schedule" ]; then
@@ -61,6 +66,9 @@ jobs:
           echo "Fascia: $F"
           if [ "$PROVA" != "true" ] && FASCIA=$F python -c "import json,os,sys,datetime as d; sys.exit(0 if any(p['data']==d.date.today().isoformat() and p.get('fascia')==os.environ['FASCIA'] for p in json.load(open('posted.json'))) else 1)"; then
             echo "Il Reel di oggi ($F) è già uscito"; echo "salta=1" >> "$GITHUB_OUTPUT"
+          # un Reel fatto a mano conta nel limite: inutile preparare tutto se poi publish.py lo ferma
+          elif [ "$PROVA" != "true" ] && python -c "import json,os,sys,datetime as d; sys.exit(0 if sum(p['data']==d.date.today().isoformat() and p.get('fonte_url')!='post-fisso' for p in json.load(open('posted.json')))>=int(os.environ['MASSIMO']) else 1)"; then
+            echo "Oggi sono già usciti $MASSIMO post: mi fermo"; echo "salta=1" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Programmi
@@ -135,6 +143,7 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           PUBLISH_MODE: auto
+          MAX_POST_AL_GIORNO: ${{ inputs.oltre_limite && '3' || '2' }}
         run: |
           C="$(date +%F)-$FASCIA"
           rm -rf /tmp/media && mkdir -p "/tmp/media/$C" && cp out/reel*.mp4 out/reel-copertina.jpg "/tmp/media/$C/"
