@@ -1,0 +1,63 @@
+{
+ "pubblica": true,
+ "formato": "reel",
+ "titolo": "Claude lavora meglio con *queste 5 skill gratuite*",
+ "tema": "strumenti",
+ "umore": "contento",
+ "musica": "curiosa",
+ "copertina_secondi": 3.9,
+ "reel": [
+  {
+   "testo": "Claude lavora meglio con *queste 5 skill gratuite*",
+   "commento": "Skill = istruzioni pronte da dargli.",
+   "umore": "contento",
+   "secondi": 4.5
+  },
+  {
+   "testo": "Canvas Design *crea locandine* e grafiche",
+   "commento": "Io ci andrei, a questo festival.",
+   "umore": "sorpreso",
+   "secondi": 5.5
+  },
+  {
+   "testo": "Theme Factory ha *10 temi* di colori e caratteri",
+   "commento": "Addio, slide tutte bianche.",
+   "umore": "sollevato",
+   "secondi": 5.5
+  },
+  {
+   "testo": "Frontend Design evita i *siti fatti con lo stampino*",
+   "commento": "Il viola sfumato, anche basta.",
+   "umore": "scettico",
+   "secondi": 5.5
+  },
+  {
+   "testo": "Algorithmic Art crea sfondi *da regolare a mano*",
+   "commento": "Potrei spostare cursori per ore.",
+   "umore": "contento",
+   "secondi": 6
+  },
+  {
+   "testo": "Skill Creator ne scrive una *su misura per te*",
+   "commento": "Il metodo glielo spieghi una volta.",
+   "umore": "pensieroso",
+   "secondi": 5.5
+  },
+  {
+   "testo": "Salva il Reel: *come averle* è in didascalia",
+   "commento": "Tu quale provi per prima?",
+   "umore": "contento",
+   "secondi": 4.5
+  }
+ ],
+ "didascalia": "Una skill è un foglio di istruzioni che Claude legge prima di mettersi al lavoro. Queste cinque le ha scritte Anthropic, sono gratuite e servono a chi fa grafica e comunicazione.\n\n1. Canvas Design: locandine e grafiche\n2. Theme Factory: 10 temi di colori e caratteri\n3. Frontend Design: siti meno banali\n4. Algorithmic Art: sfondi da regolare\n5. Skill Creator: ne scrive una con il tuo metodo\n\nCon Claude a pagamento sono già nell'elenco delle skill. Con quello gratuito si scaricano dall'indirizzo qui sotto e si caricano a mano.\n\nTu quale provi per prima?\n\nFonte: Anthropic. Le animazioni sono nostre e mostrano esempi inventati.\nDa provare: github.com/anthropics/skills",
+ "hashtag": [
+  "#intelligenzaartificiale",
+  "#ia",
+  "#claude",
+  "#graficadesign",
+  "#comunicazione"
+ ],
+ "fonte_nome": "animazioni di AIuto",
+ "fonte_url": "https://github.com/anthropics/skills"
+}
