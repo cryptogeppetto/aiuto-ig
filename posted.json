@@ -128,5 +128,21 @@
       "stile": "sognante"
     },
     "emoji": false
+  },
+  {
+    "data": "2026-12-25",
+    "titolo": "Questo robot *prova la mossa* prima di farla",
+    "fonte_url": "https://wuro-ai.github.io/WorldRUA/",
+    "ig_media_id": "18233691241338230",
+    "elementi": 1,
+    "fascia": "mattina",
+    "musica": "elettrica",
+    "brano": {
+      "id": "1276293710124582",
+      "titolo": "Landscapes (Instrumental)",
+      "artista": "Alex Blue",
+      "stile": "elettrica"
+    },
+    "emoji": false
   }
 ]
