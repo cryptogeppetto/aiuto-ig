@@ -8,6 +8,11 @@ on:
       cartella:
         description: "Cartella sul ramo preparati (es. 2026-12-18)"
         required: true
+      fascia:
+        description: "Se è uno dei due Reel del giorno: mattina o sera (altrimenti vuoto)"
+        type: choice
+        options: ["", mattina, sera]
+        default: ""
       oltre_limite:
         description: "Pubblica anche se oggi sono già usciti 2 post (solo se Matteo lo chiede)"
         type: boolean
@@ -43,6 +48,7 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           PUBLISH_MODE: auto
+          FASCIA: ${{ inputs.fascia }}
           MAX_POST_AL_GIORNO: ${{ inputs.oltre_limite && '9' || '2' }}
           CARTELLA: ${{ inputs.cartella }}
         run: |
