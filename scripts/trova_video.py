@@ -120,9 +120,13 @@ def indirizzi_video(testo, base):
 
 
 def misura(file_o_url, tempo=30):
-    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height:format=duration",
+    # stesso nome con cui si leggono le pagine: senza, alcuni siti rifiutano ffprobe
+    chi = ["-user_agent", UA["User-Agent"]] if str(file_o_url).startswith("http") else []
+    r = subprocess.run(["ffprobe", "-v", "error", *chi, "-select_streams", "v:0", "-show_entries", "stream=width,height:format=duration",
                         "-of", "json", str(file_o_url)], capture_output=True, text=True, timeout=tempo)
     d = json.loads(r.stdout or "{}")
+    if not d.get("streams"):
+        raise ValueError((r.stderr.strip().splitlines() or ["nessun video dentro"])[-1][-160:])
     s = (d.get("streams") or [{}])[0]
     return int(s.get("width", 0)), int(s.get("height", 0)), float(d.get("format", {}).get("duration", 0) or 0)
 
@@ -134,18 +138,22 @@ def esamina(storia):
     except Exception as exc:
         return storia, [], f"pagina non leggibile ({exc})"
     trovati = indirizzi_video(testo, base)
-    buoni = []
+    buoni, scarti = [], Counter()
     for u in trovati[:16]:
         try:
             w, h, d = misura(u)
-        except Exception:
+        except Exception as exc:
+            scarti[str(exc).replace(u, "...")[-120:]] += 1
             continue
         if min(w, h) >= 540 and 3 <= d <= 900:
             buoni.append({"url": u, "larghezza": w, "altezza": h, "durata": round(d, 1)})
+        else:
+            scarti[f"{w}x{h}, {d:.0f} s"] += 1
         # se i video sono brevi se ne prendono di più, così le scene non si ripetono
         if len(buoni) == VIDEO_MASSIMI or (len(buoni) >= VIDEO_PER_STORIA and sum(v["durata"] for v in buoni) >= 60):
             break
-    return storia, buoni, f"{len(trovati)} file video, {len(buoni)} adatti"
+    perche = "" if buoni or not scarti else " (" + "; ".join(f"{n} volte {k}" for k, n in scarti.most_common(3)) + ")"
+    return storia, buoni, f"{len(trovati)} file video, {len(buoni)} adatti{perche}"
 
 
 def scarica(url, dst):
@@ -252,6 +260,9 @@ def main():
         print(f"- {storia['fonte']} | {storia['titolo'][:70]} | {esito}" + (f", {len(propri)} solo suoi" if len(propri) != len(video) else ""))
         if sum(v["durata"] for v in propri) >= 8:
             con_video.append((storia, propri))
+    if os.environ.get("PROVA") == "true" and os.environ.get("STORIA") and not any(s["fonte"] == "Storia richiesta" for s, _ in con_video):
+        print("La storia richiesta non ha video utilizzabili: la prova finisce qui")
+        sys.exit(3)
     prepara_gruppo(in_ordine(con_video), 1)
 
 

@@ -87,6 +87,7 @@ jobs:
         if: steps.fascia.outputs.salta != '1'
         env:
           STORIA: ${{ inputs.storia }}
+          PROVA: ${{ inputs.prova }}
         run: |
           ORE_MASSIME=240 MAX_CANDIDATI=400 python scripts/fetch_news.py || true
           python scripts/trova_video.py || code=$?
