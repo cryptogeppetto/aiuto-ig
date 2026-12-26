@@ -1,0 +1,295 @@
+[
+  {
+    "fonte": "Hugging Face",
+    "titolo": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+    "link": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+    "data": "2026-12-21T17:08:49+00:00",
+    "sommario": "",
+    "video": [
+      {
+        "id": "s1v1",
+        "file": "out/fonti-video/s1v1.mp4",
+        "provino": "out/provini/s1v1.jpg",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/nRZi_szUSsp-diHJsYo-D.mp4",
+        "larghezza": 1920,
+        "altezza": 1080,
+        "durata": 5.1,
+        "tagli": []
+      },
+      {
+        "id": "s1v2",
+        "file": "out/fonti-video/s1v2.mp4",
+        "provino": "out/provini/s1v2.jpg",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/jc2xSgZ7BM1gM10x5KwsP.mp4",
+        "larghezza": 2304,
+        "altezza": 1296,
+        "durata": 51.9,
+        "tagli": [
+          17.5,
+          25.6
+        ]
+      }
+    ]
+  },
+  {
+    "fonte": "OpenAI News",
+    "titolo": "Introducing OpenAI Voyager",
+    "link": "https://openai.com/index/voyager",
+    "data": "2026-12-21T14:00:00+00:00",
+    "sommario": "<p>OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.</p>",
+    "video": [
+      {
+        "id": "s2v1",
+        "file": "out/fonti-video/s2v1.mp4",
+        "provino": "out/provini/s2v1.jpg",
+        "url": "https://cdn.openai.com/mdx-assets/9d62293a-2c41-4545-882c-e572feccec50/702bbf84-9419-4bae-b4f5-a351f520fb81.1edb5ea2.mp4",
+        "larghezza": 1920,
+        "altezza": 1080,
+        "durata": 20.0,
+        "tagli": []
+      },
+      {
+        "id": "s2v2",
+        "file": "out/fonti-video/s2v2.mp4",
+        "provino": "out/provini/s2v2.jpg",
+        "url": "https://cdn.openai.com/mdx-assets/9d62293a-2c41-4545-882c-e572feccec50/b272b37d-14b1-4f75-911e-8b82eb371392.c24ae2af.mp4",
+        "larghezza": 1920,
+        "altezza": 1080,
+        "durata": 20.0,
+        "tagli": []
+      },
+      {
+        "id": "s2v3",
+        "file": "out/fonti-video/s2v3.mp4",
+        "provino": "out/provini/s2v3.jpg",
+        "url": "https://cdn.openai.com/mdx-assets/9d62293a-2c41-4545-882c-e572feccec50/fc623c3f-e2ca-4842-83a2-8f86c1d59ed0.d3f3bcb4.mp4",
+        "larghezza": 1920,
+        "altezza": 960,
+        "durata": 9.5,
+        "tagli": []
+      },
+      {
+        "id": "s2v4",
+        "file": "out/fonti-video/s2v4.mp4",
+        "provino": "out/provini/s2v4.jpg",
+        "url": "https://cdn.openai.com/mdx-assets/9d62293a-2c41-4545-882c-e572feccec50/12910453-bcce-4538-beca-6ec08f33a420.8ca80880.mp4",
+        "larghezza": 1920,
+        "altezza": 1080,
+        "durata": 25.0,
+        "tagli": []
+      }
+    ]
+  },
+  {
+    "fonte": "ElevenLabs Blog",
+    "titolo": "ElevenLabs Academy is now open to everyone",
+    "link": "https://elevenlabs.io/blog/elevenlabs-academy",
+    "data": "2026-12-21T12:00:00+00:00",
+    "sommario": "Free training on how to design, build, and deploy conversational agents with ElevenLabs Agents. Start with ElevenAgents 101.",
+    "video": [
+      {
+        "id": "s3v1",
+        "file": "out/fonti-video/s3v1.mp4",
+        "provino": "out/provini/s3v1.jpg",
+        "url": "https://eleven-public-cdn.elevenlabs.io/payloadcms/video-derived/6b2524aa4a6a2cd8eb0e9b93/h264_720.mp4",
+        "larghezza": 1280,
+        "altezza": 720,
+        "durata": 108.1,
+        "tagli": [
+          6.7,
+          8.4,
+          14.8,
+          20.6,
+          26.6,
+          28.7,
+          30.9,
+          34.7,
+          39.1,
+          44.5,
+          53.9,
+          58.5,
+          65.6,
+          74.2,
+          83.7,
+          89.2,
+          93.5,
+          96.3,
+          101.3
+        ]
+      }
+    ]
+  },
+  {
+    "fonte": "ElevenLabs Blog",
+    "titolo": "How a dub knows how long each line has to be",
+    "link": "https://elevenlabs.io/blog/dubbing-translation",
+    "data": "2026-12-18T12:00:00+00:00",
+    "sommario": "Eleven Dubbing v2.5 uses a translation model built for dubbing, balancing meaning, natural phrasing, and timing. Read how researchers built it.",
+    "video": [
+      {
+        "id": "s4v1",
+        "file": "out/fonti-video/s4v1.mp4",
+        "provino": "out/provini/s4v1.jpg",
+        "url": "https://eleven-public-cdn.elevenlabs.io/payloadcms/video-derived/6b24587c3637fd80dffd607e/h264_720.mp4",
+        "larghezza": 1280,
+        "altezza": 720,
+        "durata": 7.8,
+        "tagli": []
+      },
+      {
+        "id": "s4v2",
+        "file": "out/fonti-video/s4v2.mp4",
+        "provino": "out/provini/s4v2.jpg",
+        "url": "https://eleven-public-cdn.elevenlabs.io/payloadcms/3yzn7596d3-de_word.mp4",
+        "larghezza": 1920,
+        "altezza": 1080,
+        "durata": 7.8,
+        "tagli": []
+      },
+      {
+        "id": "s4v3",
+        "file": "out/fonti-video/s4v3.mp4",
+        "provino": "out/provini/s4v3.jpg",
+        "url": "https://eleven-public-cdn.elevenlabs.io/payloadcms/1uy6p1gu1hn-de_natural.mp4",
+        "larghezza": 1920,
+        "altezza": 1080,
+        "durata": 7.8,
+        "tagli": []
+      }
+    ]
+  },
+  {
+    "fonte": "OpenAI News",
+    "titolo": "Market beyond your means",
+    "link": "https://openai.com/index/market-beyond-your-means",
+    "data": "2026-12-18T00:00:00+00:00",
+    "sommario": "<p>Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin.</p>",
+    "video": [
+      {
+        "id": "s5v1",
+        "file": "out/fonti-video/s5v1.mp4",
+        "provino": "out/provini/s5v1.jpg",
+        "url": "https://cdn.openai.com/ctf-cdn/gpt-5-6/OAI_ChatGPT_Blog_1920x1920_compressed.mp4",
+        "larghezza": 1920,
+        "altezza": 1920,
+        "durata": 15.0,
+        "tagli": []
+      }
+    ]
+  },
+  {
+    "fonte": "Hugging Face",
+    "titolo": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+    "link": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+    "data": "2026-12-17T17:52:43+00:00",
+    "sommario": "",
+    "video": [
+      {
+        "id": "s6v1",
+        "file": "out/fonti-video/s6v1.mp4",
+        "provino": "out/provini/s6v1.jpg",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/e70LenxqE59IcxxpJ7JNN.mp4",
+        "larghezza": 2264,
+        "altezza": 1480,
+        "durata": 80.1,
+        "tagli": []
+      }
+    ]
+  },
+  {
+    "fonte": "Google AI Blog",
+    "titolo": "Introducing EmbeddingGemma for Biomedicine",
+    "link": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+    "data": "2026-12-17T17:00:00+00:00",
+    "sommario": "<img src=\"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/FINAL__2_-__A__BLOG-IMG__Embedd.max-600x600.format-webp.webp\">Build private, multimodal search and classification across text, images, and single-cell data with EmbeddingGemma for biomedicine.",
+    "video": [
+      {
+        "id": "s7v1",
+        "file": "out/fonti-video/s7v1.mp4",
+        "provino": "out/provini/s7v1.jpg",
+        "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/embeddinggemma_for_biomedicine_none_all2all_neutral_black_d1_4k_1.mp4",
+        "larghezza": 3840,
+        "altezza": 2160,
+        "durata": 12.0,
+        "tagli": []
+      },
+      {
+        "id": "s7v2",
+        "file": "out/fonti-video/s7v2.mp4",
+        "provino": "out/provini/s7v2.jpg",
+        "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/cxr_classification_demo.mp4",
+        "larghezza": 1920,
+        "altezza": 1080,
+        "durata": 31.4,
+        "tagli": []
+      }
+    ]
+  },
+  {
+    "fonte": "Google AI Blog",
+    "titolo": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
+    "link": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+    "data": "2026-12-17T17:00:00+00:00",
+    "sommario": "<img src=\"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Finance_iOSApp_SocialShare_2784.max-600x600.format-webp_7tnTmM5.webp\">The new Google Finance app is now on iOS. Track portfolios with real-time data and get instant AI insights. Download the app today.",
+    "video": [
+      {
+        "id": "s8v1",
+        "file": "out/fonti-video/s8v1.mp4",
+        "provino": "out/provini/s8v1.jpg",
+        "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/Finance_iOSApp_1920x1080_HMJi0zz.mp4",
+        "larghezza": 1920,
+        "altezza": 1080,
+        "durata": 23.8,
+        "tagli": []
+      }
+    ]
+  },
+  {
+    "fonte": "Google DeepMind",
+    "titolo": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+    "link": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+    "data": "2026-12-16T20:03:38+00:00",
+    "sommario": "",
+    "video": [
+      {
+        "id": "s9v1",
+        "file": "out/fonti-video/s9v1.mp4",
+        "provino": "out/provini/s9v1.jpg",
+        "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/gemini-live-duplex-1-how-it-works.mp4",
+        "larghezza": 1920,
+        "altezza": 1080,
+        "durata": 32.9,
+        "tagli": []
+      }
+    ]
+  },
+  {
+    "fonte": "Luma",
+    "titolo": "Introducing Luma Build: the app store for creatives",
+    "link": "https://lumalabs.ai/news/introducing-luma-build",
+    "data": null,
+    "sommario": "",
+    "video": [
+      {
+        "id": "s10v1",
+        "file": "out/fonti-video/s10v1.mp4",
+        "provino": "out/provini/s10v1.jpg",
+        "url": "https://static.cdn-luma.com/files/sanity/d6a03bb5-711a-4028-8604-d624ff159ce5.mp4#t=0.001",
+        "larghezza": 3840,
+        "altezza": 2160,
+        "durata": 31.0,
+        "tagli": [
+          5.3,
+          6.1,
+          8.5,
+          15.8,
+          17.3,
+          18.2,
+          20.7,
+          25.2,
+          28.0
+        ]
+      }
+    ]
+  }
+]

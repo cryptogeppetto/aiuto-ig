@@ -1,0 +1,120 @@
+{
+  "pubblica": true,
+  "formato": "reel",
+  "titolo": "Un'IA di OpenAI ha costruito *questo rally in 3D*",
+  "tema": "video",
+  "umore": "sorpreso",
+  "area": "4:3",
+  "musica": "elettrica",
+  "copertina_secondi": 0.8,
+  "reel": [
+    {
+      "testo": "Un'IA di OpenAI ha costruito *questo rally in 3D*",
+      "commento": "E io ho già il mal d'auto.",
+      "umore": "sorpreso",
+      "scene": [
+        {
+          "video": "s2v2",
+          "inizio": 0.8,
+          "durata": 2.5
+        },
+        {
+          "video": "s2v2",
+          "inizio": 17.0,
+          "durata": 2.5
+        }
+      ],
+      "secondi": 5.0
+    },
+    {
+      "testo": "Il punto di partenza è *una descrizione scritta*",
+      "commento": "Io a parole faccio solo la spesa.",
+      "umore": "pensieroso",
+      "scene": [
+        {
+          "video": "s2v2",
+          "inizio": 3.6,
+          "durata": 5.0
+        }
+      ],
+      "secondi": 5.0
+    },
+    {
+      "testo": "È una scena 3D, fatta con *il programma Blender*",
+      "commento": "Tolta la vernice, tutti quadretti.",
+      "umore": "contento",
+      "scene": [
+        {
+          "video": "s2v1",
+          "inizio": 1.0,
+          "durata": 5.0
+        }
+      ],
+      "secondi": 5.0
+    },
+    {
+      "testo": "Ogni gomma sente la strada *480 volte al secondo*",
+      "commento": "Io le buche le sento una volta sola.",
+      "umore": "sorpreso",
+      "scene": [
+        {
+          "video": "s2v2",
+          "inizio": 9.0,
+          "durata": 5.0
+        }
+      ],
+      "secondi": 5.0
+    },
+    {
+      "testo": "Anche l'audio: *12 tracce create col codice*",
+      "commento": "Qui però senti un'altra musica.",
+      "umore": "neutro",
+      "scene": [
+        {
+          "video": "s2v1",
+          "inizio": 12.0,
+          "durata": 5.0
+        }
+      ],
+      "secondi": 5.0
+    },
+    {
+      "testo": "Per ora è per pochi. Qui GPT-Ada *progetta un portatile*",
+      "commento": "Mi tengo il mio vecchio computer.",
+      "umore": "scettico",
+      "scene": [
+        {
+          "video": "s2v4",
+          "inizio": 19.0,
+          "durata": 3.0
+        },
+        {
+          "video": "s2v4",
+          "inizio": 22.3,
+          "durata": 2.5
+        }
+      ],
+      "secondi": 5.5
+    }
+  ],
+  "didascalia": "Pioggia sul parabrezza, tergicristalli, curve in mezzo al bosco: questo rally è una scena 3D costruita da un'IA.\n\nL'ha realizzata in Blender un modello in prova di OpenAI, partendo da una descrizione scritta. È l'azienda stessa a raccontare il risultato. Per chi fa video o animazioni è un assaggio di dove si può arrivare.\n\nPer ora non è per tutti: GPT-Ada, il primo modello del programma Voyager, va ad aziende e ricercatori selezionati. Tu che scena gli chiederesti?\n\nFonte e video: OpenAI.\nPer approfondire: openai.com/index/voyager",
+  "hashtag": [
+    "#intelligenzaartificiale",
+    "#ia",
+    "#openai",
+    "#3d",
+    "#blender"
+  ],
+  "fonte_nome": "OpenAI",
+  "fonte_url": "https://openai.com/index/voyager",
+  "verifica": "Pagina ufficiale openai.com/index/voyager: scena di rally in Blender da una descrizione scritta, fisica a 480 controlli al secondo, 12 tracce audio in codice, portatile progettato da GPT-Ada, accesso limitato; data 21/12 dal feed.",
+  "video_esterno": {
+    "credito": "Video: OpenAI"
+  },
+  "brano": {
+    "id": "912447631852630",
+    "titolo": "Sunset Sync",
+    "artista": "Afterlight",
+    "stile": "elettrica"
+  }
+}
