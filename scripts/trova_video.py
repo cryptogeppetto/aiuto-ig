@@ -10,6 +10,7 @@ guarda soprattutto cose nuove; quelle che non entrano nel primo gruppo restano i
 Esce con codice 3 se non trova niente."""
 import html
 import json
+import os
 import re
 import subprocess
 import sys
@@ -25,6 +26,8 @@ from fetch_image import OUT, ROOT, sito_ufficiale  # noqa: E402
 
 UA = {"User-Agent": "Mozilla/5.0 (compatible; profilo-ig-ai)"}
 FILE_VIDEO = re.compile(r"""(?<![\w.:/-])(?:https?:)?/[^\s"'<>\\()]+?\.(?:mp4|webm|mov|m4v)(?:\?[^\s"'<>\\()]*)?""", re.I)
+# alcuni siti (research.meta.ai) servono i video da indirizzi senza estensione: ffprobe dirà se sono davvero video
+SENZA_ESTENSIONE = re.compile(r"""(?:https?://[\w.-]+)?/media/[\w./-]+/v\d+(?![\w./-])""")
 MAX_BYTE = 70_000_000
 VIDEO_PER_STORIA = 3
 VIDEO_MASSIMI = 7
@@ -74,6 +77,9 @@ def raccogli():
     cfg = json.loads((ROOT / "config" / "fonti.json").read_text(encoding="utf-8")).get("video", {})
     gia = {p["fonte_url"].rstrip("/") for p in json.loads((ROOT / "posted.json").read_text(encoding="utf-8"))}
     storie = []
+    voluta = os.environ.get("STORIA", "").strip().rstrip("/")
+    if voluta:   # storia chiesta a mano: va per prima
+        storie.append({"titolo": voluta.rsplit("/", 1)[-1], "link": voluta, "data": None, "sommario": "", "fonte": "Storia richiesta", "ufficiale": True})
     file = OUT / "candidati.json"
     if file.exists():
         escluse = cfg.get("escludi", [])   # testate giornalistiche: i loro video non sono la fonte ufficiale
@@ -98,10 +104,14 @@ def indirizzi_video(testo, base):
     testo = html.unescape(testo.replace("\\u002F", "/").replace("\\/", "/").replace("\\u0026", "&"))
     grezzi = re.findall(r"""<(?:video|source)\b[^>]*\bsrc=["']([^"']+\.(?:mp4|webm|mov|m4v)[^"']*)""", testo, re.I)
     grezzi += FILE_VIDEO.findall(testo)
+    if not grezzi:
+        grezzi = re.findall(r"""<(?:video|source)\b[^>]*\bsrc=["']([^"']+)""", testo, re.I) + SENZA_ESTENSIONE.findall(testo)
     visti, fuori = set(), []
     for u in grezzi:
         u = urllib.parse.urljoin(base, u)
         nome = urllib.parse.urlparse(u).path.rsplit("/", 1)[-1].lower()
+        if "." not in nome:   # qui il nome è solo la versione ("v1"): conta tutto l'indirizzo
+            nome = urllib.parse.urlparse(u).path.strip("/").replace(".", "-")
         radice = re.sub(r"([-_.](mobile|desktop|small|large|sm|lg|\d{3,4}p?|\d+x\d+))+$", "", nome.rsplit(".", 1)[0])
         if radice not in visti:
             visti.add(radice)
@@ -187,7 +197,9 @@ def in_ordine(con_video):
     recenti = {sito(p["fonte_url"]) for p in json.loads((ROOT / "posted.json").read_text(encoding="utf-8"))[-3:]}
     turno, nuove, vecchie = Counter(), [], []
     for s, v in con_video:
-        if s["link"] in viste:
+        if s["fonte"] == "Storia richiesta":
+            nuove.append(((-1, False), (s, v)))
+        elif s["link"] in viste:
             vecchie.append((viste[s["link"]], (s, v)))
         else:
             nuove.append(((turno[s["fonte"]], sito(s["link"]) in recenti), (s, v)))

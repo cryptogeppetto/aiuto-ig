@@ -141,7 +141,7 @@
         "nome": "Meta AI",
         "url": "https://ai.meta.com/blog/",
         "link": "ai\\.meta\\.com/blog/.+"
-      },
+      }, {"nome": "Meta Research", "url": "https://research.meta.ai/", "link": "research\\.meta\\.ai/blog/.+"},
       {
         "nome": "Mistral",
         "url": "https://mistral.ai/news",
