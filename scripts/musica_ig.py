@@ -22,10 +22,10 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 GRAPH = os.environ.get("IG_GRAPH", "https://graph.facebook.com/v27.0").rstrip("/")
 RICERCHE = {
-    "curiosa": ["lofi instrumental", "chill instrumental", "jazzy instrumental"],
-    "sognante": ["ambient cinematic instrumental", "dreamy instrumental", "peaceful piano instrumental"],
-    "giocosa": ["playful instrumental", "happy instrumental", "funk instrumental"],
-    "elettrica": ["electronic instrumental", "synthwave instrumental", "house instrumental"],
+    "curiosa": ["lofi instrumental", "chill instrumental", "jazzy instrumental", "acoustic instrumental", "hip hop instrumental"],
+    "sognante": ["ambient cinematic instrumental", "dreamy instrumental", "peaceful piano instrumental", "cinematic instrumental", "ethereal instrumental"],
+    "giocosa": ["playful instrumental", "happy instrumental", "funk instrumental", "quirky instrumental", "upbeat instrumental"],
+    "elettrica": ["electronic instrumental", "synthwave instrumental", "house instrumental", "techno instrumental", "energetic instrumental"],
 }
 SENZA_RIPETERE = 20   # un brano non torna prima di tanti Reel
 
@@ -44,7 +44,7 @@ def cerca(parole="", tipo="music"):
 
 
 def parte_subito(url):
-    """Il Reel usa l'inizio del brano: si scartano quelli che cominciano quasi in silenzio. Restituisce (va bene, differenza in dB)."""
+    """Il Reel usa l'inizio del brano: si scartano quelli che cominciano quasi in silenzio. Restituisce la differenza in dB."""
     with tempfile.TemporaryDirectory() as d:
         file = Path(d) / "brano"
         with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=40) as r:
@@ -53,10 +53,10 @@ def parte_subito(url):
                                 capture_output=True, check=True, timeout=60).stdout
     x = np.frombuffer(grezzo, np.float32)
     if len(x) < 16000 * 20:
-        return False, -99.0
+        return -99.0
     forza = lambda y: 20 * np.log10(np.sqrt(np.mean(y ** 2)) + 1e-6)  # noqa: E731
     differenza = forza(x[: 16000 * 3]) - forza(x)
-    return bool(differenza > -5), round(float(differenza), 1)
+    return round(float(differenza), 1)
 
 
 def scegli(stile, seme, usati):
@@ -73,16 +73,25 @@ def scegli(stile, seme, usati):
              and not re.search(r"feat\.|cover|remix|sped up|christmas|xmas", b.get("title", ""), re.I)]
     random.Random(seme).shuffle(buoni)
     # prima quelli dichiarati strumentali: con le parole cantate si legge peggio
-    buoni.sort(key=lambda b: "instrumental" not in b.get("title", "").lower())
-    for b in buoni[:12]:
-        try:
-            ok, diff = parte_subito(b["download_url"])
-        except Exception as exc:
-            print(f"   {b['title']}: non ascoltabile ({exc})", file=sys.stderr)
-            continue
-        print(f"   {b['title']} | {b.get('display_artist')} | inizio {diff:+} dB | {'scelto' if ok else 'parte troppo piano'}")
-        if ok:
-            return {"id": b["audio_id"], "titolo": b["title"], "artista": b.get("display_artist", ""), "stile": stile}
+    strumentali = [b for b in buoni if "instrumental" in b["title"].lower()]
+    altri = [b for b in buoni if b not in strumentali]
+    # se nessuno strumentale parte forte si prende il migliore fra loro, purché l'inizio si senta; gli altri solo alla fine
+    for gruppo, minimo in ((strumentali[:12], -11), (altri[:8], -5)):
+        ascoltati = []
+        for b in gruppo:
+            try:
+                diff = parte_subito(b["download_url"])
+            except Exception as exc:
+                print(f"   {b['title']}: non ascoltabile ({exc})", file=sys.stderr)
+                continue
+            print(f"   {b['title']} | {b.get('display_artist')} | inizio {diff:+} dB")
+            ascoltati.append((diff, b))
+            if diff > -5:
+                break
+        if ascoltati:
+            diff, b = max(ascoltati, key=lambda t: t[0])
+            if diff > minimo:
+                return {"id": b["audio_id"], "titolo": b["title"], "artista": b.get("display_artist", ""), "stile": stile}
     return None
 
 
