@@ -139,9 +139,10 @@ def esamina(storia):
     except Exception as exc:
         return storia, [], f"pagina non leggibile ({exc})"
     trovati = indirizzi_video(testo, base)
-    buoni, scarti = [], Counter()
+    buoni, piccoli, scarti = [], [], Counter()
+    richiesta = storia["fonte"] == "Storia richiesta"
     fine = time.monotonic() + 90   # un sito che risponde a singhiozzo non deve fermare il giro
-    for u in trovati[:16]:
+    for u in trovati[:24 if richiesta else 16]:
         if time.monotonic() > fine:
             scarti["tempo scaduto"] += 1
             break
@@ -154,12 +155,15 @@ def esamina(storia):
             buoni.append({"url": u, "larghezza": w, "altezza": h, "durata": round(d, 1)})
         else:
             scarti[f"{w}x{h}, {d:.0f} s"] += 1
+            if richiesta and w >= 640 and h >= 360 and 3 <= d <= 900:
+                piccoli.append({"url": u, "larghezza": w, "altezza": h, "durata": round(d, 1)})
         # se i video sono brevi se ne prendono di più, così le scene non si ripetono
-        if storia["fonte"] == "Storia richiesta":   # qui conviene averli quasi tutti: è già deciso che si racconta questa
+        if richiesta:   # qui conviene averli quasi tutti: è già deciso che si racconta questa
             if len(buoni) == 10:
                 break
         elif len(buoni) == VIDEO_MASSIMI or (len(buoni) >= VIDEO_PER_STORIA and sum(v["durata"] for v in buoni) >= 60):
             break
+    buoni = buoni or piccoli[:10]   # per una storia chiesta a mano ci si accontenta di video piccoli, da usare in 16:9
     perche = "" if buoni or not scarti else " (" + "; ".join(f"{n} volte {k}" for k, n in scarti.most_common(3)) + ")"
     return storia, buoni, f"{len(trovati)} file video, {len(buoni)} adatti{perche}"
 

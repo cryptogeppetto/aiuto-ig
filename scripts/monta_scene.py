@@ -24,6 +24,9 @@ def problemi(post, video):
     if post.get("area", "4:3") not in AREE:
         p.append('area: deve essere "4:3", "16:9" o "5:4"')
     cartelli = post.get("reel") or []
+    usati = [video[s["video"]] for c in cartelli for s in c.get("scene") or [] if s.get("video") in video]
+    if post.get("area", "4:3") != "16:9" and any(v["altezza"] < 540 for v in usati):
+        p.append('area: alcuni video sono piccoli, con "16:9" si sgranano meno')
     if not 4 <= len(cartelli) <= 6:
         p.append(f"reel: servono da 4 a 6 cartelli, ce ne sono {len(cartelli)}")
     totale = 0.0
