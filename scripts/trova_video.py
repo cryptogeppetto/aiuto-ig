@@ -14,6 +14,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import urllib.parse
 import urllib.request
 from collections import Counter
@@ -139,7 +140,11 @@ def esamina(storia):
         return storia, [], f"pagina non leggibile ({exc})"
     trovati = indirizzi_video(testo, base)
     buoni, scarti = [], Counter()
+    fine = time.monotonic() + 90   # un sito che risponde a singhiozzo non deve fermare il giro
     for u in trovati[:16]:
+        if time.monotonic() > fine:
+            scarti["tempo scaduto"] += 1
+            break
         try:
             w, h, d = misura(u)
         except Exception as exc:
@@ -160,10 +165,16 @@ def esamina(storia):
 
 
 def scarica(url, dst):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90) as r:
-        dati = r.read(MAX_BYTE + 1)
-    if len(dati) > MAX_BYTE:
-        raise ValueError("troppo pesante")
+    fine, dati = time.monotonic() + 90, bytearray()
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+        if int(r.headers.get("Content-Length") or 0) > MAX_BYTE:
+            raise ValueError("troppo pesante")
+        while pezzo := r.read(200_000):
+            dati += pezzo
+            if len(dati) > MAX_BYTE:
+                raise ValueError("troppo pesante")
+            if time.monotonic() > fine:
+                raise ValueError("scaricamento troppo lento")
     dst.write_bytes(dati)
 
 
@@ -178,13 +189,16 @@ def provino(file, durata, dst):
               f"[b]select='gt(scene,0.3)',metadata=print:file=-[tagli]")
     r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(file), "-filter_complex", filtro,
                         "-map", "[griglia]", "-frames:v", "1", "-q:v", "4", "-update", "1", str(dst), "-map", "[tagli]", "-f", "null", "-"],
-                       check=True, capture_output=True, text=True, timeout=240)
+                       check=True, capture_output=True, text=True, timeout=120)
     return [round(float(t), 1) for t in re.findall(r"pts_time:([\d.]+)", r.stdout)][:60]
 
 
 def prepara(n, storia, video):
-    pronti = []
+    pronti, fine = [], time.monotonic() + 300
     for i, v in enumerate(video, start=1):
+        if time.monotonic() > fine:
+            print(f"   s{n}: tempo scaduto, restano {len(pronti)} video", file=sys.stderr)
+            break
         nome = f"s{n}v{i}"
         file = OUT / "fonti-video" / (nome + (Path(urllib.parse.urlparse(v["url"]).path).suffix or ".mp4"))
         try:

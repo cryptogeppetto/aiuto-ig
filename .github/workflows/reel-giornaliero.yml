@@ -37,6 +37,8 @@ concurrency:
 jobs:
   reel:
     runs-on: ubuntu-latest
+    env:
+      PYTHONUNBUFFERED: "1"
     timeout-minutes: 75   # a volte GitHub impiega 20 minuti solo per installare i programmi
     steps:
       - uses: actions/checkout@v4
