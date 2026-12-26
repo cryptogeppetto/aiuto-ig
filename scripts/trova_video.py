@@ -150,7 +150,10 @@ def esamina(storia):
         else:
             scarti[f"{w}x{h}, {d:.0f} s"] += 1
         # se i video sono brevi se ne prendono di più, così le scene non si ripetono
-        if len(buoni) == VIDEO_MASSIMI or (len(buoni) >= VIDEO_PER_STORIA and sum(v["durata"] for v in buoni) >= 60):
+        if storia["fonte"] == "Storia richiesta":   # qui conviene averli quasi tutti: è già deciso che si racconta questa
+            if len(buoni) == 10:
+                break
+        elif len(buoni) == VIDEO_MASSIMI or (len(buoni) >= VIDEO_PER_STORIA and sum(v["durata"] for v in buoni) >= 60):
             break
     perche = "" if buoni or not scarti else " (" + "; ".join(f"{n} volte {k}" for k, n in scarti.most_common(3)) + ")"
     return storia, buoni, f"{len(trovati)} file video, {len(buoni)} adatti{perche}"

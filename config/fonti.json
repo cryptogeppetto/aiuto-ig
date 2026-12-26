@@ -143,6 +143,11 @@
         "link": "ai\\.meta\\.com/blog/.+"
       }, {"nome": "Meta Research", "url": "https://research.meta.ai/", "link": "research\\.meta\\.ai/blog/.+"},
       {
+        "nome": "Meta Newsroom",
+        "url": "https://about.fb.com/news/",
+        "link": "about\\.fb\\.com/news/20\\d\\d/\\d\\d/.+"
+      },
+      {
         "nome": "Mistral",
         "url": "https://mistral.ai/news",
         "link": "mistral\\.ai/news/.+"
