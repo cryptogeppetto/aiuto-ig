@@ -185,5 +185,21 @@
       "stile": "elettrica"
     },
     "emoji": false
+  },
+  {
+    "data": "2026-12-26",
+    "titolo": "Con Muse Video scendi da *uno scivolo impossibile*",
+    "fonte_url": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl",
+    "ig_media_id": "18055640576821579",
+    "elementi": 1,
+    "fascia": "sera",
+    "musica": "giocosa",
+    "brano": {
+      "id": "2351293848433768",
+      "titolo": "Quirky Bossa (Instrumental)",
+      "artista": "Scott Dugdale",
+      "stile": "giocosa"
+    },
+    "emoji": false
   }
 ]
