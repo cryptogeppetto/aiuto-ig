@@ -1,0 +1,139 @@
+{
+  "pubblica": true,
+  "formato": "reel",
+  "titolo": "Con Muse Video 2 sei schizzi diventano *un corto animato*",
+  "tema": "video",
+  "umore": "sorpreso",
+  "area": "16:9",
+  "musica": "curiosa",
+  "copertina_secondi": 0.8,
+  "reel": [
+    {
+      "testo": "Con Muse Video 2 sei schizzi diventano *un corto animato*",
+      "commento": "Il gatto non si è sporcato le zampe.",
+      "umore": "sorpreso",
+      "scene": [
+        {
+          "video": "s1v3",
+          "inizio": 1.6,
+          "durata": 1.8
+        },
+        {
+          "video": "s1v3",
+          "inizio": 13.1,
+          "durata": 2.3
+        }
+      ],
+      "secondi": 4.1
+    },
+    {
+      "testo": "Sembra plastilina, ma *l'ha animato l'IA di Meta*",
+      "commento": "Piano, che il gatto dorme.",
+      "umore": "contento",
+      "scene": [
+        {
+          "video": "s1v3",
+          "inizio": 4.1,
+          "durata": 2.3
+        },
+        {
+          "video": "s1v3",
+          "inizio": 6.7,
+          "durata": 2.8
+        }
+      ],
+      "secondi": 5.1
+    },
+    {
+      "testo": "La richiesta: sembrare animato *a mano, scatto dopo scatto*",
+      "commento": "Colpo al formaggio riuscito.",
+      "umore": "contento",
+      "scene": [
+        {
+          "video": "s1v3",
+          "inizio": 10.0,
+          "durata": 2.7
+        },
+        {
+          "video": "s1v3",
+          "inizio": 15.7,
+          "durata": 2.2
+        }
+      ],
+      "secondi": 4.9
+    },
+    {
+      "testo": "Sa anche *continuare un video* dall'ultimo fotogramma",
+      "commento": "Io soffro già sulla sedia.",
+      "umore": "sorpreso",
+      "scene": [
+        {
+          "video": "s1v2",
+          "inizio": 1.0,
+          "durata": 2.5
+        },
+        {
+          "video": "s1v2",
+          "inizio": 16.4,
+          "durata": 3.0
+        }
+      ],
+      "secondi": 5.5
+    },
+    {
+      "testo": "E tra due immagini *inventa mesi* di lavori nell'orto",
+      "commento": "Zappare così è un attimo.",
+      "umore": "contento",
+      "scene": [
+        {
+          "video": "s1v4",
+          "inizio": 3.6,
+          "durata": 3.0
+        },
+        {
+          "video": "s1v4",
+          "inizio": 9.0,
+          "durata": 3.0
+        }
+      ],
+      "secondi": 6.0
+    },
+    {
+      "testo": "Si prova *nell'app Muse* o su muse.ai",
+      "commento": "Prima però fai uno schizzo.",
+      "umore": "neutro",
+      "scene": [
+        {
+          "video": "s1v4",
+          "inizio": 12.1,
+          "durata": 2.7
+        },
+        {
+          "video": "s1v3",
+          "inizio": 18.2,
+          "durata": 1.7
+        }
+      ],
+      "secondi": 4.4
+    }
+  ],
+  "didascalia": "Un gatto che dorme, due topi e un pezzo di formaggio: sembra plastilina animata a mano, è un video fatto con l'IA.\n\nIeri vi abbiamo mostrato Muse Video di Meta com'era a luglio. Questa è la versione nuova, Muse Video 2, uscita il 16 dicembre: qui è partita da uno storyboard a matita. Lo stesso strumento allunga un video o inventa quello che succede tra due immagini. A chi fa storyboard può servire per far vedere un'idea in movimento.\n\nGli esempi li ha scelti Meta, che lo vende. Si usa nell'app Muse; per sviluppatori costa 0,08 dollari al secondo di video, caricato o creato. Tu quale schizzo animeresti?\n\nFonte e video: Meta.\nDa provare: muse.ai",
+  "hashtag": [
+    "#intelligenzaartificiale",
+    "#ia",
+    "#animazione",
+    "#storyboard"
+  ],
+  "fonte_nome": "Meta",
+  "fonte_url": "https://research.meta.ai/blog/muse-video2-and-image2",
+  "verifica": "Pagina ufficiale Meta Research (16 dicembre 2026): esempi Storyboard to Claymation, Extend a Video, First and Last Frame, accesso da muse.ai e prezzo via API.",
+  "video_esterno": {
+    "credito": "Video: Meta"
+  },
+  "brano": {
+    "id": "523966117385305",
+    "titolo": "Big Leagues (Instrumental)",
+    "artista": "Mike Floss",
+    "stile": "curiosa"
+  }
+}
