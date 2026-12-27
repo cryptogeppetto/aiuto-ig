@@ -217,5 +217,21 @@
       "stile": "curiosa"
     },
     "emoji": false
+  },
+  {
+    "data": "2026-12-27",
+    "titolo": "FLUX 3 Video fa *schiantare una casa* contro un muro",
+    "fonte_url": "https://bfl.ai/blog/flux-3-video",
+    "ig_media_id": "18095089532416154",
+    "elementi": 1,
+    "fascia": "sera",
+    "musica": "elettrica",
+    "brano": {
+      "id": "753342380593795",
+      "titolo": "Shine (Instrumental)",
+      "artista": "Tony Dark Eyes",
+      "stile": "elettrica"
+    },
+    "emoji": false
   }
 ]
