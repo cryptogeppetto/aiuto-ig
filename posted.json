@@ -201,5 +201,21 @@
       "stile": "giocosa"
     },
     "emoji": false
+  },
+  {
+    "data": "2026-12-27",
+    "titolo": "Con Muse Video 2 sei schizzi diventano *un corto animato*",
+    "fonte_url": "https://research.meta.ai/blog/muse-video2-and-image2",
+    "ig_media_id": "17950054170388814",
+    "elementi": 1,
+    "fascia": "mattina",
+    "musica": "curiosa",
+    "brano": {
+      "id": "523966117385305",
+      "titolo": "Big Leagues (Instrumental)",
+      "artista": "Mike Floss",
+      "stile": "curiosa"
+    },
+    "emoji": false
   }
 ]
