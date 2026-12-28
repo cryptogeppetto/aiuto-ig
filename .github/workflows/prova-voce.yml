@@ -1,0 +1,25 @@
+name: Prova voce
+# Genera la voce italiana gratuita (Kokoro) direttamente su GitHub. Non pubblica nulla.
+on:
+  push:
+    branches: ["claude/project-thread-107wgb"]
+    paths: ["prove-voce/testi.json", "prove-voce/genera.py", ".github/workflows/prova-voce.yml"]
+permissions:
+  contents: write
+jobs:
+  voce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -yq espeak-ng
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "kokoro>=0.9.4" soundfile
+          python prove-voce/genera.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prove-voce/out && git commit -m "Prova voce: audio generati" && git push
