@@ -233,5 +233,21 @@
       "stile": "elettrica"
     },
     "emoji": false
+  },
+  {
+    "data": "2026-12-28",
+    "titolo": "PixRenderer trasforma *sagome grigie* in un film",
+    "fonte_url": "https://enderfga.cn/PixRenderer/",
+    "ig_media_id": "18019764422998584",
+    "elementi": 1,
+    "fascia": "mattina",
+    "musica": "giocosa",
+    "brano": {
+      "id": "5996085227156818",
+      "titolo": "In A Pickle (Instrumental)",
+      "artista": "Neko Fuzz",
+      "stile": "giocosa"
+    },
+    "emoji": false
   }
 ]
