@@ -4,9 +4,11 @@ name: Reel giornaliero
 # Di norma il giro viene lanciato all'ora giusta da un'attività programmata di Claude; gli orari qui sotto sono
 # la riserva, perché su GitHub partono spesso con ore di ritardo. Se il Reel di quella fascia è già uscito, il giro si ferma.
 on:
-  schedule:
-    - cron: "40 8 * * *"
-    - cron: "40 18 * * *"
+  # Orari di riserva spenti il 28/12/2026: Matteo ha scelto il tema «Curiosità dal mondo» e i Reel sull'IA non escono più.
+  # Si riaccendono quando questo giro prepara le storie nuove.
+  # schedule:
+  #   - cron: "40 8 * * *"
+  #   - cron: "40 18 * * *"
   workflow_dispatch:
     inputs:
       fascia:
