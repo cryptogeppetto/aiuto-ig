@@ -1,0 +1,58 @@
+{
+ "pubblica": true,
+ "formato": "reel",
+ "etichetta_ia": true,
+ "titolo": "Nel deserto *questi sassi* si spostano da soli",
+ "tema": "curiosita",
+ "umore": "sorpreso",
+ "musica": "sognante",
+ "copertina_secondi": 4.6,
+ "reel": [
+  {
+   "testo": "Nel deserto *questi sassi* si spostano da soli",
+   "commento": "E io che faccio fatica ad alzarmi.",
+   "umore": "sorpreso",
+   "secondi": 5.0
+  },
+  {
+   "testo": "Pesano anche 300 chili e *lasciano la scia*",
+   "commento": "Almeno sanno da dove vengono.",
+   "umore": "pensieroso",
+   "secondi": 5.36
+  },
+  {
+   "testo": "Per decenni *nessuno li ha visti* muoversi",
+   "commento": "Timidi.",
+   "umore": "scettico",
+   "secondi": 7.68
+  },
+  {
+   "testo": "D'inverno l'acqua gela: *pochi millimetri*",
+   "commento": "Io qui metterei i calzini.",
+   "umore": "in_panico",
+   "secondi": 5.96
+  },
+  {
+   "testo": "Il ghiaccio si rompe e *il vento li spinge*",
+   "commento": "Pattinaggio, ma senza pattini.",
+   "umore": "contento",
+   "secondi": 5.9
+  },
+  {
+   "testo": "Così piano che *da lontano non te ne accorgi*",
+   "commento": "Come me dopo pranzo.",
+   "umore": "sollevato",
+   "secondi": 6.0
+  }
+ ],
+ "didascalia": "Un sasso da trecento chili, una scia lunghissima nel fango secco e nessuno intorno.\n\nSuccede a Racetrack Playa, nella Valle della Morte, in California. Per decenni si sono viste solo le scie. Poi un gruppo guidato da Richard Norris, della Scripps Institution of Oceanography, ha osservato i sassi in movimento nel dicembre 2013: d'inverno si forma una lastra di ghiaccio sottile, il sole la rompe e un vento leggero spinge i pezzi contro i sassi.\n\nSecondo te, prima di saperlo, qual era la spiegazione più strana?\n\nL'animazione è nostra.\nPer approfondire: today.ucsd.edu, «Mystery solved: sailing stones of Death Valley»",
+ "hashtag": [
+  "#curiosità",
+  "#scienza",
+  "#deserto",
+  "#natura",
+  "#losapeviche"
+ ],
+ "fonte_nome": "animazione di AIuto",
+ "fonte_url": "https://today.ucsd.edu/story/mystery_solved_sailing_stones_of_death_valley_seen_in_action_for_the_first"
+}
