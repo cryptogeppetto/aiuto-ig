@@ -1,0 +1,267 @@
+[
+  {
+    "fonte": "Krea",
+    "titolo": "research Krea 3 Technical Report Erwann Millon · Nov 3, 2026",
+    "link": "https://www.krea.ai/blog/krea-3-technical-report",
+    "data": null,
+    "sommario": "",
+    "video": [
+      {
+        "id": "s1v1",
+        "file": "out/fonti-video/s1v1.mp4",
+        "provino": "out/provini/s1v1.jpg",
+        "url": "https://s.krea.ai/denoising-trajectory.mp4",
+        "larghezza": 1616,
+        "altezza": 2794,
+        "durata": 24.4,
+        "tagli": [
+          0.5
+        ]
+      }
+    ]
+  },
+  {
+    "fonte": "Krea",
+    "titolo": "case studies A runway show without a runway Sara Jaime · Jul 22, 2026",
+    "link": "https://www.krea.ai/blog/runway-show-without-a-runway",
+    "data": null,
+    "sommario": "",
+    "video": [
+      {
+        "id": "s2v1",
+        "file": "out/fonti-video/s2v1.mp4",
+        "provino": "out/provini/s2v1.jpg",
+        "url": "https://s.krea.ai/runway-ss/Snippets_16-9.mp4",
+        "larghezza": 1920,
+        "altezza": 1080,
+        "durata": 10.9,
+        "tagli": [
+          1.8,
+          2.0,
+          2.0,
+          2.1,
+          2.5,
+          2.5,
+          2.6,
+          2.8,
+          2.9,
+          2.9,
+          3.0,
+          3.0,
+          4.7,
+          7.3,
+          9.7
+        ]
+      }
+    ]
+  },
+  {
+    "fonte": "Meta AI",
+    "titolo": "brain2qwerty-brain-ai-human-communication",
+    "link": "https://ai.meta.com/blog/brain2qwerty-brain-ai-human-communication",
+    "data": null,
+    "sommario": "",
+    "video": [
+      {
+        "id": "s3v1",
+        "file": "out/fonti-video/s3v1.mp4",
+        "provino": "out/provini/s3v1.jpg",
+        "url": "https://video-iad6-1.xx.fbcdn.net/o1/v/t2/f2/m69/AQMFBDob3P46pJNLYmzETyt0b-vf34GSI9Xgb121nGNATas5I58coH9_U6DszbgZ0A9xQhbyictKBBByrbzGWudV.mp4?strext=1&_nc_cat=107&_nc_sid=8bf8fe&_nc_ht=video-iad6-1.xx.fbcdn.net&_nc_ohc=Pg83OKzs4KoQ7kNvwGYP_fz&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5GQUNFQk9PSy4uQzMuMTI4MC5hc2ljX2hxMl9oZF9wcm9ncmVzc2l2ZSIsInhwdl9hc3NldF9pZCI6MTU3MzU2NjIxMDk2NzMzMywiYXNzZXRfYWdlX2RheXMiOjE4NCwidmlfdXNlY2FzZV9pZCI6MTA2MjYsImR1cmF0aW9uX3MiOjEwLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=mErwb2Di7drzjW0nI4loLw&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQI1CiwcFQYAAAA&_nc_enc=VKYM51fuY405noBFNcPvj8bzjkdCF1lLXFdV10B9UDz-smoDQUjYJloRMrMHQBJWOtFj1q1wF6PgAe5cP-HM6YBVNb7kpNGtEa1cAofz9bcwkmB5w1FgKBG5Etw&oh=00_AQbzDi6KzyDsAuXp1Vnpzhy84Wl7DZoMwoEcz0_CV7PvPA&oe=6B37E503&bitrate=3977235&tag=asic_hq2_hd_progressive",
+        "larghezza": 1280,
+        "altezza": 720,
+        "durata": 10.1,
+        "tagli": []
+      }
+    ]
+  },
+  {
+    "fonte": "Meta AI",
+    "titolo": "Learn More",
+    "link": "https://ai.meta.com/blog/introducing-muse-spark-msl",
+    "data": null,
+    "sommario": "",
+    "video": [
+      {
+        "id": "s4v1",
+        "file": "out/fonti-video/s4v1.mp4",
+        "provino": "out/provini/s4v1.jpg",
+        "url": "https://video-iad6-1.xx.fbcdn.net/o1/v/t2/f2/m412/AQPfqYV7KGWoOcl11IYPb46tc5GkwB4-LthqCgm9FFpLdoDETGS4S1OKi5gQqVGtYcZ3rJNnwoKAXD17Ubk9-3BUgtxP9P65QP9dx2hVS4hPKw.mp4?_nc_cat=103&_nc_sid=5e9851&_nc_ht=video-iad6-1.xx.fbcdn.net&_nc_ohc=wGvcHdMi8LsQ7kNvwG4pKQI&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5GQUNFQk9PSy4uQzMuMTA4MC5kYXNoX2gyNjQtYmFzaWMtZ2VuMl8xMDgwcCIsInhwdl9hc3NldF9pZCI6MTU0NTg3ODAzMDQ2NzQ2MiwiYXNzZXRfYWdlX2RheXMiOjI1NiwidmlfdXNlY2FzZV9pZCI6MTA2MjYsImR1cmF0aW9uX3MiOjksInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=7791137526a40d81&_nc_vs=HBkcFQIYRWZiX3Blcm1hbmVudC80NjQ5REU3MjEzNzU5NTY0MkMzRkVDRTUxMDVBOTM5OF9tdF8wX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACaMhvrt-P2-BRUCKAJDMywXQCIAAAAAAAAYGmRhc2hfaDI2NC1iYXNpYy1nZW4yXzEwODBwEQB1AmWEpgEA&_nc_gid=pg8Lf9AfILRAaftAr10gCw&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VG3w91o1Nb18UKCZ6GbwiU4YfOeX_LSzfgGLVtOp2v5ERunwkMH5FhyTdRN3TiiQ-vTMuPRP8O2A_TIfMWUqkauqLHU2jThVclt1TxG-OWKr3CnzqTd7lacdLhE&oh=00_AQb1-Fyjglk7Jxtkdtg4JiEBW6xPS_9jb-OyBCEuhdfclg&oe=6B37D4A5&bitrate=0&tag=dash_h264-basic-gen2_1080p",
+        "larghezza": 1080,
+        "altezza": 1080,
+        "durata": 9.0,
+        "tagli": []
+      },
+      {
+        "id": "s4v2",
+        "file": "out/fonti-video/s4v2.mp4",
+        "provino": "out/provini/s4v2.jpg",
+        "url": "https://video-iad3-2.xx.fbcdn.net/o1/v/t2/f2/m412/AQNzeTIYAKj3KkJw8z23gFL5_GlzpYWAjfVHXQOL4mGv7ZCmFspzA5hFMqQiOVjoh9XYLK-Z8AM8zOys_N97eJoY2O5pW9fCav18FwI3907odg.mp4?_nc_cat=109&_nc_sid=5e9851&_nc_ht=video-iad3-2.xx.fbcdn.net&_nc_ohc=W5Gv0Ojr0NUQ7kNvwEiEB8D&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5GQUNFQk9PSy4uQzMuMTA4MC5kYXNoX2gyNjQtYmFzaWMtZ2VuMl8xMDgwcCIsInhwdl9hc3NldF9pZCI6OTgxODEyNTU0MTkxNjg1LCJhc3NldF9hZ2VfZGF5cyI6MjU2LCJ2aV91c2VjYXNlX2lkIjoxMDYyNiwiZHVyYXRpb25fcyI6NywidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=eb8754df260d04c1&_nc_vs=HBkcFQIYRWZiX3Blcm1hbmVudC83RTQ5QTg1QzgwMUY5MjI5OEVGRUEyNzc2QzU3Nzg5MV9tdF8wX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACaKzbrIgb2-AxUCKAJDMywXQB6IMSbpeNUYGmRhc2hfaDI2NC1iYXNpYy1nZW4yXzEwODBwEQB1AmWEpgEA&_nc_gid=pg8Lf9AfILRAaftAr10gCw&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VBOWSBItcdfCI-oaEHEj_7XjZ3vHrAz6OSEzksOCYlYCUppKA0iIwv4pBVBuSY1QPCF9to0-I0R497ccHkMqf7Jn9F2a5AxSz-pBHsUfyTkYiAyeh5OP_h3vZxs&oh=00_AQY2Azen8kQEdrzi7xr2-aq4zEiGo6KbDjOTP3dWE04E3Q&oe=6B37C68F&bitrate=0&tag=dash_h264-basic-gen2_1080p",
+        "larghezza": 1080,
+        "altezza": 1080,
+        "durata": 7.6,
+        "tagli": []
+      }
+    ]
+  },
+  {
+    "fonte": "Ricerca su Hugging Face",
+    "titolo": "Omni-Agent: Harnessing Agents for Any Modality",
+    "link": "https://omni-verses.github.io/Omni-Agent",
+    "data": "2026-12-21T00:00:00.000Z",
+    "sommario": "The data that people and instruments produce extend far beyond text, images, audio and video: medical volumes, physiological and seismic signals, radar, 3D scans, and their combinations. Native omni-modal models ingest only 15 of the 126 modalities in the atlas we compile, and coding agents open almost any file yet often misread its content. We present Omni-Agent, an open-source agent harness that lets any LLM perceive, understand and reason over arbitrary modalities without training. It builds on one observation: modalities form an open set, whereas the data forms that carry them are closed. ",
+    "video": [
+      {
+        "id": "s6v1",
+        "file": "out/fonti-video/s6v1.mp4",
+        "provino": "out/provini/s6v1.jpg",
+        "url": "https://omni-verses.github.io/Omni-Agent/assets/film/preview.mp4",
+        "larghezza": 1920,
+        "altezza": 1080,
+        "durata": 26.0,
+        "tagli": []
+      },
+      {
+        "id": "s6v2",
+        "file": "out/fonti-video/s6v2.mp4",
+        "provino": "out/provini/s6v2.jpg",
+        "url": "https://omni-verses.github.io/Omni-Agent/assets/film/omni-agent.mp4",
+        "larghezza": 1920,
+        "altezza": 1080,
+        "durata": 216.0,
+        "tagli": [
+          24.0,
+          104.0,
+          104.3,
+          160.0,
+          164.0,
+          172.0,
+          177.0,
+          202.0
+        ]
+      }
+    ]
+  },
+  {
+    "fonte": "Ricerca su Hugging Face",
+    "titolo": "EmbodiGrade: Benchmarking Embodied Generalization from Lab Skills to Real-World Works",
+    "link": "https://meituan-longcat.github.io/EmbodiGrade/",
+    "data": "2026-12-21T00:00:00.000Z",
+    "sommario": "Scalable pretraining and self-improvement of foundation models are promising approaches to embodied generalization, but current benchmarks rely on abundant task-specific fine-tuning that may mask or even harm generalization. In this work, we decompose embodied generalization into 10 controlled dimensions and introduce EmbodiGrade with three evaluation tracks for few-shot, zero-shot, and in-context learning (ICL). EmbodiGrade includes 568 laboratory tasks (EmbodiGrade-Lab) and 50 real-world work tasks (EmbodiGrade-Real), 95 of them demonstrated, spanning 45 actions over 416 objects, derived fro",
+    "video": [
+      {
+        "id": "s7v1",
+        "file": "out/fonti-video/s7v1.mp4",
+        "provino": "out/provini/s7v1.jpg",
+        "url": "https://pub-f668514292e448cd991d8b223aa87d26.r2.dev/assets/launch.mp4?v=ae24fe65",
+        "larghezza": 1920,
+        "altezza": 1080,
+        "durata": 120.0,
+        "tagli": [
+          77.5,
+          113.5
+        ]
+      },
+      {
+        "id": "s7v2",
+        "file": "out/fonti-video/s7v2.mp4",
+        "provino": "out/provini/s7v2.jpg",
+        "url": "https://pub-f668514292e448cd991d8b223aa87d26.r2.dev/assets/launch-hevc.mp4?v=12b8da23",
+        "larghezza": 1920,
+        "altezza": 1080,
+        "durata": 120.0,
+        "tagli": [
+          77.5,
+          113.5
+        ]
+      },
+      {
+        "id": "s7v3",
+        "file": "out/fonti-video/s7v3.mp4",
+        "provino": "out/provini/s7v3.jpg",
+        "url": "https://pub-f668514292e448cd991d8b223aa87d26.r2.dev/assets/worklife50/28-tour.mp4",
+        "larghezza": 960,
+        "altezza": 540,
+        "durata": 10.0,
+        "tagli": []
+      }
+    ]
+  },
+  {
+    "fonte": "Ricerca su Hugging Face",
+    "titolo": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
+    "link": "https://enderfga.cn/PixRenderer/",
+    "data": "2026-12-24T00:00:00.000Z",
+    "sommario": "PixRenderer is a VAE-free streaming generative renderer that uses structure conditioning and direct feature-to-pixel decoding to achieve faster, lower-memory, controllable photorealistic rendering without sacrificing quality.",
+    "video": [
+      {
+        "id": "s8v1",
+        "file": "out/fonti-video/s8v1.mp4",
+        "provino": "out/provini/s8v1.jpg",
+        "url": "https://enderfga.cn/PixRenderer/media/film/pixrenderer.mp4",
+        "larghezza": 1920,
+        "altezza": 1080,
+        "durata": 53.5,
+        "tagli": [
+          9.5,
+          13.5,
+          15.5,
+          17.5,
+          19.5,
+          21.5,
+          22.8,
+          27.5,
+          29.5,
+          33.5
+        ]
+      },
+      {
+        "id": "s8v2",
+        "file": "out/fonti-video/s8v2.mp4",
+        "provino": "out/provini/s8v2.jpg",
+        "url": "https://enderfga.cn/PixRenderer/media/stage/greybox.mp4",
+        "larghezza": 2240,
+        "altezza": 1232,
+        "durata": 8.3,
+        "tagli": []
+      }
+    ]
+  },
+  {
+    "fonte": "Ricerca su Hugging Face",
+    "titolo": "Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation",
+    "link": "https://ant-research.github.io/Touch-AoE/",
+    "data": "2026-12-22T00:00:00.000Z",
+    "sommario": "FeelFormer jointly predicts hand pose, surface interaction, contact, and tactile response from egocentric RGB video, improving accuracy and generalizing to novel objects.",
+    "video": [
+      {
+        "id": "s9v1",
+        "file": "out/fonti-video/s9v1.mp4",
+        "provino": "out/provini/s9v1.jpg",
+        "url": "https://ant-research.github.io/Touch-AoE/assets/teaser/hero-b7b54133.mp4",
+        "larghezza": 1920,
+        "altezza": 768,
+        "durata": 150.0,
+        "tagli": []
+      }
+    ]
+  },
+  {
+    "fonte": "Ricerca su Hugging Face",
+    "titolo": "ZPressor++: Adaptive Bottleneck-Aware Compression for Scalable Feed-Forward NVS",
+    "link": "https://lhmd.top/zpressorpp/",
+    "data": "2026-12-23T00:00:00.000Z",
+    "sommario": "Feed-forward novel view synthesis (NVS) generally follows two paradigms: explicit 3D Gaussian Splatting (3DGS) and latent NVS transformers. Although effective under sparse inputs, both degrade sharply as view density grows. Pixel-aligned 3DGS predicts redundant per-pixel primitives that amplify minor cross-view depth errors into double surfaces, floaters, and out-of-memory failures, whereas dense self-attention in latent NVS suffers quadratic slowdown and attention dilution. Existing compression strategies either rely on fixed anchor budgets and clean camera poses or rebuild target-aware merge",
+    "video": [
+      {
+        "id": "s10v1",
+        "file": "out/fonti-video/s10v1.mp4",
+        "provino": "out/provini/s10v1.jpg",
+        "url": "https://lhmd.top/zpressorpp/assets/videos/zpressorpp_overview.mp4",
+        "larghezza": 1920,
+        "altezza": 1080,
+        "durata": 48.4,
+        "tagli": []
+      }
+    ]
+  }
+]

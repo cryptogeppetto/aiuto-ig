@@ -1,0 +1,116 @@
+{
+  "pubblica": true,
+  "formato": "reel",
+  "titolo": "PixRenderer trasforma *sagome grigie* in un film",
+  "tema": "video",
+  "umore": "sorpreso",
+  "area": "16:9",
+  "musica": "giocosa",
+  "copertina_secondi": 2.6,
+  "reel": [
+    {
+      "testo": "PixRenderer trasforma *sagome grigie* in un film",
+      "commento": "Il furgone ha trovato il colore.",
+      "umore": "sorpreso",
+      "scene": [
+        {
+          "video": "s8v1",
+          "inizio": 3.2,
+          "durata": 2.9
+        },
+        {
+          "video": "s8v1",
+          "inizio": 42.05,
+          "durata": 1.25
+        }
+      ],
+      "secondi": 4.167
+    },
+    {
+      "testo": "Si parte da una *bozza 3D senza colori*",
+      "commento": "Sembra un modellino di gesso.",
+      "umore": "pensieroso",
+      "scene": [
+        {
+          "video": "s8v1",
+          "inizio": 0.3,
+          "durata": 2.9
+        },
+        {
+          "video": "s8v2",
+          "inizio": 0.0,
+          "durata": 1.2
+        }
+      ],
+      "secondi": 4.1
+    },
+    {
+      "testo": "Dalla stessa bozza nascono *atmosfere diverse*",
+      "commento": "Io prenoto quella al tramonto.",
+      "umore": "contento",
+      "scene": [
+        {
+          "video": "s8v2",
+          "inizio": 1.2,
+          "durata": 4.0
+        }
+      ],
+      "secondi": 4.0
+    },
+    {
+      "testo": "Un omino a blocchi diventa *orso o pinguino*",
+      "commento": "Stessa camminata, altro fisico.",
+      "umore": "sorpreso",
+      "scene": [
+        {
+          "video": "s8v1",
+          "inizio": 30.8,
+          "durata": 2.6
+        },
+        {
+          "video": "s8v1",
+          "inizio": 43.6,
+          "durata": 1.4
+        }
+      ],
+      "secondi": 4.0
+    },
+    {
+      "testo": "Si scarica gratis, ma serve *un PC molto potente*",
+      "commento": "Il mio portatile si è già nascosto.",
+      "umore": "scettico",
+      "scene": [
+        {
+          "video": "s8v2",
+          "inizio": 5.2,
+          "durata": 3.0
+        },
+        {
+          "video": "s8v1",
+          "inizio": 45.0,
+          "durata": 1.0
+        }
+      ],
+      "secondi": 4.0
+    }
+  ],
+  "didascalia": "Un furgoncino grigio su una strada grigia si riempie di mare, palme e colori.\n\nPixRenderer è una ricerca appena pubblicata da un gruppo con la National University of Singapore: parte da una bozza in movimento (blocchi, disegni a linee, sagome) e ci costruisce sopra il video, guidata da testo o immagine. Potrebbe servire a provare stili per animazioni e giochi.\n\nI risultati li mostrano gli autori. È gratis, ma va installato e vuole una scheda video di fascia alta.\n\nQuale bozza gli daresti?\n\nFonte e video: PixRenderer (NUS e altri).\nDa provare: github.com/Enderfga/PixRenderer",
+  "hashtag": [
+    "#intelligenzaartificiale",
+    "#ia",
+    "#animazione3d",
+    "#videoia"
+  ],
+  "fonte_nome": "PixRenderer (NUS e altri)",
+  "fonte_url": "https://enderfga.cn/PixRenderer/",
+  "verifica": "Pagina ufficiale del progetto, arXiv 2612.41443 (inviato il 24/12/2026) e repository GitHub: codice e pesi pubblicati con licenza Apache 2.0, richiesta GPU con 24 GB.",
+  "video_esterno": {
+    "credito": "Video: PixRenderer (NUS e altri)"
+  },
+  "brano": {
+    "id": "5996085227156818",
+    "titolo": "In A Pickle (Instrumental)",
+    "artista": "Neko Fuzz",
+    "stile": "giocosa"
+  }
+}

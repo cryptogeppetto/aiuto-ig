@@ -1,0 +1,38 @@
+{
+  "pubblica": true,
+  "titolo": "Il nuovo modello *capisce audio e video* in diretta",
+  "corpo": "Capisce immagini, suoni e voci insieme e lavora da solo per ore.",
+  "didascalia": "Esempio di prima riga con la notizia.\n\nEsempio di riga su cosa cambia per chi lavora con questi strumenti.\n\nFonte: Nome della fonte",
+  "hashtag": [
+    "#intelligenzaartificiale",
+    "#ia",
+    "#design"
+  ],
+  "fonte_nome": "OpenAI",
+  "fonte_url": "https://example.com/notizia",
+  "verifica": "prova",
+  "umore": "scettico",
+  "commento": "Lo vedo quando lo vedo.",
+  "tema": "modello",
+  "immagine_query": "robot hand keyboard",
+  "formato": "carosello",
+  "slide": [
+    {
+      "titolo": "Cosa *cambia* davvero",
+      "testo": "Il modello legge immagini, suoni e voci nello stesso momento, senza passare da una trascrizione.",
+      "umore": "pensieroso",
+      "commento": "Non è poco."
+    },
+    {
+      "titolo": "Può lavorare *da solo* per ore",
+      "testo": "Segue un compito lungo senza che qualcuno lo guidi passo passo. Per ora lo dice solo l'azienda.",
+      "umore": "scettico",
+      "commento": "Aspetto i test."
+    },
+    {
+      "titolo": "Quando si *può provare*",
+      "testo": "Disponibile da subito per i clienti a pagamento. Per tutti gli altri non c'è ancora una data.",
+      "umore": "neutro"
+    }
+  ]
+}
