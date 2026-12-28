@@ -1,4 +1,4 @@
-"""Scarica il video mp4 più grande da ogni pagina di scarica.json e lo salva a 1080 px di altezza in riprese/."""
+"""Scarica il video mp4 più grande da ogni pagina (o il file mp4 indicato) di scarica.json e lo salva a 1080 px di altezza in riprese/."""
 import json
 import re
 import subprocess
@@ -12,7 +12,7 @@ DEST.mkdir(exist_ok=True)
 
 
 def apri(url, metodo="GET"):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}, method=metodo)
+    req = urllib.request.Request(url.replace(" ", "%20"), headers={"User-Agent": "Mozilla/5.0"}, method=metodo)
     return urllib.request.urlopen(req, timeout=60)
 
 
@@ -21,8 +21,11 @@ for nome, pagina in json.loads((QUI / "scarica.json").read_text(encoding="utf-8"
     if (DEST / f"{nome}.mp4").exists():
         continue
     try:
-        with apri(pagina) as r:
-            html, base = r.read().decode("utf-8", "replace"), r.url
+        if pagina.lower().endswith(".mp4"):
+            html, base = f'"{pagina}"', pagina
+        else:
+            with apri(pagina) as r:
+                html, base = r.read().decode("utf-8", "replace"), r.url
         pesi = {}
         for f in {urllib.parse.urljoin(base, x) for x in re.findall(r"""["']([^"']+\.(?:mp4|mov))["']""", html, re.I)}:
             try:
