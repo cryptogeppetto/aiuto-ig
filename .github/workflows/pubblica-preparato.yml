@@ -1,6 +1,7 @@
 name: Pubblica un post approvato
 
-# Pubblica su Instagram un post già pronto e approvato da Matteo, preso dal ramo "preparati" (cartella = data).
+# Pubblica su Instagram un post già pronto e approvato da Matteo, preso dalla cartella pronti/ del ramo
+# da cui parte il workflow oppure, se lì non c'è, dal ramo "preparati".
 # Non rifà niente: usa esattamente i file che Matteo ha visto.
 on:
   workflow_dispatch:
@@ -38,10 +39,14 @@ jobs:
         env:
           CARTELLA: ${{ inputs.cartella }}
         run: |
-          git fetch -q origin preparati
           mkdir -p out
-          git archive origin/preparati "$CARTELLA" | tar -x -C /tmp
-          cp /tmp/"$CARTELLA"/* out/
+          if [ -d "pronti/$CARTELLA" ]; then
+            cp "pronti/$CARTELLA"/* out/
+          else
+            git fetch -q origin preparati
+            git archive origin/preparati "$CARTELLA" | tar -x -C /tmp
+            cp /tmp/"$CARTELLA"/* out/
+          fi
           ls -la out
       - name: Pubblicazione
         env:
@@ -62,4 +67,4 @@ jobs:
           MEDIA_BASE_URL="https://raw.githubusercontent.com/${{ github.repository }}/media/$CARTELLA" python scripts/publish.py
           git config user.name "bot"
           git config user.email "bot@users.noreply.github.com"
-          git add posted.json && git commit -m "Registro: pubblicato $CARTELLA" && (git pull -q --rebase origin main; git push) || true
+          git add posted.json && git commit -m "Registro: pubblicato $CARTELLA" && (git pull -q --rebase origin "$GITHUB_REF_NAME"; git push) || true

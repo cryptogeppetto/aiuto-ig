@@ -82,6 +82,7 @@ def main():
         # Reel: un solo video verticale, condiviso anche nella griglia del profilo
         m = media[0]
         dati = {"media_type": "REELS", "caption": didascalia, "share_to_feed": "true", "access_token": token,
+                **({"is_ai_generated": "true"} if post.get("etichetta_ia") else {}),
                 **({"cover_url": f"{base}/{m['copertina']}"} if m.get("copertina") else {"thumb_offset": "1500"})}
         cid = None
         if post.get("brano") and m.get("file_effetti"):

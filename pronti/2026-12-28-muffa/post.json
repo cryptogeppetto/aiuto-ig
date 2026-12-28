@@ -1,0 +1,57 @@
+{
+ "pubblica": true,
+ "formato": "reel",
+ "titolo": "Una muffa ha rifatto *la rete dei treni di Tokyo*",
+ "tema": "curiosita",
+ "umore": "sorpreso",
+ "musica": "curiosa",
+ "copertina_secondi": 3.0,
+ "reel": [
+  {
+   "testo": "Una muffa ha rifatto *la rete dei treni di Tokyo*",
+   "commento": "E senza nemmeno il biglietto.",
+   "umore": "sorpreso",
+   "secondi": 3.7
+  },
+  {
+   "testo": "Non ha un cervello: è *una sola cellula*",
+   "commento": "Certi lunedì la capisco.",
+   "umore": "pensieroso",
+   "secondi": 4.35
+  },
+  {
+   "testo": "Al posto delle città, *36 fiocchi d'avena*",
+   "commento": "Colazione per trentasei.",
+   "umore": "contento",
+   "secondi": 7.7
+  },
+  {
+   "testo": "Prima va dappertutto, poi tiene *solo ciò che serve*",
+   "commento": "Con gli armadi non ci riesco mai.",
+   "umore": "scettico",
+   "secondi": 5.95
+  },
+  {
+   "testo": "Dopo 26 ore *somigliava alla rete vera*",
+   "commento": "E nessuna riunione di progetto.",
+   "umore": "sorpreso",
+   "secondi": 5.4
+  },
+  {
+   "testo": "Nessun progetto, nessun capo: *solo fame*",
+   "commento": "È così che trovo sempre il frigo.",
+   "umore": "contento",
+   "secondi": 4.3
+  }
+ ],
+ "didascalia": "Una macchia gialla si allarga su una mappa e, un giorno dopo, somiglia alla rete dei treni di Tokyo.\n\nÈ Physarum polycephalum, una «muffa melmosa»: la chiamiamo muffa, ma è un'unica cellula gigante, senza cervello. Nel 2010 un gruppo guidato da Atsushi Tero, dell'università di Hokkaido, le ha messo davanti 36 fiocchi d'avena, disposti come le città intorno a Tokyo. Lei ha esplorato tutto e ha tenuto solo i collegamenti utili. Lo studio è uscito su Science.\n\nTu cosa le faresti riprogettare?\n\nL'animazione è nostra: è una simulazione semplificata, e anche la mappa dei treni lo è.\nPer approfondire: pubmed.ncbi.nlm.nih.gov/20093467",
+ "hashtag": [
+  "#curiosità",
+  "#scienza",
+  "#tokyo",
+  "#natura",
+  "#losapeviche"
+ ],
+ "fonte_nome": "animazione di AIuto",
+ "fonte_url": "https://pubmed.ncbi.nlm.nih.gov/20093467/"
+}
