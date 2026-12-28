@@ -1,0 +1,151 @@
+{
+ "pubblica": true,
+ "formato": "reel",
+ "etichetta_ia": true,
+ "titolo": "Lo chiamano *mostro pollo senza testa*",
+ "tema": "curiosita",
+ "umore": "sorpreso",
+ "musica": "curiosa",
+ "copertina_secondi": 2.4,
+ "voce_velocita": 1.08,
+ "reel": [
+  {
+   "testo": "Lo chiamano *mostro pollo senza testa*",
+   "commento": "Io però vedo un mantello.",
+   "umore": "sorpreso",
+   "secondi": 7.36,
+   "scene": [
+    {
+     "video": "prove-video/riprese/pollo-2.mp4",
+     "inizio": 73.0,
+     "durata": 3.7,
+     "x": 0.62,
+     "y": 0.5,
+     "zoom": 1
+    },
+    {
+     "video": "prove-video/riprese/pollo-2.mp4",
+     "inizio": 47.4,
+     "durata": 3.66,
+     "x": 0.6,
+     "y": 0.5,
+     "zoom": 1
+    }
+   ]
+  },
+  {
+   "testo": "In realtà è *un cetriolo di mare*",
+   "commento": "In insalata non ce lo metto.",
+   "umore": "scettico",
+   "secondi": 4.68,
+   "scene": [
+    {
+     "video": "prove-video/riprese/pollo-2.mp4",
+     "inizio": 62.5,
+     "durata": 4.68,
+     "x": 0.53,
+     "y": 0.5,
+     "zoom": 1
+    }
+   ]
+  },
+  {
+   "testo": "Si porta alla bocca *palate di fango*",
+   "commento": "Buon appetito.",
+   "umore": "in_panico",
+   "secondi": 6.06,
+   "scene": [
+    {
+     "video": "prove-video/riprese/pollo-2.mp4",
+     "inizio": 27.3,
+     "durata": 2.6,
+     "x": 0.5,
+     "y": 0.5,
+     "zoom": 1
+    },
+    {
+     "video": "prove-video/riprese/pollo-2.mp4",
+     "inizio": 14.6,
+     "durata": 3.46,
+     "x": 0.5,
+     "y": 0.5,
+     "zoom": 1
+    }
+   ]
+  },
+  {
+   "testo": "Quando vuole cambiare zona, *va a nuoto*",
+   "commento": "E senza salvagente.",
+   "umore": "contento",
+   "secondi": 4.03,
+   "scene": [
+    {
+     "video": "prove-video/riprese/pollo-2.mp4",
+     "inizio": 40.0,
+     "durata": 2.0,
+     "x": 0.51,
+     "y": 0.53,
+     "zoom": 1.8
+    },
+    {
+     "video": "prove-video/riprese/pollo-2.mp4",
+     "inizio": 51.2,
+     "durata": 2.03,
+     "x": 0.62,
+     "y": 0.5,
+     "zoom": 1
+    }
+   ]
+  },
+  {
+   "testo": "Spesso, prima di partire, *si svuota la pancia*",
+   "commento": "Io mi limito a fare la valigia.",
+   "umore": "pensieroso",
+   "secondi": 4.26,
+   "scene": [
+    {
+     "video": "prove-video/riprese/pollo-2.mp4",
+     "inizio": 6.0,
+     "durata": 4.26,
+     "x": 0.55,
+     "y": 0.5,
+     "zoom": 1.3
+    }
+   ]
+  },
+  {
+   "testo": "Se lo urti, *la pelle si illumina e si stacca*",
+   "commento": "Un'uscita di scena da maestro.",
+   "umore": "sorpreso",
+   "secondi": 7.9,
+   "scene": [
+    {
+     "video": "prove-video/riprese/pollo-2.mp4",
+     "inizio": 77.0,
+     "durata": 4.0,
+     "x": 0.63,
+     "y": 0.5,
+     "zoom": 1
+    },
+    {
+     "video": "prove-video/riprese/pollo-2.mp4",
+     "inizio": 84.1,
+     "durata": 3.9,
+     "x": 0.53,
+     "y": 0.5,
+     "zoom": 1
+    }
+   ]
+  }
+ ],
+ "didascalia": "Rosso, senza testa e con un mantello che si apre e si chiude: nuota così, nel buio del Golfo del Messico.\n\nÈ Enypniastes eximia, un cetriolo di mare lungo al massimo 25 centimetri. Il soprannome gliel'hanno dato i piloti dei robot subacquei, perché ricorda un pollo spennato. Si nutre dei resti che cadono dalla superficie e si mescolano al fango. A differenza di quasi tutti i suoi parenti, nuota spesso.\n\nE tu come l'avresti chiamato?\n\nRiprese vere: NOAA Ocean Exploration, Golfo del Messico 2017. Nel video la pelle luminosa non si vede: la raccontiamo soltanto. La voce è generata con l'IA.\nPer approfondire: oceanexplorer.noaa.gov, «What is a headless chicken monster?»",
+ "hashtag": [
+  "#curiosità",
+  "#oceano",
+  "#animali",
+  "#natura",
+  "#losapeviche"
+ ],
+ "fonte_nome": "NOAA Ocean Exploration",
+ "fonte_url": "https://oceanexplorer.noaa.gov/video_playlist/ex1711-seacuke.html"
+}

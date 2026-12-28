@@ -8,16 +8,19 @@ on:
         description: "Ricerche separate da punto e virgola (vuoto = brani di tendenza)"
         default: ""
       voce:
-        description: "Link di una voce di Magnific: se c'è, si prova solo a scaricarla"
+        description: "Link di una voce di Magnific: se c'è, si scarica. Con la cartella monta il Reel"
+        default: ""
+      cartella:
+        description: "Cartella in curiosita/ da montare con la voce: il Reel finisce in pronti/, senza pubblicarlo"
         default: ""
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   cerca:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Voce
@@ -25,6 +28,20 @@ jobs:
         run: |
           command -v ffprobe >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
           python3 scripts/scarica_voce.py
+      - name: Reel con la voce
+        if: inputs.voce != '' && inputs.cartella != ''
+        env:
+          CARTELLA: ${{ inputs.cartella }}
+        run: |
+          pip install -q playwright pillow numpy
+          python3 scripts/monta_voce.py "curiosita/$CARTELLA"
+          python3 scripts/reel.py
+          mkdir -p "pronti/$CARTELLA"
+          cp out/reel.mp4 out/reel-copertina.jpg out/post.json out/media.json "pronti/$CARTELLA/"
+          ffmpeg -v error -i out/reel.mp4 -af ebur128=peak=true -f null - 2>&1 | tail -15 || true
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add "pronti/$CARTELLA" && git commit -q -m "Reel pronto: $CARTELLA" && git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q
       - name: Ricerca
         if: inputs.voce == ''
         env:
