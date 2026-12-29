@@ -3,8 +3,8 @@
 
 Uso: python scripts/monta_voce.py curiosita/<cartella> [--senza-voce]
 La cartella contiene post.json. Ogni cartello del campo "reel" ha "secondi" e "scene":
-  {"video": "percorso nel repo", "inizio": 12.5, "durata": 3, "x": 0.5, "y": 0.5, "zoom": 1}
-x e y sono il centro del ritaglio (da 0 a 1). "voce_velocita" nel post accelera la voce, che si legge da out/voce.mp3."""
+  {"video": "percorso nel repo", "inizio": 12.5, "durata": 3, "x": 0.5, "y": 0.5, "zoom": 1, "rallenta": 1}
+"durata" è quella nel Reel: con "rallenta": 2 usa metà dei secondi del video. x e y sono il centro del ritaglio (da 0 a 1). "voce_velocita" nel post accelera la voce, che si legge da out/voce.mp3."""
 import json
 import subprocess
 import sys
@@ -28,9 +28,9 @@ def main():
         if abs(durata - c["secondi"]) > 0.05:
             sys.exit(f"Cartello {i}: le scene durano {durata:.2f} s, il cartello {c['secondi']}")
         for s in c["scene"]:
-            n, z = len(filtri), s.get("zoom", 1)
-            cmd += ["-ss", str(s["inizio"]), "-t", f"{s['durata'] + 0.2:.3f}", "-i", str(ROOT / s["video"])]
-            filtri.append(f"[{n}:v]fps=30,crop='min(iw,ih*{W / H})/{z}':'min(ih,iw/{W / H})/{z}':"
+            n, z, r = len(filtri), s.get("zoom", 1), s.get("rallenta", 1)
+            cmd += ["-ss", str(s["inizio"]), "-t", f"{s['durata'] / r + 0.2:.3f}", "-i", str(ROOT / s["video"])]
+            filtri.append(f"[{n}:v]{f'setpts={r}*PTS,minterpolate=fps=30:mi_mode=blend' if r != 1 else 'fps=30'},crop='min(iw,ih*{W / H})/{z}':'min(ih,iw/{W / H})/{z}':"
                           f"'clip(iw*{s.get('x', .5)}-ow/2,0,iw-ow)':'clip(ih*{s.get('y', .5)}-oh/2,0,ih-oh)',"
                           f"scale={W}:{H}:flags=lanczos,setsar=1,tpad=stop_mode=clone:stop_duration=1,"
                           f"trim=end_frame={round(s['durata'] * 30)},setpts=PTS-STARTPTS[v{n}]")
