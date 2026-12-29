@@ -1,0 +1,79 @@
+{
+ "pubblica": true,
+ "formato": "carosello",
+ "tema": "curiosita",
+ "titolo": "Cose vere che *sembrano inventate*",
+ "corpo": "Questo animale vive negli abissi e lo chiamano «mostro pollo senza testa».",
+ "commento": "Il nome non l'ho scelto io.",
+ "umore": "sorpreso",
+ "fonte_nome": "AIuto",
+ "fonte_url": "post-fisso-curiosita",
+ "video": {
+  "titolo": "Ne racconto\n*due al giorno*",
+  "credito": "Video: NOAA, NASA e animazioni di AIuto",
+  "umore": "contento",
+  "commento": "Mezzo minuto l'una.",
+  "spezzoni": [
+   {
+    "file": "2026-12-28-muffa/reel.mp4",
+    "inizio": 0.0,
+    "durata": 3.6,
+    "filtro": "crop=1080:758:0:590",
+    "testo": "Una muffa che ridisegna i treni di Tokyo"
+   },
+   {
+    "file": "2026-12-29-sassi/reel.mp4",
+    "inizio": 1.4,
+    "durata": 3.4,
+    "filtro": "crop=1080:758:0:520",
+    "testo": "Sassi che si spostano da soli"
+   },
+   {
+    "file": "clip/svs-fuoco.mp4",
+    "inizio": 106.8,
+    "durata": 4.0,
+    "filtro": "crop=740:520:90:20",
+    "testo": "Il fuoco in assenza di peso"
+   },
+   {
+    "file": "clip/pollo.mp4",
+    "inizio": 76.5,
+    "durata": 4.0,
+    "filtro": "crop=880:618:400:102",
+    "testo": "Un cetriolo di mare che nuota"
+   }
+  ]
+ },
+ "slide": [
+  {
+   "titolo": "Prima di raccontarle,\n*le controllo*",
+   "testo": "I sassi del deserto li ha visti muoversi un gruppo dell'Università della California, nel 2013. La spiegazione è la loro. Ogni storia deve reggere su due fonti serie, altrimenti resta fuori.",
+   "umore": "scettico",
+   "commento": "Su di me, invece, non garantisco.",
+   "credito": "Animazione di AIuto"
+  },
+  {
+   "titolo": "Riprese vere,\n*oppure te lo dico*",
+   "testo": "Le immagini di abissi e spazio arrivano da enti come NOAA e NASA. Se nessuno ha filmato la scena la ricostruisco con un'animazione, e lo scrivo. La voce dei Reel è generata con l'IA.",
+   "umore": "pensieroso",
+   "commento": "La voce bella non è la mia.",
+   "credito": "Una candela sulla Terra e una in assenza di peso. Immagini: NASA"
+  },
+  {
+   "titolo": "Chi parla?\n*Quadro, piacere*",
+   "testo": "Sono il quadrato arancione in fondo a ogni Reel. La storia si capisce anche senza audio, e io la commento a modo mio.",
+   "umore": "contento",
+   "commento": "Quattro angoli, un'opinione su tutto."
+  }
+ ],
+ "chiusura": "Segui AIuto:\n*due curiosità al giorno*.",
+ "chiusura_testo": "Una la mattina, una la sera.",
+ "didascalia": "Una muffa che ridisegna i treni di Tokyo. Sassi che nel deserto si spostano da soli. Un animale che chiamano «mostro pollo senza testa».\n\nSono Quadro, e su AIuto racconto cose vere che sembrano inventate: spazio, natura, animali e storie strane. Due al giorno, una la mattina e una la sera, mezzo minuto l'una.\n\nQual è la cosa vera più assurda che conosci? Scrivila nei commenti.\n\nImmagini: NOAA Ocean Exploration, NASA e animazioni di AIuto.",
+ "hashtag": [
+  "#curiosità",
+  "#scienza",
+  "#natura",
+  "#spazio",
+  "#losapeviche"
+ ]
+}
