@@ -1,0 +1,101 @@
+{
+ "pubblica": true,
+ "formato": "reel",
+ "etichetta_ia": true,
+ "titolo": "Questo animale fa *la cacca a cubetti*",
+ "tema": "curiosita",
+ "umore": "sorpreso",
+ "musica": "curiosa",
+ "copertina_secondi": 2.9,
+ "voce_velocita": 1.18,
+ "reel": [
+  {
+   "testo": "Questo animale fa *la cacca a cubetti*",
+   "commento": "Un artista. Quadrato come me.",
+   "umore": "sorpreso",
+   "secondi": 3.6,
+   "scene": [
+    {
+     "video": "curiosita/2026-12-30-vombato/animazione.mp4",
+     "inizio": 0,
+     "durata": 3.6
+    }
+   ]
+  },
+  {
+   "testo": "È il vombato: anche *100 cubetti al giorno*",
+   "commento": "Una bella media.",
+   "umore": "contento",
+   "secondi": 4.85,
+   "scene": [
+    {
+     "video": "curiosita/2026-12-30-vombato/animazione.mp4",
+     "inizio": 3.6,
+     "durata": 4.85
+    }
+   ]
+  },
+  {
+   "testo": "Il suo intestino è lungo *circa 10 metri*",
+   "commento": "Io dentro ho solo angoli.",
+   "umore": "pensieroso",
+   "secondi": 6.97,
+   "scene": [
+    {
+     "video": "curiosita/2026-12-30-vombato/animazione.mp4",
+     "inizio": 8.45,
+     "durata": 6.97
+    }
+   ]
+  },
+  {
+   "testo": "Rigido e morbido insieme: *ecco gli spigoli*",
+   "commento": "Io ci sono nato, così.",
+   "umore": "sorpreso",
+   "secondi": 8.14,
+   "scene": [
+    {
+     "video": "curiosita/2026-12-30-vombato/animazione.mp4",
+     "inizio": 15.42,
+     "durata": 8.14
+    }
+   ]
+  },
+  {
+   "testo": "Li lascia in vista, *come messaggi*",
+   "commento": "Io di solito scrivo un biglietto.",
+   "umore": "scettico",
+   "secondi": 6.69,
+   "scene": [
+    {
+     "video": "curiosita/2026-12-30-vombato/animazione.mp4",
+     "inizio": 23.56,
+     "durata": 6.69
+    }
+   ]
+  },
+  {
+   "testo": "Perché proprio cubi? *Non si sa ancora*",
+   "commento": "Un'idea ce l'avrei.",
+   "umore": "sollevato",
+   "secondi": 7.55,
+   "scene": [
+    {
+     "video": "curiosita/2026-12-30-vombato/animazione.mp4",
+     "inizio": 30.25,
+     "durata": 7.55
+    }
+   ]
+  }
+ ],
+ "didascalia": "Un animale grande come un cane, tutto tondo, che fa la cacca con gli spigoli.\n\nÈ il vombato, un marsupiale australiano. I cubetti si formano dentro, nell'ultimo tratto dell'intestino: la parete ha due zone più rigide e due più elastiche, che si contraggono in modo diverso mentre tutto si asciuga. Lo ha spiegato nel 2021 un gruppo di ricercatori tra Stati Uniti e Australia. I vombati li lasciano su sassi e tronchi, e dall'odore si accorgono se è passato qualcuno che non è della zona. Il motivo della forma, invece, è ancora un'ipotesi.\n\nTu conoscevi già il vombato?\n\nL'animazione è nostra. I cubetti sono più grandi del vero: di solito misurano circa due centimetri. La voce è generata con l'IA.\nPer approfondire: utas.edu.au, «Scientists get to the bottom of wombat cubed poo mystery», e news.uga.edu",
+ "hashtag": [
+  "#curiosità",
+  "#animali",
+  "#australia",
+  "#natura",
+  "#losapeviche"
+ ],
+ "fonte_nome": "animazione di AIuto",
+ "fonte_url": "https://www.utas.edu.au/about/news-and-stories/articles/2021/1109-scientists-get-to-the-bottom-of-wombat-cubed-poo-mystery"
+}
