@@ -296,5 +296,15 @@
     "fascia": "sera",
     "musica": "sognante",
     "emoji": false
+  },
+  {
+    "data": "2026-12-30",
+    "titolo": "Questo animale fa *la cacca a cubetti*",
+    "fonte_url": "https://www.utas.edu.au/about/news-and-stories/articles/2021/1109-scientists-get-to-the-bottom-of-wombat-cubed-poo-mystery",
+    "ig_media_id": "18122530961171097",
+    "elementi": 1,
+    "fascia": "mattina",
+    "musica": "curiosa",
+    "emoji": false
   }
 ]
