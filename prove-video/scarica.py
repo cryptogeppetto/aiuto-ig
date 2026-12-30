@@ -1,4 +1,5 @@
-"""Scarica il video mp4 più grande da ogni pagina (o il file mp4 indicato) di scarica.json e lo salva a 1080 px di altezza in riprese/."""
+"""Scarica il video mp4 più grande da ogni pagina (o il file mp4 indicato) di scarica.json e lo salva a 1080 px di altezza in riprese/.
+Le foto (.jpg, .png) si salvano così come sono, al massimo 2400 px; le .gif diventano mp4."""
 import json
 import re
 import subprocess
@@ -21,6 +22,18 @@ for nome, pagina in json.loads((QUI / "scarica.json").read_text(encoding="utf-8"
     if (DEST / f"{nome}.mp4").exists():
         continue
     try:
+        if pagina.lower().endswith((".jpg", ".png", ".gif")):
+            est = pagina.lower()[-4:]
+            grezzo = Path("/tmp") / f"{nome}{est}"
+            with apri(pagina) as r:
+                grezzo.write_bytes(r.read())
+            if est == ".gif":
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(grezzo), "-vf", "crop=floor(iw/2)*2:floor(ih/2)*2", "-c:v", "libx264", "-crf", "14",
+                                "-pix_fmt", "yuv420p", str(DEST / f"{nome}.mp4")], check=True)
+            else:
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(grezzo), "-vf", "scale='min(2400,iw)':-2", "-q:v", "2", str(DEST / f"{nome}.jpg")], check=True)
+            note[nome] = {"file": pagina, "byte": grezzo.stat().st_size}
+            continue
         if pagina.lower().endswith(".mp4"):
             html, base = f'"{pagina}"', pagina
         else:
