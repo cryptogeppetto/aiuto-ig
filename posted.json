@@ -306,5 +306,15 @@
     "fascia": "mattina",
     "musica": "curiosa",
     "emoji": false
+  },
+  {
+    "data": "2026-12-30",
+    "titolo": "Su Saturno il vento *disegna un esagono*",
+    "fonte_url": "https://science.nasa.gov/mission/cassini/science/saturn/hexagon-in-motion",
+    "ig_media_id": "18135860146862186",
+    "elementi": 1,
+    "fascia": "sera",
+    "musica": "sognante",
+    "emoji": false
   }
 ]
