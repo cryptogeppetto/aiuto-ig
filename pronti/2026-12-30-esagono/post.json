@@ -1,0 +1,101 @@
+{
+  "pubblica": true,
+  "formato": "reel",
+  "etichetta_ia": true,
+  "titolo": "Su Saturno il vento *disegna un esagono*",
+  "tema": "curiosita",
+  "umore": "sorpreso",
+  "musica": "sognante",
+  "copertina_secondi": 4.6,
+  "voce_velocita": 1.04,
+  "reel": [
+    {
+      "testo": "Su Saturno il vento *disegna un esagono*",
+      "commento": "Quasi. Gli mancano gli angoli retti.",
+      "umore": "sorpreso",
+      "secondi": 6.15,
+      "scene": [
+        {
+          "video": "curiosita/2026-12-30-esagono/montaggio.mp4",
+          "inizio": 0,
+          "durata": 6.15
+        }
+      ]
+    },
+    {
+      "testo": "Dentro ci starebbe *la Terra, due volte*",
+      "commento": "E avanza pure un po' di posto.",
+      "umore": "in_panico",
+      "secondi": 7.4,
+      "scene": [
+        {
+          "video": "curiosita/2026-12-30-esagono/montaggio.mp4",
+          "inizio": 6.15,
+          "durata": 7.4
+        }
+      ]
+    },
+    {
+      "testo": "Visto nel 1980, *decenni dopo era ancora lì*",
+      "commento": "Questa sì che è costanza.",
+      "umore": "pensieroso",
+      "secondi": 8.08,
+      "scene": [
+        {
+          "video": "curiosita/2026-12-30-esagono/montaggio.mp4",
+          "inizio": 13.55,
+          "durata": 8.08
+        }
+      ]
+    },
+    {
+      "testo": "In laboratorio *forme simili si fanno*",
+      "commento": "Con la mia vasca non riesce.",
+      "umore": "contento",
+      "secondi": 4.76,
+      "scene": [
+        {
+          "video": "curiosita/2026-12-30-esagono/montaggio.mp4",
+          "inizio": 21.63,
+          "durata": 4.76
+        }
+      ]
+    },
+    {
+      "testo": "Il perché preciso *non si sa*",
+      "commento": "Nemmeno io lo so.",
+      "umore": "scettico",
+      "secondi": 2.36,
+      "scene": [
+        {
+          "video": "curiosita/2026-12-30-esagono/montaggio.mp4",
+          "inizio": 26.39,
+          "durata": 2.36
+        }
+      ]
+    },
+    {
+      "testo": "Nel 2026 *ne hanno annunciato un altro*",
+      "commento": "Il prossimo lo voglio quadrato.",
+      "umore": "contento",
+      "secondi": 6.1,
+      "scene": [
+        {
+          "video": "curiosita/2026-12-30-esagono/montaggio.mp4",
+          "inizio": 28.75,
+          "durata": 6.1
+        }
+      ]
+    }
+  ],
+  "didascalia": "Sei lati, larghi come due Terre messe in fila, disegnati dal vento sul polo nord di Saturno.\n\nÈ una corrente a getto: aria che gira intorno al polo a più di 300 chilometri all'ora. Le sonde Voyager la videro nel 1980 e nel 1981, la sonda Cassini l'ha fotografata per anni, fino al 2017. In laboratorio, facendo girare una vasca d'acqua, si ottengono esagoni e altri poligoni, ma perché su Saturno la forma duri così tanto non è ancora chiaro. A settembre 2026 è arrivata la notizia di una seconda figura, al polo sud: ha dieci lati, l'ha seguita il telescopio Hubble e sembra nata da poco.\n\nQuale forma ti aspetteresti sul prossimo pianeta?\n\nImmagini: NASA/JPL-Caltech/SSI/Hampton University; Terra: NASA; polo sud: NASA, ESA, STScI, A. Sánchez-Lavega, A. Simon, M. Wong. L'esagono blu e il vortice rosso sono in falsi colori. La X copre una zona senza dati. La vasca è un disegno nostro. La voce è generata con l'IA.\nPer approfondire: science.nasa.gov, «Hexagon in Motion» e «Hubble Tracks New Decagon»",
+  "hashtag": [
+    "#curiosità",
+    "#spazio",
+    "#saturno",
+    "#scienza",
+    "#losapeviche"
+  ],
+  "fonte_nome": "NASA",
+  "fonte_url": "https://science.nasa.gov/mission/cassini/science/saturn/hexagon-in-motion"
+}
