@@ -1,0 +1,101 @@
+{
+ "pubblica": true,
+ "formato": "reel",
+ "etichetta_ia": true,
+ "titolo": "Da quest'isola *si vede domani*",
+ "tema": "curiosita",
+ "umore": "sorpreso",
+ "musica": "curiosa",
+ "copertina_secondi": 3.0,
+ "voce_velocita": 1.17,
+ "reel": [
+  {
+   "testo": "Da quest'isola *si vede domani*",
+   "commento": "E io che non trovo gli occhiali.",
+   "umore": "sorpreso",
+   "secondi": 3.85,
+   "scene": [
+    {
+     "video": "curiosita/2026-12-31-diomede/animazione.mp4",
+     "inizio": 0,
+     "durata": 3.85
+    }
+   ]
+  },
+  {
+   "testo": "Due isole, due Paesi: *meno di 4 km di mare*",
+   "commento": "A nuoto? Troppo freddo.",
+   "umore": "pensieroso",
+   "secondi": 9.06,
+   "scene": [
+    {
+     "video": "curiosita/2026-12-31-diomede/animazione.mp4",
+     "inizio": 3.85,
+     "durata": 9.06
+    }
+   ]
+  },
+  {
+   "testo": "In mezzo passa *la linea del cambio di data*",
+   "commento": "E la linea chi la vede?",
+   "umore": "scettico",
+   "secondi": 6.75,
+   "scene": [
+    {
+     "video": "curiosita/2026-12-31-diomede/animazione.mp4",
+     "inizio": 12.91,
+     "durata": 6.75
+    }
+   ]
+  },
+  {
+   "testo": "Di là Capodanno, *di qua le 3 del giorno prima*",
+   "commento": "Il panettone lo compro due volte.",
+   "umore": "in_panico",
+   "secondi": 6.49,
+   "scene": [
+    {
+     "video": "curiosita/2026-12-31-diomede/animazione.mp4",
+     "inizio": 19.66,
+     "durata": 6.49
+    }
+   ]
+  },
+  {
+   "testo": "Le chiamano *Isola di Ieri e Isola di Domani*",
+   "commento": "Quella di Oggi dov'è?",
+   "umore": "pensieroso",
+   "secondi": 3.59,
+   "scene": [
+    {
+     "video": "curiosita/2026-12-31-diomede/animazione.mp4",
+     "inizio": 26.15,
+     "durata": 3.59
+    }
+   ]
+  },
+  {
+   "testo": "Di qua è il 31, *di là è già l'anno dopo*",
+   "commento": "Buon anno. Anzi, quasi.",
+   "umore": "contento",
+   "secondi": 8.26,
+   "scene": [
+    {
+     "video": "curiosita/2026-12-31-diomede/animazione.mp4",
+     "inizio": 29.74,
+     "durata": 8.26
+    }
+   ]
+  }
+ ],
+ "didascalia": "Una finestra affacciata sul giorno dopo: succede davvero, nello stretto di Bering.\n\nLa Piccola Diomede è americana, la Grande Diomede è russa. Le separano 3,8 chilometri e la linea del cambio di data: d'inverno la differenza è di 21 ore, d'estate di 20. Quando sulla Grande scatta la mezzanotte di Capodanno, in Italia è l'una del pomeriggio del 31 dicembre e sulla Piccola sono le tre di notte, sempre del 31. Sull'isola americana vive un'ottantina di persone, quasi tutte Iñupiat; su quella russa, dopo il trasferimento degli abitanti nel 1948, non ci sono residenti civili.\n\nTu a chi manderesti gli auguri dal futuro?\n\nL'animazione è nostra: isole semplificate, rilievi e case ingranditi. La voce è generata con l'IA.\nPer approfondire: science.nasa.gov, «Yesterday and Tomorrow Islands», e usgs.gov, «Diomede Islands»",
+ "hashtag": [
+  "#curiosità",
+  "#capodanno",
+  "#geografia",
+  "#viaggi",
+  "#losapeviche"
+ ],
+ "fonte_nome": "animazione di AIuto",
+ "fonte_url": "https://science.nasa.gov/earth/earth-observatory/yesterday-and-tomorrow-islands-91638/"
+}
