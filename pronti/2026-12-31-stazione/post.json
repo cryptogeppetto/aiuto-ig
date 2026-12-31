@@ -1,0 +1,155 @@
+{
+  "pubblica": true,
+  "formato": "reel",
+  "etichetta_ia": true,
+  "titolo": "Qui il Capodanno *arriva 16 volte*",
+  "tema": "curiosita",
+  "umore": "sorpreso",
+  "musica": "sognante",
+  "copertina_secondi": 2.4,
+  "voce_velocita": 1.04,
+  "reel": [
+    {
+      "testo": "Qui il Capodanno *arriva 16 volte*",
+      "commento": "Ho finito le lenticchie al terzo.",
+      "umore": "sorpreso",
+      "secondi": 3.54,
+      "scene": [
+        {
+          "video": "prove-video/riprese/solstizio.mp4",
+          "inizio": 38.6,
+          "durata": 3.54,
+          "x": 0.6,
+          "y": 0.5,
+          "rallenta": 1.2
+        }
+      ]
+    },
+    {
+      "testo": "Un giro della Terra *in 90 minuti*",
+      "commento": "Io ci metto di più a parcheggiare.",
+      "umore": "in_panico",
+      "secondi": 6.77,
+      "scene": [
+        {
+          "video": "prove-video/riprese/mondo.mp4",
+          "inizio": 3.2,
+          "durata": 3.4,
+          "x": 0.75,
+          "y": 0.5,
+          "rallenta": 1.2
+        },
+        {
+          "video": "prove-video/riprese/giro.mp4",
+          "inizio": 20,
+          "durata": 3.37,
+          "x": 0.5,
+          "y": 0.5
+        }
+      ]
+    },
+    {
+      "testo": "Ogni giorno *16 albe e 16 tramonti*",
+      "commento": "La sveglia ha dato le dimissioni.",
+      "umore": "scettico",
+      "secondi": 6.86,
+      "scene": [
+        {
+          "video": "prove-video/riprese/solstizio.mp4",
+          "inizio": 27,
+          "durata": 1.7,
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "video": "prove-video/riprese/tramonto.mp4",
+          "inizio": 9.1,
+          "durata": 1.3,
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "video": "prove-video/riprese/solstizio.mp4",
+          "inizio": 44,
+          "durata": 3.86,
+          "x": 0.6,
+          "y": 0.5,
+          "rallenta": 1.2
+        }
+      ]
+    },
+    {
+      "testo": "A ogni giro *incontra la mezzanotte*",
+      "commento": "Sedici conti alla rovescia: coraggio.",
+      "umore": "sorpreso",
+      "secondi": 5.56,
+      "scene": [
+        {
+          "video": "prove-video/riprese/est.mp4",
+          "inizio": 10.5,
+          "durata": 5.56,
+          "x": 0.5,
+          "y": 0.5,
+          "rallenta": 1.25
+        }
+      ]
+    },
+    {
+      "testo": "A bordo vale *l'ora di Greenwich*",
+      "commento": "Almeno su questo si sono accordati.",
+      "umore": "pensieroso",
+      "secondi": 7.12,
+      "scene": [
+        {
+          "video": "prove-video/riprese/aurora.mp4",
+          "inizio": 3.8,
+          "durata": 4.2,
+          "x": 0.5,
+          "y": 0.5,
+          "rallenta": 1.4
+        },
+        {
+          "video": "prove-video/riprese/mediterraneo.mp4",
+          "inizio": 4.7,
+          "durata": 2.92,
+          "x": 0.5,
+          "y": 0.5,
+          "rallenta": 1.2
+        }
+      ]
+    },
+    {
+      "testo": "Se brindi all'una, *sei in orario*",
+      "commento": "Finalmente una scusa spaziale.",
+      "umore": "contento",
+      "secondi": 6.02,
+      "scene": [
+        {
+          "video": "prove-video/riprese/aurora.mp4",
+          "inizio": 9.8,
+          "durata": 3.2,
+          "x": 0.5,
+          "y": 0.5,
+          "rallenta": 1.2
+        },
+        {
+          "video": "prove-video/riprese/giro.mp4",
+          "inizio": 26,
+          "durata": 2.82,
+          "x": 0.5,
+          "y": 0.5
+        }
+      ]
+    }
+  ],
+  "didascalia": "Il giro del mondo in un'ora e mezza: è la giornata normale di chi vive sulla Stazione spaziale internazionale.\n\nLa Stazione viaggia a circa 28.000 chilometri all'ora e in 24 ore fa 16 giri della Terra, quindi vede 16 albe e 16 tramonti. A ogni giro attraversa la fascia dove è mezzanotte: per questo la NASA scrive che l'equipaggio può festeggiare Capodanno 16 volte. L'orologio di bordo, però, segue l'ora di Greenwich: l'anno nuovo ufficiale arriva quando in Italia è l'una di notte.\n\nE tu, a che ora brindi stasera?\n\nRiprese: Earth Science and Remote Sensing Unit, NASA Johnson Space Center (2011-2014), velocizzate. La voce è generata con l'IA.\nPer approfondire: nasa.gov, «Happy New Year, 16 Times on Space Station» e «Space Station Facts and Figures»",
+  "hashtag": [
+    "#curiosità",
+    "#capodanno",
+    "#spazio",
+    "#scienza",
+    "#losapeviche"
+  ],
+  "fonte_nome": "NASA",
+  "fonte_url": "https://www.nasa.gov/blogs/spacestation/2014/12/31/happy-new-year-16-times-on-space-station"
+}
