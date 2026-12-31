@@ -116,7 +116,16 @@ def main():
             figli.append(fid)
         cid = chiama(f"{GRAPH}/{uid}/media", {"media_type": "CAROUSEL", "children": ",".join(figli), "caption": didascalia, "access_token": token})["id"]
         attendi(cid, 24)
-    risultato = chiama(f"{GRAPH}/{uid}/media_publish", {"creation_id": cid, "access_token": token})
+    try:
+        risultato = chiama(f"{GRAPH}/{uid}/media_publish", {"creation_id": cid, "access_token": token})
+    except SystemExit as exc:
+        # il 31/12/2026 Meta ha risposto 500 ma il Reel era uscito: prima di dare errore si guarda il profilo
+        print(f"{exc}\nControllo se il post è uscito lo stesso.")
+        time.sleep(30)
+        ultimi = chiama(f"{GRAPH}/{uid}/media?fields=id,caption&limit=3&access_token={token}").get("data", [])
+        risultato = next((u for u in ultimi if (u.get("caption") or "").strip()[:150] == didascalia[:150]), None)
+        if not risultato:
+            raise
 
     registro.append({"data": oggi, "titolo": post["titolo"], "fonte_url": post["fonte_url"], "ig_media_id": risultato["id"], "elementi": len(media),
                      **({"fascia": os.environ["FASCIA"]} if os.environ.get("FASCIA") else {}),

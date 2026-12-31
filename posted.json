@@ -316,5 +316,15 @@
     "fascia": "sera",
     "musica": "sognante",
     "emoji": false
+  },
+  {
+    "data": "2026-12-31",
+    "titolo": "Da quest'isola *si vede domani*",
+    "fonte_url": "https://science.nasa.gov/earth/earth-observatory/yesterday-and-tomorrow-islands-91638/",
+    "ig_media_id": "",
+    "shortcode": "DhmmyrVqnXn",
+    "elementi": 1,
+    "fascia": "mattina",
+    "emoji": false
   }
 ]
