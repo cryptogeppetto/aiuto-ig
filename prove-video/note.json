@@ -1,1 +1,56 @@
-{}
+{
+ "giro": {
+  "file": {
+   "https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/videos/term3_iss_20130103/term3_iss_20130103HD_web.mp4": 34338454
+  },
+  "testo": "\"https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/videos/term3_iss_20130103/term3_iss_20130103HD_web.mp4\""
+ },
+ "alba": {
+  "file": {
+   "https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/videos/moonglow_iss_20140130/moonglow_iss_20140130HD_web.mp4": 3514909
+  },
+  "testo": "\"https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/videos/moonglow_iss_20140130/moonglow_iss_20140130HD_web.mp4\""
+ },
+ "mondo": {
+  "file": {
+   "https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/videos/world_iss_20121229/world_iss_20121229HD_web.mp4": 17156870
+  },
+  "testo": "\"https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/videos/world_iss_20121229/world_iss_20121229HD_web.mp4\""
+ },
+ "mediterraneo": {
+  "file": {
+   "https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/videos/mediterranean_iss_20111006/mediterranean_iss_20111006HD_web.mp4": 6826223
+  },
+  "testo": "\"https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/videos/mediterranean_iss_20111006/mediterranean_iss_20111006HD_web.mp4\""
+ },
+ "italia": {
+  "file": {
+   "https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/videos/Europe-Med-atNight_ISS061_2019-11/Europe-Med-atNight_ISS061_2019-11.mp4": 59845409
+  },
+  "testo": "\"https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/videos/Europe-Med-atNight_ISS061_2019-11/Europe-Med-atNight_ISS061_2019-11.mp4\""
+ },
+ "aurora": {
+  "file": {
+   "https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/videos/moonglow_iss_20141212/moonglow_iss_20141212HD.mp4": 15228334
+  },
+  "testo": "\"https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/videos/moonglow_iss_20141212/moonglow_iss_20141212HD.mp4\""
+ },
+ "est": {
+  "file": {
+   "https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/videos/moroccokazak_iss_20111204/moroccokazak_iss_20111204HD_web.mp4": 6788847
+  },
+  "testo": "\"https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/videos/moroccokazak_iss_20111204/moroccokazak_iss_20111204HD_web.mp4\""
+ },
+ "tramonto": {
+  "file": {
+   "https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/videos/sunsetchina_iss_20120413/sunsetchina_iss_20120413HD_web.mp4": 1838824
+  },
+  "testo": "\"https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/videos/sunsetchina_iss_20120413/sunsetchina_iss_20120413HD_web.mp4\""
+ },
+ "solstizio": {
+  "file": {
+   "https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/videos/solstice_iss_20120606/solstice_iss_20120606HD_web.mp4": 10552981
+  },
+  "testo": "\"https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/videos/solstice_iss_20120606/solstice_iss_20120606HD_web.mp4\""
+ }
+}
