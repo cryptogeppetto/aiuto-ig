@@ -1,0 +1,114 @@
+{
+  "pubblica": true,
+  "formato": "reel",
+  "etichetta_ia": true,
+  "titolo": "Dicembre vuol dire *decimo mese*",
+  "tema": "curiosita",
+  "umore": "sorpreso",
+  "musica": "curiosa",
+  "copertina_secondi": 4.2,
+  "voce_velocita": 1.2,
+  "reel": [
+    {
+      "testo": "Dicembre vuol dire *decimo mese*",
+      "commento": "Ma è il dodicesimo. Ho ricontato.",
+      "umore": "sorpreso",
+      "secondi": 4.57,
+      "scene": [
+        {
+          "video": "curiosita/2027-01-01-dicembre/animazione.mp4",
+          "inizio": 0,
+          "durata": 4.57
+        }
+      ]
+    },
+    {
+      "testo": "A Roma l'anno *cominciava a marzo*",
+      "commento": "Dieci mesi: due affitti in meno.",
+      "umore": "contento",
+      "secondi": 5.87,
+      "scene": [
+        {
+          "video": "curiosita/2027-01-01-dicembre/animazione.mp4",
+          "inizio": 4.57,
+          "durata": 5.87
+        }
+      ]
+    },
+    {
+      "testo": "I nomi erano *semplici numeri*",
+      "commento": "Fantasia finita dopo giugno.",
+      "umore": "scettico",
+      "secondi": 5.29,
+      "scene": [
+        {
+          "video": "curiosita/2027-01-01-dicembre/animazione.mp4",
+          "inizio": 10.44,
+          "durata": 5.29
+        }
+      ]
+    },
+    {
+      "testo": "Con gennaio in testa *tutto slitta di due*",
+      "commento": "Un trasloco fatto a metà.",
+      "umore": "in_panico",
+      "secondi": 7.52,
+      "scene": [
+        {
+          "video": "curiosita/2027-01-01-dicembre/animazione.mp4",
+          "inizio": 15.73,
+          "durata": 7.52
+        }
+      ]
+    },
+    {
+      "testo": "I nomi sono rimasti *quelli di prima*",
+      "commento": "Cambiare le targhe costava troppo.",
+      "umore": "pensieroso",
+      "secondi": 3.08,
+      "scene": [
+        {
+          "video": "curiosita/2027-01-01-dicembre/animazione.mp4",
+          "inizio": 23.25,
+          "durata": 3.08
+        }
+      ]
+    },
+    {
+      "testo": "A Firenze Capodanno *era il 25 marzo*",
+      "commento": "Spumante e allergie, insieme.",
+      "umore": "sorpreso",
+      "secondi": 5.96,
+      "scene": [
+        {
+          "video": "curiosita/2027-01-01-dicembre/animazione.mp4",
+          "inizio": 26.33,
+          "durata": 5.96
+        }
+      ]
+    },
+    {
+      "testo": "Buoni propositi? *Riprova a marzo*",
+      "commento": "Io ho già segnato la data.",
+      "umore": "contento",
+      "secondi": 5.91,
+      "scene": [
+        {
+          "video": "curiosita/2027-01-01-dicembre/animazione.mp4",
+          "inizio": 32.29,
+          "durata": 5.91
+        }
+      ]
+    }
+  ],
+  "didascalia": "Dicembre viene da «decem», dieci in latino. Eppure è il mese numero dodici.\n\nSecondo la tradizione, il primo calendario romano aveva dieci mesi e partiva da marzo: settembre era il settimo, ottobre l'ottavo, novembre il nono e dicembre il decimo. Gennaio e febbraio si aggiunsero dopo. Quando l'inizio dell'anno passò a gennaio, nel 153 a.C., i numeri non tornarono più. Due nomi in realtà cambiarono: Quintile e Sestile diventarono luglio e agosto, per Giulio Cesare e Augusto. E il 1° gennaio non ha messo subito tutti d'accordo: a Firenze l'anno cominciò il 25 marzo fino al 1749.\n\nTu quando lo faresti cominciare, l'anno?\n\nL'animazione è nostra. La voce è generata con l'IA.\nPer approfondire: unisalento.it, «Il calendario romano», e cultura.comune.fi.it, «Capodanno fiorentino»",
+  "hashtag": [
+    "#curiosità",
+    "#capodanno",
+    "#storia",
+    "#anticaroma",
+    "#losapeviche"
+  ],
+  "fonte_nome": "animazione di AIuto",
+  "fonte_url": "https://cultura.comune.fi.it/tradizioni-popolari/festivita-fiorentine/capodanno-fiorentino"
+}
