@@ -1,8 +1,8 @@
-{
- "m1": "https://oceanexplorer.noaa.gov/wp-json/wp/v2/media?search=brine&per_page=60",
- "m2": "https://oceanexplorer.noaa.gov/wp-json/wp/v2/media?search=brine&media_type=video&per_page=60",
- "p": "https://oceanexplorer.noaa.gov/wp-json/wp/v2/search?search=brine+pool&per_page=60",
- "p2": "https://oceanexplorer.noaa.gov/wp-json/wp/v2/search?search=brine+video&per_page=60",
- "apr27": "https://oceanexplorer.noaa.gov/expedition-feature/okeanos-explorations-ex1803-logs-apr27/",
- "foto": "https://oceanexplorer.noaa.gov/wp-content/uploads/2020/07/20200720-hires.jpg"
-}
+{"s2012":"https://archive.oceanexplorer.noaa.gov/okeanos/explorations/ex1202/logs/apr21/welcome.html",
+"apr27":"https://archive.oceanexplorer.noaa.gov/okeanos/explorations/ex1803/logs/apr27/welcome.html",
+"seep":"https://oceanexplorer.noaa.gov/wp-content/uploads/2018/05/seepscapes-1280x720-1.mp4",
+"s2014":"https://archive.oceanexplorer.noaa.gov/okeanos/explorations/ex1402/welcome.html",
+"a2014":"https://archive.oceanexplorer.noaa.gov/okeanos/explorations/ex1402/logs/welcome.html",
+"s2017":"https://archive.oceanexplorer.noaa.gov/okeanos/explorations/ex1711/logs/welcome.html",
+"foto2":"https://oceanexplorer.noaa.gov/wp-content/uploads/2020/09/20200917-hires.jpg",
+"foto3":"https://oceanexplorer.noaa.gov/wp-content/uploads/2020/09/20201002-hires.jpg"}
