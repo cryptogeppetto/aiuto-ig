@@ -1,0 +1,135 @@
+{
+  "pubblica": true,
+  "formato": "reel",
+  "etichetta_ia": true,
+  "titolo": "In fondo al mare *ci sono dei laghi*",
+  "tema": "curiosita",
+  "umore": "sorpreso",
+  "musica": "sognante",
+  "copertina_secondi": 3.0,
+  "voce_velocita": 1.07,
+  "reel": [
+    {
+      "testo": "In fondo al mare *ci sono dei laghi*",
+      "commento": "E io che cercavo il tappo.",
+      "umore": "sorpreso",
+      "secondi": 4.86,
+      "scene": [
+        {
+          "video": "prove-video/riprese/f1.mp4",
+          "inizio": 0,
+          "durata": 4.86
+        }
+      ]
+    },
+    {
+      "testo": "Tutto parte da *sale antichissimo*",
+      "commento": "Scadenza: controllo dopo.",
+      "umore": "pensieroso",
+      "secondi": 5.98,
+      "scene": [
+        {
+          "video": "prove-video/riprese/seep.mp4",
+          "inizio": 19,
+          "durata": 3.2
+        },
+        {
+          "video": "prove-video/riprese/apr27.mp4",
+          "inizio": 47,
+          "durata": 2.78
+        }
+      ]
+    },
+    {
+      "testo": "Acqua così salata *che scivola giù*",
+      "commento": "Una cascata sotto il mare. Ovvio.",
+      "umore": "in_panico",
+      "secondi": 8.41,
+      "scene": [
+        {
+          "video": "prove-video/riprese/seep.mp4",
+          "inizio": 79,
+          "durata": 3.4
+        },
+        {
+          "video": "prove-video/riprese/apr27.mp4",
+          "inizio": 34.5,
+          "durata": 2.4
+        },
+        {
+          "video": "prove-video/riprese/apr27.mp4",
+          "inizio": 28.6,
+          "durata": 2.61
+        }
+      ]
+    },
+    {
+      "testo": "Chi ci finisce *resta sotto sale*",
+      "commento": "Come le acciughe, ma più triste.",
+      "umore": "scettico",
+      "secondi": 6.45,
+      "scene": [
+        {
+          "video": "prove-video/riprese/apr27.mp4",
+          "inizio": 7.2,
+          "durata": 3.2,
+          "y": 0.7,
+          "zoom": 1.35
+        },
+        {
+          "video": "prove-video/riprese/apr27.mp4",
+          "inizio": 14,
+          "durata": 3.25
+        }
+      ]
+    },
+    {
+      "testo": "Sulla riva *vivono le cozze*",
+      "commento": "Vista lago, affitto zero.",
+      "umore": "contento",
+      "secondi": 5.7,
+      "scene": [
+        {
+          "video": "prove-video/riprese/seep.mp4",
+          "inizio": 109.9,
+          "durata": 3
+        },
+        {
+          "video": "prove-video/riprese/seep.mp4",
+          "inizio": 104.6,
+          "durata": 2.7,
+          "y": 0.35,
+          "zoom": 1.3
+        }
+      ]
+    },
+    {
+      "testo": "Il bagno? *Meglio di no*",
+      "commento": "Avevo già messo la cuffia.",
+      "umore": "contento",
+      "secondi": 6,
+      "scene": [
+        {
+          "video": "prove-video/riprese/f3.mp4",
+          "inizio": 0,
+          "durata": 3
+        },
+        {
+          "video": "prove-video/riprese/f2.mp4",
+          "inizio": 0,
+          "durata": 3
+        }
+      ]
+    }
+  ],
+  "didascalia": "Un lago dentro il mare, con la riva e tutto il resto: questi si trovano sul fondo del Golfo del Messico.\n\nIl sale sotto il fondale ha più di 180 milioni di anni. Dove l'acqua di mare lo raggiunge, lo scioglie e diventa salamoia: molto più salata, quindi più pesante. Invece di mescolarsi scende lungo i pendii come un ruscello e si raccoglie nelle conche. Dentro quasi non c'è ossigeno e chi ci entra di solito muore; sul bordo, però, vivono cozze che si nutrono grazie a batteri capaci di usare il metano. I granchi conservati dal sale nel video non si vedono.\n\nTu ci metteresti un piede?\n\nVideo e foto: NOAA Ocean Exploration, spedizioni nel Golfo del Messico 2014, 2017 e 2018. La voce è generata con l'IA.\nPer approfondire: archive.oceanexplorer.noaa.gov, «A Waterfall Under the Sea»",
+  "hashtag": [
+    "#curiosità",
+    "#mare",
+    "#oceano",
+    "#natura",
+    "#losapeviche"
+  ],
+  "fonte_nome": "NOAA",
+  "fonte_url": "https://archive.oceanexplorer.noaa.gov/okeanos/explorations/ex1803/logs/apr27/welcome.html"
+}
