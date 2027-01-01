@@ -1,0 +1,101 @@
+{
+  "pubblica": true,
+  "formato": "reel",
+  "etichetta_ia": true,
+  "titolo": "Mescoli le carte e *fai una cosa mai vista*",
+  "tema": "curiosita",
+  "umore": "sorpreso",
+  "musica": "curiosa",
+  "copertina_secondi": 6.4,
+  "voce_velocita": 1.05,
+  "reel": [
+    {
+      "testo": "Mescoli le carte e *fai una cosa mai vista*",
+      "commento": "Ho mescolato io. Prego.",
+      "umore": "sorpreso",
+      "secondi": 7.57,
+      "scene": [
+        {
+          "video": "curiosita/2027-01-02-briscola/animazione.mp4",
+          "inizio": 0,
+          "durata": 7.57
+        }
+      ]
+    },
+    {
+      "testo": "Con 3 carte *gli ordini sono 6*",
+      "commento": "Fin qui ci arrivo.",
+      "umore": "contento",
+      "secondi": 3.76,
+      "scene": [
+        {
+          "video": "curiosita/2027-01-02-briscola/animazione.mp4",
+          "inizio": 7.57,
+          "durata": 3.76
+        }
+      ]
+    },
+    {
+      "testo": "Con 10 carte *più di 3 milioni*",
+      "commento": "Ho perso il conto a quattro.",
+      "umore": "in_panico",
+      "secondi": 2.81,
+      "scene": [
+        {
+          "video": "curiosita/2027-01-02-briscola/animazione.mp4",
+          "inizio": 11.33,
+          "durata": 2.81
+        }
+      ]
+    },
+    {
+      "testo": "Con 40 carte *un numero di 48 cifre*",
+      "commento": "Non mi sta nel quadrato.",
+      "umore": "in_panico",
+      "secondi": 4.53,
+      "scene": [
+        {
+          "video": "curiosita/2027-01-02-briscola/animazione.mp4",
+          "inizio": 14.14,
+          "durata": 4.53
+        }
+      ]
+    },
+    {
+      "testo": "Dal Big Bang a oggi *non basterebbe il tempo*",
+      "commento": "E io avevo solo la pausa pranzo.",
+      "umore": "pensieroso",
+      "secondi": 8.57,
+      "scene": [
+        {
+          "video": "curiosita/2027-01-02-briscola/animazione.mp4",
+          "inizio": 18.67,
+          "durata": 8.57
+        }
+      ]
+    },
+    {
+      "testo": "La tua briscola *è unica nella storia*",
+      "commento": "Anche la mia sconfitta. Purtroppo.",
+      "umore": "scettico",
+      "secondi": 7.96,
+      "scene": [
+        {
+          "video": "curiosita/2027-01-02-briscola/animazione.mp4",
+          "inizio": 27.24,
+          "durata": 7.96
+        }
+      ]
+    }
+  ],
+  "didascalia": "Quaranta carte, e ogni volta che le mescoli bene escono in una fila che quasi certamente nessuno ha mai visto.\n\nIl conto si fa così: la prima carta può essere una qualsiasi delle 40, la seconda una delle 39 rimaste, e così via. Moltiplicando tutto viene un numero che comincia per 815 e ha 48 cifre. Se otto miliardi di persone avessero mescolato un mazzo al secondo per 13,8 miliardi di anni, avrebbero provato meno di un miliardesimo di miliardesimo degli ordini possibili. Vale solo se si mescola bene: un mazzo nuovo parte sempre dallo stesso ordine, e due mescolate veloci non bastano.\n\nChi è che in famiglia mescola sempre male?\n\nL'animazione è nostra, e il quadratino arancio non è in scala: dal vero sarebbe invisibile. La voce è generata con l'IA.\nPer approfondire: chance.dartmouth.edu, «How many times should you shuffle a deck of cards?»",
+  "hashtag": [
+    "#curiosità",
+    "#briscola",
+    "#matematica",
+    "#giochidicarte",
+    "#losapeviche"
+  ],
+  "fonte_nome": "animazione di AIuto",
+  "fonte_url": "https://chance.dartmouth.edu/teaching_aids/books_articles/Mann.pdf"
+}
