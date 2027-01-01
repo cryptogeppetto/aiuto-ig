@@ -336,5 +336,15 @@
     "fascia": "sera",
     "musica": "sognante",
     "emoji": false
+  },
+  {
+    "data": "2027-01-01",
+    "titolo": "Dicembre vuol dire *decimo mese*",
+    "fonte_url": "https://cultura.comune.fi.it/tradizioni-popolari/festivita-fiorentine/capodanno-fiorentino",
+    "ig_media_id": "18672906586053138",
+    "elementi": 1,
+    "fascia": "mattina",
+    "musica": "curiosa",
+    "emoji": false
   }
 ]
