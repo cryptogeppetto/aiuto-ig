@@ -1,3 +1,8 @@
-{"s2012":"https://oceanexplorer.noaa.gov/okeanos/explorations/ex1202/logs/apr21/welcome.html",
-"s2018":"https://oceanexplorer.noaa.gov/okeanos/explorations/ex1803/dailyupdates/media/video/exploring-gulf/exploring-gulf.html",
-"s2020":"https://oceanexplorer.noaa.gov/multimedia/daily-image-media-20200720/"}
+{
+ "m1": "https://oceanexplorer.noaa.gov/wp-json/wp/v2/media?search=brine&per_page=60",
+ "m2": "https://oceanexplorer.noaa.gov/wp-json/wp/v2/media?search=brine&media_type=video&per_page=60",
+ "p": "https://oceanexplorer.noaa.gov/wp-json/wp/v2/search?search=brine+pool&per_page=60",
+ "p2": "https://oceanexplorer.noaa.gov/wp-json/wp/v2/search?search=brine+video&per_page=60",
+ "apr27": "https://oceanexplorer.noaa.gov/expedition-feature/okeanos-explorations-ex1803-logs-apr27/",
+ "foto": "https://oceanexplorer.noaa.gov/wp-content/uploads/2020/07/20200720-hires.jpg"
+}

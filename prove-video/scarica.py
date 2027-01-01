@@ -34,6 +34,11 @@ for nome, pagina in json.loads((QUI / "scarica.json").read_text(encoding="utf-8"
                 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(grezzo), "-vf", "scale='min(2400,iw)':-2", "-q:v", "2", str(DEST / f"{nome}.jpg")], check=True)
             note[nome] = {"file": pagina, "byte": grezzo.stat().st_size}
             continue
+        if "/wp-json/" in pagina:  # ricerca nei siti WordPress (NOAA Ocean Exploration): solo l'elenco, niente download
+            with apri(pagina) as r:
+                note[nome] = [{k: (v.get("rendered", "")[:400] if isinstance(v, dict) else v) for k, v in x.items()
+                               if k in ("title", "caption", "source_url", "url", "link", "mime_type", "subtype")} for x in json.loads(r.read())]
+            continue
         if pagina.lower().endswith(".mp4"):
             html, base = f'"{pagina}"', pagina
         else:
