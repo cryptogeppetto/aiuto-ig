@@ -346,5 +346,15 @@
     "fascia": "mattina",
     "musica": "curiosa",
     "emoji": false
+  },
+  {
+    "data": "2027-01-01",
+    "titolo": "In fondo al mare *ci sono dei laghi*",
+    "fonte_url": "https://archive.oceanexplorer.noaa.gov/okeanos/explorations/ex1803/logs/apr27/welcome.html",
+    "ig_media_id": "18102204251141890",
+    "elementi": 1,
+    "fascia": "sera",
+    "musica": "sognante",
+    "emoji": false
   }
 ]
