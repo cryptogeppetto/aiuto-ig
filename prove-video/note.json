@@ -1,9 +1,61 @@
 {
- "s2012-errore": "HTTP Error 404: Not Found",
- "s2018-errore": "HTTP Error 404: Not Found",
- "s2020": {
-  "file": {},
-  "testo": " Brine Pool - NOAA Ocean Exploration An official website of the United States government Here’s how you know Here’s how you know Official websites use .gov A .gov website belongs to an official government organization in the United States. Secure .gov websites use HTTPS A lock ( Lock Locked padlock icon ) or https:// means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites. Menu About About Our Mission Who We Are Annual Reports Program Reviews Media Kit Ocean Exploration Advisory Board National Forums on Ocean Exploration Search for: Search Home Science &#038; Exploration Science &#038; Exploration Science &#038; Exploration Expeditions &#038; Projects Why We Explore Why Ocean Exploration Matters NOAA History How We Explore NOAA Ship Okeanos Explorer Science &#038; Technology for Exploration Partnerships What We Explore Marine Critical Minerals NOAA Omics Data &#038; Products Data Access Tools Benthic Animal Guide Publications &#038; Reports Learn &#038; Discover Learn &#038; Discover For Educators All Educator Resources Professional Development Opportunities Deep Ocean Education Project Ocean Science For Everyone Ocean Exploration Facts Dive Deeper Multimedia News Get Involved Get Involved Opportunities to Join Us Student Opportunities Employment Opportunities Career and Education Resources image Brine Pool This image won the Explorer’s Choice Photo Contest for the ‘Geology of the Deep’ category as part of our Celebrating Our Ocean Planet campaign . Essentially an underwater lake, this brine pool was discovered during the Gulf of Mexico 2017 expedition. Brine is denser than surrounding seawater because it contains more salt. Thus, it flows along the seafloor, often collecting in massive pools. From: Explorer’s Choice Photo Contest Archive . Credit NOAA Ocean Exploration Download Download largest version (jpg, 347.8 KB) Related Content Private: Marine Geology Back to top Homepage Science &#038; Exploration Learn &#038; Discover Multimedia News Get Involved Website Satisfaction Survey About Contact Us Report an Error Privacy Policy Disclaimer Accessibility Statement FOIA Information Quality USA.gov Stay connected to NOAA Ocean Exploration Facebook X Instagram Youtube LinkedIn Department of Commerce National Oceanic and Atmospheric Administration (NOAA) Close "
- },
- "s2020-errore": "max() iterable argument is empty"
+ "m1": [
+  {
+   "link": "https://oceanexplorer.noaa.gov/josh-parris-hannah-choi-kate-segarra-and-dylan-wilford-help-the-joye-lab-to-prepare-brine-vials-for-dissolved-gas-sampling/",
+   "title": "Josh Parris, Hannah Choi, Kate Segarra, and Dylan Wilford help the Joye Lab to prepare brine vials for dissolved gas sampling.",
+   "caption": "",
+   "mime_type": "image/jpeg",
+   "source_url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2025/04/img2-800-24.jpg"
+  }
+ ],
+ "m2": [],
+ "p": [
+  {
+   "title": "Brine Pool",
+   "url": "https://oceanexplorer.noaa.gov/multimedia/daily-image-media-20200917/",
+   "subtype": "multimedia"
+  },
+  {
+   "title": "Brine Pool",
+   "url": "https://oceanexplorer.noaa.gov/multimedia/daily-image-media-20200720/",
+   "subtype": "multimedia"
+  },
+  {
+   "title": "Brine Waterfall",
+   "url": "https://oceanexplorer.noaa.gov/multimedia/daily-image-media-20201002/",
+   "subtype": "multimedia"
+  },
+  {
+   "title": "Temperature Probe",
+   "url": "https://oceanexplorer.noaa.gov/multimedia/edu-themes-underwater-robots-media-multimedia-temperature-probe/",
+   "subtype": "multimedia"
+  },
+  {
+   "title": "Remotely Operated Vehicle <em>Deep Discoverer</em>",
+   "url": "https://oceanexplorer.noaa.gov/multimedia/remotely-operated-vehicle-deep-discoverer/",
+   "subtype": "multimedia"
+  },
+  {
+   "title": "Mussels",
+   "url": "https://oceanexplorer.noaa.gov/multimedia/daily-image-media-20211002/",
+   "subtype": "multimedia"
+  },
+  {
+   "title": "Exploring Seep Scapes",
+   "url": "https://oceanexplorer.noaa.gov/multimedia/video-playlist-seeps-seepscapes/",
+   "subtype": "multimedia"
+  }
+ ],
+ "p2": [
+  {
+   "title": "Exploring Seep Scapes",
+   "url": "https://oceanexplorer.noaa.gov/multimedia/video-playlist-seeps-seepscapes/",
+   "subtype": "multimedia"
+  }
+ ],
+ "apr27-errore": "HTTP Error 404: Not Found",
+ "foto": {
+  "file": "https://oceanexplorer.noaa.gov/wp-content/uploads/2020/07/20200720-hires.jpg",
+  "byte": 356137
+ }
 }
