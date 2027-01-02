@@ -1,1 +1,10 @@
-{"calipso":"https://svs.gsfc.nasa.gov/4273/","polvere3d":"https://svs.gsfc.nasa.gov/11775","vento":"https://svs.gsfc.nasa.gov/4362"}
+{
+ "intero": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004200/a004273/Dust_Entire_NoSubtitles_1080p_60fps.mp4",
+ "sat1": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004200/a004273/Dust_LargeMODIS_1080p_30fps.mp4",
+ "sat2": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004200/a004273/Dust_LargeMODIS-2_1080p_30fps.mp4",
+ "vicino": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004200/a004273/Dust_CLOSEUP_1080p_30fps.mp4",
+ "evento": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004200/a004273/Dust_EVENT_1080p_30fps.mp4",
+ "sahara": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a011700/a011775/G2015-021-Close-Up_Of_Saharan_Dust-1920-Master_youtube_hq.mov",
+ "amazzonia": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a011700/a011775/G2015-021-Close-Up_Of_Amazon_Dust_Transport-1920-Master__youtube_hq.mov",
+ "chioma": "https://svs.gsfc.nasa.gov/12982"
+}

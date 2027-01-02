@@ -39,7 +39,7 @@ for nome, pagina in json.loads((QUI / "scarica.json").read_text(encoding="utf-8"
                 note[nome] = [{k: (v.get("rendered", "")[:400] if isinstance(v, dict) else v) for k, v in x.items()
                                if k in ("title", "caption", "source_url", "url", "link", "mime_type", "subtype")} for x in json.loads(r.read())]
             continue
-        if pagina.lower().endswith(".mp4"):
+        if pagina.lower().endswith((".mp4", ".mov")):
             html, base = f'"{pagina}"', pagina
         else:
             with apri(pagina) as r:
