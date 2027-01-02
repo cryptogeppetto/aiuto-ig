@@ -1,0 +1,130 @@
+{
+  "pubblica": true,
+  "formato": "reel",
+  "etichetta_ia": true,
+  "titolo": "Il deserto *concima la foresta*",
+  "tema": "curiosita",
+  "umore": "sorpreso",
+  "musica": "sognante",
+  "copertina_secondi": 2.0,
+  "voce_velocita": 1.07,
+  "reel": [
+    {
+      "testo": "Il deserto *concima la foresta*",
+      "commento": "Consegna a domicilio, via aria.",
+      "umore": "sorpreso",
+      "secondi": 4.39,
+      "scene": [
+        {
+          "video": "prove-video/riprese/sahara.mp4",
+          "inizio": 0,
+          "durata": 4.39,
+          "x": 0.75
+        }
+      ]
+    },
+    {
+      "testo": "La polvere del Sahara *attraversa l'Atlantico*",
+      "commento": "Io starnutisco già da qui.",
+      "umore": "in_panico",
+      "secondi": 7.45,
+      "scene": [
+        {
+          "video": "prove-video/riprese/sat1.mp4",
+          "inizio": 0.3,
+          "durata": 4.7,
+          "x": 0.5
+        },
+        {
+          "video": "prove-video/riprese/vicino.mp4",
+          "inizio": 3,
+          "durata": 2.75,
+          "x": 0.6
+        }
+      ]
+    },
+    {
+      "testo": "Sull'Amazzonia *25 milioni di tonnellate* l'anno",
+      "commento": "E chi passa l'aspirapolvere?",
+      "umore": "sorpreso",
+      "secondi": 7.75,
+      "scene": [
+        {
+          "video": "prove-video/riprese/polvere3d.mp4",
+          "inizio": 0,
+          "durata": 4.95,
+          "x": 0.3
+        },
+        {
+          "video": "prove-video/riprese/intero.mp4",
+          "inizio": 69,
+          "durata": 2.8,
+          "x": 0.4
+        }
+      ]
+    },
+    {
+      "testo": "Dentro c'è *fosforo per le piante*",
+      "commento": "Le piogge tolgono, il vento rimette.",
+      "umore": "contento",
+      "secondi": 8.62,
+      "scene": [
+        {
+          "video": "prove-video/riprese/chioma.mp4",
+          "inizio": 13.2,
+          "durata": 4.4
+        },
+        {
+          "video": "prove-video/riprese/chioma.mp4",
+          "inizio": 6.3,
+          "durata": 4.22
+        }
+      ]
+    },
+    {
+      "testo": "Una parte viene da *un lago scomparso*",
+      "commento": "Il lago parte, il fondo viaggia.",
+      "umore": "pensieroso",
+      "secondi": 4.01,
+      "scene": [
+        {
+          "video": "prove-video/riprese/sat2.mp4",
+          "inizio": 0,
+          "durata": 4.01,
+          "x": 0.5,
+          "y": 1,
+          "zoom": 1.3
+        }
+      ]
+    },
+    {
+      "testo": "Il deserto fa polvere, *la foresta ringrazia*",
+      "commento": "Da oggi non spolvero più.",
+      "umore": "contento",
+      "secondi": 4.95,
+      "scene": [
+        {
+          "video": "prove-video/riprese/sahara.mp4",
+          "inizio": 3,
+          "durata": 2.5,
+          "x": 0.5
+        },
+        {
+          "video": "prove-video/riprese/chioma.mp4",
+          "inizio": 17.7,
+          "durata": 2.45
+        }
+      ]
+    }
+  ],
+  "didascalia": "Ogni anno il vento porta sull'Amazzonia circa 25 milioni di tonnellate di polvere del Sahara, dopo un viaggio di migliaia di chilometri sopra l'Atlantico. È la stima di uno studio guidato dalla NASA e dall'Università del Maryland, fatto con sette anni di misure di un satellite che osserva la polvere con il laser.\n\nIn quella polvere ci sono circa 20.000 tonnellate di fosforo, di cui le piante hanno bisogno per crescere: più o meno quanto ne portano via le piogge e i fiumi. Una parte arriva dalla depressione di Bodélé, in Ciad, dove migliaia di anni fa c'era un lago enorme. La quantità cambia molto da un anno all'altro.\n\nTu lo sapevi che deserto e foresta sono così legati?\n\nVideo: NASA Goddard, Scientific Visualization Studio. Le nuvole dorate e le foglie in primo piano sono animazioni; la polvere grigia sull'oceano è ripresa da satellite. La voce è generata con l'IA.\nPer approfondire: svs.gsfc.nasa.gov/4273",
+  "hashtag": [
+    "#curiosità",
+    "#sahara",
+    "#amazzonia",
+    "#natura",
+    "#losapeviche"
+  ],
+  "fonte_nome": "NASA",
+  "fonte_url": "https://svs.gsfc.nasa.gov/4273"
+}
