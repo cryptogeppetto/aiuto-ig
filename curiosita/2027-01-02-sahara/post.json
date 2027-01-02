@@ -71,12 +71,12 @@
       "scene": [
         {
           "video": "prove-video/riprese/chioma.mp4",
-          "inizio": 13.2,
+          "inizio": 14.2,
           "durata": 4.4
         },
         {
           "video": "prove-video/riprese/chioma.mp4",
-          "inizio": 6.3,
+          "inizio": 7.2,
           "durata": 4.22
         }
       ]
@@ -111,7 +111,7 @@
         },
         {
           "video": "prove-video/riprese/chioma.mp4",
-          "inizio": 17.7,
+          "inizio": 18.4,
           "durata": 2.45
         }
       ]
