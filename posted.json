@@ -356,5 +356,15 @@
     "fascia": "sera",
     "musica": "sognante",
     "emoji": false
+  },
+  {
+    "data": "2027-01-02",
+    "titolo": "Mescoli le carte e *fai una cosa mai vista*",
+    "fonte_url": "https://chance.dartmouth.edu/teaching_aids/books_articles/Mann.pdf",
+    "ig_media_id": "18084631088731737",
+    "elementi": 1,
+    "fascia": "mattina",
+    "musica": "curiosa",
+    "emoji": false
   }
 ]
