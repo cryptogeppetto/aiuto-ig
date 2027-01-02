@@ -70,7 +70,7 @@ for nome, pagina in json.loads((QUI / "scarica.json").read_text(encoding="utf-8"
         with apri(scelto) as r:
             grezzo.write_bytes(r.read())
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(grezzo), "-t", "150", "-vf", "scale=-2:'min(1080,ih)'", "-an",
-                        "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(DEST / f"{nome}.mp4")], check=True)
+                        "-c:v", "libx264", "-crf", "20", "-maxrate", "4500k", "-bufsize", "9M", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(DEST / f"{nome}.mp4")], check=True)
     except Exception as exc:
         note[nome + "-errore"] = str(exc)
 (QUI / "note.json").write_text(json.dumps(note, ensure_ascii=False, indent=1), encoding="utf-8")
