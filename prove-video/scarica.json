@@ -1,10 +1,6 @@
 {
- "intero": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004200/a004273/Dust_Entire_NoSubtitles_1080p_60fps.mp4",
- "sat1": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004200/a004273/Dust_LargeMODIS_1080p_30fps.mp4",
- "sat2": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004200/a004273/Dust_LargeMODIS-2_1080p_30fps.mp4",
- "vicino": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004200/a004273/Dust_CLOSEUP_1080p_30fps.mp4",
- "evento": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004200/a004273/Dust_EVENT_1080p_30fps.mp4",
- "sahara": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a011700/a011775/G2015-021-Close-Up_Of_Saharan_Dust-1920-Master_youtube_hq.mov",
- "amazzonia": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a011700/a011775/G2015-021-Close-Up_Of_Amazon_Dust_Transport-1920-Master__youtube_hq.mov",
- "chioma": "https://svs.gsfc.nasa.gov/12982"
+ "chioma": "https://svs.gsfc.nasa.gov/12982",
+ "b1-foto": "https://earthobservatory.nasa.gov/images/17582/dust-storm-in-the-bodele-depression-chad",
+ "b2-foto": "https://www.naturalhazards.nasa.gov/images/146011/bodele-dust",
+ "b3-foto": "https://science.nasa.gov/earth/earth-observatory/dust-storm-near-lake-chad/"
 }

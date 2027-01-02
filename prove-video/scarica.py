@@ -45,6 +45,19 @@ for nome, pagina in json.loads((QUI / "scarica.json").read_text(encoding="utf-8"
             with apri(pagina) as r:
                 html, base = r.read().decode("utf-8", "replace"), r.url
         pesi = {}
+        if nome.endswith("-foto"):  # la foto più grande della pagina
+            for f in {urllib.parse.urljoin(base, x.split("?")[0]) for x in re.findall(r"""["'\s(]([^"'\s()]+\.(?:jpg|jpeg|png)[^"'\s()]*)""", html, re.I)}:
+                try:
+                    with apri(f, "HEAD") as r:
+                        pesi[f] = int(r.headers.get("Content-Length") or 0)
+                except Exception:
+                    pass
+            note[nome] = {"file": pesi}
+            grezzo = Path("/tmp") / nome
+            with apri(max(pesi, key=pesi.get)) as r:
+                grezzo.write_bytes(r.read())
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(grezzo), "-vf", "scale='min(2400,iw)':-2", "-frames:v", "1", "-q:v", "2", str(DEST / f"{nome}.jpg")], check=True)
+            continue
         for f in {urllib.parse.urljoin(base, x) for x in re.findall(r"""["']([^"']+\.(?:mp4|mov))["']""", html, re.I)}:
             try:
                 with apri(f, "HEAD") as r:
@@ -52,7 +65,7 @@ for nome, pagina in json.loads((QUI / "scarica.json").read_text(encoding="utf-8"
             except Exception as exc:
                 note[f] = str(exc)
         note[nome] = {"file": pesi, "testo": re.sub(r"\s+", " ", re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>", " ", html, flags=re.S))[:3000]}
-        scelto = max((f for f in pesi if pesi[f] < 400_000_000), key=pesi.get)
+        scelto = max((f for f in pesi if pesi[f] < 900_000_000), key=pesi.get)
         grezzo = Path("/tmp") / f"{nome}.mp4"
         with apri(scelto) as r:
             grezzo.write_bytes(r.read())
